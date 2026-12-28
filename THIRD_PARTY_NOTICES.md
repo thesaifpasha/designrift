@@ -16,6 +16,13 @@ The scale math in `lib/engine/radix.ts` is ported from
 
 Copyright (c) 2024 WorkOS
 
+## awesome-design-md
+
+Most colors behind the presets in `lib/engine/preset-library.ts` were looked up
+in its files. https://github.com/VoltAgent/awesome-design-md
+
+Copyright (c) 2026 VoltAgent
+
 ---
 
 Each project above is distributed under these terms:
