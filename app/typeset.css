@@ -1,0 +1,85 @@
+/* Rendered Markdown: the docs and the legal pages. */
+@layer components {
+  .typeset {
+    @apply text-base leading-7 text-pretty;
+
+    /* One rhythm: 1.25rem between blocks, more room above a heading. */
+    > * + * {
+      @apply mt-5;
+    }
+
+    > h2 {
+      @apply mt-12 headline text-xl first:mt-0;
+    }
+
+    > h2 + * {
+      @apply mt-3;
+    }
+
+    > p,
+    > ul {
+      @apply max-w-[65ch];
+    }
+
+    > ul {
+      @apply list-disc space-y-2 pl-5 marker:text-muted-foreground;
+    }
+
+    strong {
+      @apply font-semibold;
+    }
+
+    :is(p, li, td) a {
+      @apply rounded-sm font-medium text-primary underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring active:text-foreground;
+    }
+
+    :is(p, li, td) code {
+      @apply rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em] text-foreground;
+    }
+
+    /* Names like --primary would otherwise break after a hyphen. */
+    :is(p, li) code {
+      @apply whitespace-nowrap;
+    }
+
+    .table-scroll {
+      @apply overflow-x-auto;
+
+      table {
+        @apply w-full text-left text-sm leading-6;
+      }
+
+      th {
+        @apply border-b py-2 pr-6 font-medium whitespace-nowrap;
+      }
+
+      td {
+        @apply border-b py-2.5 pr-6 align-middle last:pr-0;
+      }
+
+      td:first-child {
+        @apply whitespace-nowrap;
+      }
+
+      /* Narrow screens scroll the table before they crush its sentences. */
+      td:nth-child(n + 3):last-child {
+        @apply min-w-56;
+      }
+    }
+  }
+
+  /* Highlighted code uses the readable text shades, so it is AA on a card. */
+  .code {
+    --code-foreground: var(--card-foreground);
+    --code-background: transparent;
+    --code-token-constant: var(--info-text);
+    --code-token-string: var(--primary-text);
+    --code-token-string-expression: var(--primary-text);
+    --code-token-comment: var(--muted-foreground);
+    --code-token-keyword: var(--info-text);
+    --code-token-parameter: var(--card-foreground);
+    --code-token-function: var(--card-foreground);
+    --code-token-punctuation: var(--muted-foreground);
+    --code-token-link: var(--primary-text);
+  }
+}

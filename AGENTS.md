@@ -1,3 +1,67 @@
+# DesignRift
+
+DesignRift turns one color into a complete light and dark shadcn/ui theme. Coding agents are the main users: they fetch a URL and get a theme back. The site has no accounts, no database and no AI. A theme is a pure function of the parameters in its URL.
+
+## Commands
+
+```bash
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm test       # Vitest
+pnpm lint
+pnpm typecheck
+pnpm format     # Prettier
+```
+
+Run lint, typecheck and tests before you finish. For one test file: `pnpm exec vitest run lib/api.test.ts`.
+
+## Where things are
+
+| Path | What it holds |
+| --- | --- |
+| `lib/engine` | The color math. `spec.ts` parameters, `theme.ts` tokens and contrast, `radix.ts` the Radix port, `presets.ts` the ready-made themes, `format.ts` CSS and registry output |
+| `lib/api.ts` | Limits, parameter checks and caching shared by all public endpoints |
+| `lib/commands.ts` | The shadcn commands we show. Spell them only here |
+| `lib/theme-store.ts` | Repaints the site when a visitor changes the theme |
+| `app/api`, `app/r`, `app/init`, `app/og` | The public endpoints |
+| `app/(site)` | The website |
+| `skills/designrift` | The agent skill. `/llms.txt`, `/docs/setup`, `/docs/api` and `/docs/tokens` are built from the same files |
+| `content` | Docs and legal pages as Markdown |
+
+## Rules for code
+
+- Never edit `components/ui` or `components/reui` by hand. The shadcn CLI installs them. Compose or wrap them instead.
+- `lib/engine` is pure: no React, no network, no clock. The same parameters must always give the same theme, because the CDN keeps answers.
+- Keep the engine out of the first page load. Server components may import it. Client code loads it with `import("@/lib/engine/runtime")`.
+- A new public endpoint goes through `publicGet()`, refuses unknown parameters and answers errors with what to fix.
+- `lib/engine/radix.ts` is checked against output from the original. Don't tune colors there. Do it in `theme.ts`.
+- Every text pair in `TEXT_PAIRS` must reach 4.5:1 in both modes. If a test fails, fix the color, not the test.
+- When you add or change a parameter, token or endpoint, update `skills/designrift` in the same change. A test compares them.
+- Server components by default. Small typed components, no `any`, no dead code. Comment only what isn't obvious.
+
+## Rules for design
+
+The page is the palette: one click changes every color on it. Something that keeps its color is a bug.
+
+- Use theme classes only. No hex values, `white`, `black` or Tailwind palette colors. The exception is a swatch that shows one specific color.
+- Put text only on the pairs in `lib/engine/tokens.ts`.
+- Solid fills and 1px borders. No gradients, glows, blurs or added shadows. Exceptions: the floating header and theme bar are `Glass`, the closing section has one moving gradient, because the logo has one, and in the demo apps the sale tile and the dashboard charts may shine.
+- Everything slanted is the cut of the logo: 40 degrees from the vertical, falling to the right, with a thin gap (`cut-left` and `cut-right` in `app/globals.css`). Never let two slanted shapes share an edge. Each edge is smoothed on its own, so light specks shine through.
+- A theme is shown as the logo in its colors, with `ThemeMark`.
+- Corners use `rounded-sm` to `rounded-2xl`, so radius 0 is truly square. `rounded-full` is for dots, avatars and switches.
+- Only things with a single line, such as buttons, fields and tags, may turn into a pill. They use `rounded-md`. Choice cards, bubbles and panels use `rounded-lg` and up, which stop early.
+- Large headlines use the `headline` class (Clash Grotesk) with `text-hero`, `text-poster` or `text-shout`. Everything else is Geist and stays calm.
+- Everything clickable has a hover, a pressed and a focus-visible state. The `press` class gives the pressed one.
+- Motion takes 150 to 250 ms and explains something. Animate transform, opacity and clip-path only, with `ease-out` to enter or leave and `ease-in-out` to travel. A new click always wins at once. With reduced motion, things change without moving.
+- Changing the theme is instant. Never use a view transition for it: the browser freezes the page to photograph it, and clicks get lost.
+- `data-mode="light"` or `data-mode="dark"` shows part of a page in that mode.
+
+Look at your work in light and dark, at 1440 and 390 pixels wide, and in at least `clay` (tinted), `ibm` (square), `figma` (black and round) and `clickhouse` (neon).
+
+## Rules for text
+
+American English, short and concrete sentences. No hype words, exclamation marks, em dashes or emoji. Claim only what the code does. There is no npm package.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
