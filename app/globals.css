@@ -4,9 +4,19 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* A page has one mode, but [data-mode] lets any part of it show the other. */
+@custom-variant dark (&:is(.dark *, [data-mode="dark"] *):not([data-mode="light"] *));
+
+/* Headlines. See scripts/fetch-fonts.mjs for where the file comes from. */
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("/fonts/clash-grotesk.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
 
 @theme inline {
+  --font-display: "Clash Grotesk", var(--font-sans);
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -40,82 +50,94 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-text: var(--primary-text);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-active: var(--secondary-active);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-highlight-hover: var(--highlight-hover);
+  --color-highlight-active: var(--highlight-active);
+  --color-border-hover: var(--border-hover);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-text: var(--success-text);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-text: var(--warning-text);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-text: var(--info-text);
+  --color-invert: var(--invert);
+  --color-invert-foreground: var(--invert-foreground);
+  --color-primary-1: var(--primary-1);
+  --color-primary-2: var(--primary-2);
+  --color-primary-3: var(--primary-3);
+  --color-primary-4: var(--primary-4);
+  --color-primary-5: var(--primary-5);
+  --color-primary-6: var(--primary-6);
+  --color-primary-7: var(--primary-7);
+  --color-primary-8: var(--primary-8);
+  --color-primary-9: var(--primary-9);
+  --color-primary-10: var(--primary-10);
+  --color-primary-11: var(--primary-11);
+  --color-primary-12: var(--primary-12);
+  --color-gray-1: var(--gray-1);
+  --color-gray-2: var(--gray-2);
+  --color-gray-3: var(--gray-3);
+  --color-gray-4: var(--gray-4);
+  --color-gray-5: var(--gray-5);
+  --color-gray-6: var(--gray-6);
+  --color-gray-7: var(--gray-7);
+  --color-gray-8: var(--gray-8);
+  --color-gray-9: var(--gray-9);
+  --color-gray-10: var(--gray-10);
+  --color-gray-11: var(--gray-11);
+  --color-gray-12: var(--gray-12);
+  --text-color-primary: var(--primary-text);
+  --text-color-success: var(--success-text);
+  --text-color-warning: var(--warning-text);
+  --text-color-info: var(--info-text);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-lg: min(var(--radius), 1rem);
+  --radius-xl: min(calc(var(--radius) * 1.4), 1.25rem);
+  --radius-2xl: min(calc(var(--radius) * 1.8), 1.375rem);
+  --radius-3xl: min(calc(var(--radius) * 2.2), 1.375rem);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+@theme {
+  /* Fast start, soft landing: for anything that enters, leaves or answers a click. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* For things that travel or change shape on screen. */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* For sheets and bars that slide in from an edge. */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Plain color changes, such as hover. */
+  --default-transition-timing-function: ease;
+  /* Three sizes of loud, for use with `headline`. Tighter as they grow. */
+  --text-hero: clamp(2.75rem, 13.4vw, 4rem);
+  --text-hero--line-height: 0.88;
+  --text-hero--letter-spacing: -0.035em;
+  --text-poster: clamp(2.75rem, 12.4vw, 4.25rem);
+  --text-poster--line-height: 0.9;
+  --text-poster--letter-spacing: -0.035em;
+  --text-shout: clamp(3.25rem, 15.4vw, 5rem);
+  --text-shout--line-height: 0.84;
+  --text-shout--letter-spacing: -0.045em;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* From small tablets on, one line of them fills the window. */
+@media (width >= 40rem) {
+  :root {
+    --text-hero: min(8.3vw, 9.5rem);
+    --text-poster: min(8.4vw, 9rem);
+    --text-shout: min(11.8vw, 14rem);
+  }
 }
 
 @layer base {
@@ -129,7 +151,284 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+  /* On the main color itself, the two trade places. */
+  [class~="bg-primary"],
+  [class~="bg-primary"] * {
+    &::selection {
+      @apply bg-primary-foreground;
+      color: var(--primary);
+    }
+  }
   html {
     @apply font-sans;
+    /* Links to a section stop below the floating header. */
+    scroll-padding-top: 5.5rem;
+  }
+}
+
+@layer components {
+  /* Part of a page showing the other mode. Children inherit its text color. */
+  [data-mode] {
+    @apply bg-background text-foreground;
+  }
+  [data-mode="light"] {
+    color-scheme: light;
+  }
+  [data-mode="dark"] {
+    color-scheme: dark;
+  }
+}
+
+/* Clash Grotesk is set tight by design, so it needs less tightening than most. */
+@utility headline {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: var(--tw-tracking, -0.02em);
+  text-wrap: balance;
+}
+
+/*
+ * A slow blend of the theme: a light tint, the second color, the main one and a
+ * deep shade. It mixes in OKLCH, around the color wheel, because the straight
+ * way between two colors leads through gray. Only transforms move.
+ */
+/*
+ * The highlight color, running into its two neighbors on the color wheel. They
+ * start from the pressed color, which is safe for text in every theme, and stay
+ * on the right, where little of it is.
+ */
+@utility bg-aurora {
+  background:
+    radial-gradient(
+      70% 75% at 100% 0% in oklab,
+      oklch(from var(--highlight-active) l c calc(h - 42)),
+      transparent
+    ),
+    radial-gradient(
+      85% 80% at 100% 100% in oklab,
+      oklch(from var(--highlight-active) l c calc(h + 38)),
+      transparent
+    ),
+    var(--highlight);
+  background-origin: border-box;
+}
+
+@utility shades {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--primary);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    animation: sway 17s ease-in-out infinite alternate;
+  }
+  &::before {
+    inset: -45%;
+    background: linear-gradient(
+      152deg in oklch,
+      var(--chart-4) 22%,
+      var(--second) 42%,
+      var(--primary) 60%,
+      var(--chart-5) 82%
+    );
+  }
+  &::after {
+    top: 10%;
+    left: 20%;
+    width: 75%;
+    aspect-ratio: 1;
+    background: radial-gradient(
+      closest-side in oklab,
+      var(--second),
+      transparent
+    );
+    animation-duration: 11s;
+    animation-direction: alternate-reverse;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before,
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translate(-6%, 5%) rotate(-10deg);
+  }
+  to {
+    transform: translate(8%, -7%) rotate(16deg) scale(1.2);
+  }
+}
+
+/* Frosted by default. components/site/glass.tsx adds the bent rim. */
+@utility glass {
+  background: color-mix(in oklab, var(--popover) 70%, transparent);
+  backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--foreground) 9%, transparent),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.55),
+    0 12px 32px -12px rgb(0 0 0 / 0.22);
+
+  &:is(.dark *) {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.09),
+      inset 0 1px 0 0 rgb(255 255 255 / 0.16),
+      0 12px 32px -12px rgb(0 0 0 / 0.7);
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    background: var(--popover);
+    backdrop-filter: none !important;
+  }
+}
+
+/* Gives a little under the finger. Large surfaces set a gentler --press, like 0.985. */
+@utility press {
+  transition:
+    scale 160ms var(--ease-out),
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    opacity 150ms ease;
+
+  &:active:not(:disabled) {
+    scale: var(--press, 0.97);
+  }
+}
+
+/*
+ * The cut of the logo: 40 degrees from the vertical, falling to the right, with a
+ * thin gap that shows what lies behind. It splits an element with `cut-frame`
+ * into two sides. See components/home/hero-board.tsx.
+ * Every part moves its own --cut, so nothing inside them has to be restyled.
+ */
+@property --cut {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+.cut-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: size;
+}
+
+.cut-side,
+.cut-track {
+  /* How far the cut runs sideways from the middle to an end: tan(40deg) / 2. */
+  --lean: 41.95cqh;
+  --half-gap: clamp(2px, 0.36cqw, 5px);
+  transition: --cut 900ms var(--ease-in-out);
+
+  .cut-frame:has(:active[role="slider"]) & {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 1ms;
+  }
+}
+
+.cut-side {
+  position: absolute;
+  inset: 0;
+}
+
+.cut-left,
+.cut-right {
+  --top: calc(var(--cut) - var(--lean));
+  --bottom: calc(var(--cut) + var(--lean));
+}
+
+.cut-left {
+  clip-path: polygon(
+    0 0,
+    calc(var(--top) - var(--half-gap)) 0,
+    calc(var(--bottom) - var(--half-gap)) 100%,
+    0 100%
+  );
+}
+
+.cut-right {
+  clip-path: polygon(
+    calc(var(--top) + var(--half-gap)) 0,
+    100% 0,
+    100% 100%,
+    calc(var(--bottom) + var(--half-gap)) 100%
+  );
+}
+
+.cut-track {
+  translate: var(--cut);
+}
+
+/* A row that scrolls forever: two identical halves, moved by one of them. */
+@utility marquee {
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+
+  &:hover,
+  &:focus-within {
+    animation-play-state: paused;
+  }
+}
+
+@utility marquee-reverse {
+  animation-direction: reverse;
+}
+
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* While the theme changes, colors switch at once and only movement goes on. */
+[data-repainting] * {
+  transition-property:
+    scale, translate, rotate, transform, opacity, clip-path !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}
+
+/* Stock buttons move down by a pixel and transition everything. These press instead. */
+[class~="group/button"] {
+  @apply press;
+
+  &:active {
+    translate: none;
+  }
+}
+
+/* What every DesignRift theme installs: real hover and pressed colors for stock buttons. */
+@layer utilities {
+  @media (hover: hover) {
+    [class~="hover:bg-primary/80"]:hover {
+      background-color: var(--primary-hover);
+    }
+    [class~="hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]"]:hover {
+      background-color: var(--secondary-hover);
+    }
+  }
+  [class~="hover:bg-primary/80"]:active {
+    background-color: var(--primary-active);
+  }
+  [class~="hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]"]:active {
+    background-color: var(--secondary-active);
   }
 }
