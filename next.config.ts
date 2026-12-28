@@ -1,11 +1,8 @@
-import type { NextConfig } from 'next';
+import type { NextConfig } from "next"
 
-import { createMDX } from 'fumadocs-mdx/next';
+const nextConfig: NextConfig = {
+  reactStrictMode: true,
+  poweredByHeader: false,
+}
 
-const withMDX = createMDX();
-
-const config: NextConfig = {
-    reactStrictMode: true
-};
-
-export default withMDX(config);
+export default nextConfig

@@ -1,60 +1,46 @@
-import type { ReactNode } from 'react';
-import './global.css';
-import { Manrope } from 'next/font/google';
-import { cookies } from 'next/headers';
-import { getDefaultSelectedColors, type SelectedColors, generateCSSVariables } from '@/lib/theme-generator'; // Add generateCSSVariables import
-import { ThemeProvider } from 'next-themes';
-import { ThemeProviderCustom } from '@/components/theme-generator';
-import { RootProvider } from 'fumadocs-ui/provider';
-import radixColors from '@/public/radix-colors.json';
-import { Viewport } from 'next';
+import type { Metadata, Viewport } from "next"
+import { Geist, Geist_Mono } from "next/font/google"
 
-const manrope = Manrope({
-  subsets: ['latin'],
-  display: 'swap',
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-manrope',
-  preload: true,
-  fallback: ['system-ui', 'arial']
-});
+import "./globals.css"
+import { ThemeProvider } from "@/components/theme-provider"
+import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site"
+import { cn } from "@/lib/utils"
 
-export const viewport: Viewport = {
-    width: 'device-width',
-    initialScale: 1
-};
+const fontSans = Geist({ subsets: ["latin"], variable: "--font-sans" })
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
-  const cookieStore = await cookies();
-  const savedColorsStr = cookieStore.get('designrift-color-theme')?.value;
+const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
-  let initialSelectedColors: SelectedColors = getDefaultSelectedColors();
-  if (savedColorsStr) {
-    try {
-      initialSelectedColors = JSON.parse(savedColorsStr) as SelectedColors;
-    } catch (error) {
-      console.error('Failed to parse saved colors from cookie:', error);
-    }
-  }
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "DesignRift: one color in, a whole shadcn theme out",
+    template: "%s | DesignRift",
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: "DesignRift",
+  manifest: "/favicon/site.webmanifest",
+  icons: {
+    icon: "/favicon/icon-192.png",
+    apple: "/favicon/apple-touch-icon.png",
+  },
+  openGraph: { type: "website", siteName: "DesignRift", url: "/" },
+  twitter: { card: "summary_large_image" },
+}
 
-  const initialCssVariables = generateCSSVariables(initialSelectedColors, radixColors);
+export const viewport: Viewport = { colorScheme: "light dark" }
 
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html suppressHydrationWarning lang='en' className={`${manrope.variable}`}>
-      <head>
-        <style id="theme-vars">{initialCssVariables}</style>
-      </head>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn(fontSans.variable, fontMono.variable, "antialiased")}
+    >
       <body>
-        <ThemeProvider
-          attribute='class'
-          defaultTheme='system'
-          enableSystem={true}
-          storageKey='designrift-theme'
-        >
-          <ThemeProviderCustom radixColors={radixColors} initialSelectedColors={initialSelectedColors}>
-            <RootProvider>{children}</RootProvider>
-          </ThemeProviderCustom>
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
-  );
+  )
 }

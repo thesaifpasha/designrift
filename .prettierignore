@@ -1,2 +1,7 @@
-README.md
-.source/
+.next/
+node_modules/
+pnpm-lock.yaml
+components/ui/
+components/reui/
+lib/engine/radix.fixture.json
+AGENTS.md
