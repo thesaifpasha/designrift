@@ -38,6 +38,15 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn(fontSans.variable, fontMono.variable, "antialiased")}
     >
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/clash-grotesk.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin=""
+        />
+      </head>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
