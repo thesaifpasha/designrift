@@ -1,0 +1,110 @@
+import Link from "next/link"
+
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+import { REPO } from "@/lib/site"
+
+const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
+  {
+    question: "Is it really free?",
+    answer: (
+      <>
+        Yes. No account, no key, no paid plan. The code is{" "}
+        <a href={`https://github.com/${REPO}`}>open source under MIT</a>, so you
+        can also host it yourself. The public address allows 60 requests a
+        minute per visitor, which keeps it free for everyone.
+      </>
+    ),
+  },
+  {
+    question: "Which projects does it work with?",
+    answer: (
+      <>
+        Any project that uses shadcn/ui with Tailwind CSS v4, whether the
+        components are built on UI SDK, Base UI, Radix or React Aria. For
+        Tailwind v3, or without shadcn/ui, take the CSS variables from the
+        editor or from <Link href="/docs/api">the API</Link>.
+      </>
+    ),
+  },
+  {
+    question: "What does it change in my code?",
+    answer: (
+      <>
+        Only the CSS variables in your global stylesheet, plus a few rules that
+        color selected text and give stock buttons their hover and pressed
+        states. No component is touched. Run the command with another theme and
+        the new colors replace the old ones.
+      </>
+    ),
+  },
+  {
+    question: "What does “passes contrast” mean?",
+    answer: (
+      <>
+        Every text color is measured on every background it is meant for, in
+        light and dark, and reaches at least 4.5 to 1, the WCAG AA level for
+        body text. Combinations you invent yourself are not covered.{" "}
+        <Link href="/docs/contrast">See the full list</Link>.
+      </>
+    ),
+  },
+  {
+    question: "Can I keep my exact brand color?",
+    answer: (
+      <>
+        Yes. If white text on your color would be a little too faint, the button
+        gets slightly darker and we say so. Turn on “Keep my exact color” in the
+        editor, or add <code>exact=1</code> to the address, and the color stays
+        as it is while the text on it adapts.
+      </>
+    ),
+  },
+  {
+    question: "Do these brands have anything to do with you?",
+    answer: (
+      <>
+        No. The presets follow the public look of products people often ask for,
+        and the names only say whose. We are not affiliated with any of them.
+        Take a preset as a starting point for your own look, not as a way to
+        pass for someone else.
+      </>
+    ),
+  },
+  {
+    question: "Does an AI pick the colors?",
+    answer: (
+      <>
+        Your agent chooses the starting color, or you do. Everything after that
+        is math: the open-source Radix color scales, measured and corrected. The
+        same address always gives the same theme.
+      </>
+    ),
+  },
+]
+
+export function Faq() {
+  return (
+    <Accordion defaultValue={[QUESTIONS[0].question]}>
+      {QUESTIONS.map(({ question, answer }) => (
+        <AccordionItem key={question} value={question}>
+          <AccordionTrigger className="items-center py-5 text-lg">
+            {question}
+          </AccordionTrigger>
+          <AccordionContent
+            // Without this the bottom padding returns for one frame after the
+            // answer has closed, and everything below it jumps.
+            style={{ animationFillMode: "forwards" }}
+            className="max-w-2xl pb-6 text-base text-pretty text-muted-foreground [&_a]:text-foreground [&_code]:rounded-sm [&_code]:bg-muted [&_code]:px-1 [&_code]:font-mono [&_code]:text-sm [&_code]:text-foreground"
+          >
+            {answer}
+          </AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  )
+}
