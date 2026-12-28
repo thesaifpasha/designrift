@@ -1,0 +1,97 @@
+import { describe, expect, it } from "vitest"
+
+import { PAGES, readSource } from "@/components/docs/pages"
+import { THEME_PARAMS } from "@/lib/api"
+import { parseSpec } from "@/lib/engine/spec"
+import { EXTRA_TOKENS, SHADCN_TOKENS } from "@/lib/engine/tokens"
+import { PRESETS } from "@/lib/engine/presets"
+import { SWITCHER_PARAMS, readSwitcherThemes } from "@/lib/registry/switcher"
+
+import { buildLlmsTxt } from "./content"
+
+const THEME_URL =
+  /designrift\.vercel\.app\/(?:api\/theme(?:\.css)?|r\/theme\.json|init|editor)\?([^\s"`]+)/g
+
+describe("texts for agents", () => {
+  it("documents every parameter, token and preset", async () => {
+    const text = await buildLlmsTxt()
+    const presets = text.trim().split("\n").at(-1)!
+    const missing = [
+      ...[...THEME_PARAMS, ...SWITCHER_PARAMS].filter(
+        (name) => !text.includes(`| \`${name}\``)
+      ),
+      ...[...SHADCN_TOKENS, ...EXTRA_TOKENS].filter(
+        (name) => !text.includes(`| \`${name}\``)
+      ),
+      ...PRESETS.map(({ slug }) => slug).filter(
+        (slug) => !presets.split(", ").includes(slug)
+      ),
+    ]
+    expect(missing).toEqual([])
+  })
+
+  it("leaves out what only makes sense inside the skill folder", async () => {
+    const text = await buildLlmsTxt()
+    expect(text).toMatch(/^# DesignRift\n/)
+    expect(text).not.toContain("references/")
+  })
+
+  it("only shows parameters the API accepts", async () => {
+    const files = [
+      ...PAGES.map(({ file }) => file),
+      "skills/designrift/SKILL.md",
+      "README.md",
+    ]
+    const text = (await Promise.all(files.map(readSource))).join("\n")
+    const examples = [
+      ...[...text.matchAll(THEME_URL)].map(([, query]) => query),
+      // The worked examples in the skill are bare queries.
+      ...[...text.matchAll(/`((?:color|preset)=\w[^`]*)`/g)].map(
+        ([, query]) => query
+      ),
+    ]
+    expect(examples.length).toBeGreaterThan(10)
+    for (const query of examples) {
+      const params = new URLSearchParams(query)
+      const unknown = [...params.keys()].filter(
+        (name) => !THEME_PARAMS.includes(name)
+      )
+      expect({ query, unknown, issues: parseSpec(params).issues }).toEqual({
+        query,
+        unknown: [],
+        issues: undefined,
+      })
+    }
+  })
+
+  it("only links presets that exist", async () => {
+    const files = [...PAGES.map(({ file }) => file), "README.md"]
+    const text = (await Promise.all(files.map(readSource)))
+      .concat(await buildLlmsTxt())
+      .join("\n")
+    const names = [...text.matchAll(/\/r\/([\w-]+)\.json/g)].map(
+      ([, name]) => name
+    )
+    const known = [
+      ...["theme", "registry", "switcher"],
+      ...PRESETS.map(({ slug }) => slug),
+    ]
+    expect(names).toContain("linear")
+    expect(names.filter((name) => !known.includes(name))).toEqual([])
+  })
+
+  it("only shows theme switchers the registry accepts", async () => {
+    const text = (await Promise.all(PAGES.map(({ file }) => readSource(file))))
+      .concat(await buildLlmsTxt())
+      .join("\n")
+    const queries = [...text.matchAll(/r\/switcher\.json\?([^\s"`]+)/g)]
+    expect(queries.length).toBeGreaterThan(2)
+    for (const [, query] of queries) {
+      const params = new URLSearchParams(query)
+      expect(SWITCHER_PARAMS).toEqual(
+        expect.arrayContaining([...params.keys()])
+      )
+      expect(readSwitcherThemes(params)).toBeInstanceOf(Array)
+    }
+  })
+})
