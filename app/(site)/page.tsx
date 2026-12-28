@@ -1,9 +1,195 @@
-import { Logo } from "@/components/logo"
+import { ArrowRightIcon } from "lucide-react"
+import Link from "next/link"
 
-export default function Page() {
+import { CopyButton } from "@/components/copy-button"
+import { AgentStage } from "@/components/home/agent-stage"
+import { InstallTabs } from "@/components/home/agents"
+import { Closing } from "@/components/home/closing"
+import { Faq } from "@/components/home/faq"
+import { HeroBoard } from "@/components/home/hero-board"
+import { Interfaces } from "@/components/home/interfaces"
+import {
+  NowWearing,
+  SiteMark,
+  type PresetIndex,
+} from "@/components/home/now-wearing"
+import { PromptWall } from "@/components/home/prompts"
+import { Scale } from "@/components/home/scale"
+import { ThemeBar } from "@/components/home/theme-bar"
+import { PresetRows } from "@/components/home/preset-rows"
+import { Button } from "@/components/ui/button"
+import { agentPrompt } from "@/lib/commands"
+import { specToParams } from "@/lib/engine/spec"
+import { PRESETS, findPreset } from "@/lib/engine/presets"
+import { PROMPTS } from "@/lib/prompts"
+import { DEFAULT_QUERY } from "@/lib/site-theme"
+import { createSwatch } from "@/lib/swatch"
+
+/** How many of the most popular presets move past. The editor has the rest. */
+const ON_THE_BELT = 64
+
+/** Deals items into rows like cards, so neighbors come from different families. */
+function deal<T>(items: T[], rows: number): T[][] {
+  return Array.from({ length: rows }, (_, row) =>
+    items.filter((_, i) => i % rows === row)
+  )
+}
+
+export default function HomePage() {
+  const popular = PRESETS.slice(0, ON_THE_BELT).map(({ name, spec }) =>
+    createSwatch(name, spec)
+  )
+  const index: PresetIndex = Object.fromEntries(
+    PRESETS.map(({ name, slug, spec }) => [
+      specToParams(spec).toString(),
+      { name, slug },
+    ])
+  )
+  index[DEFAULT_QUERY] = { name: "DesignRift" }
+  const prompts = PROMPTS.flatMap(([text, slug]) => {
+    const preset = findPreset(slug)
+    return preset
+      ? [{ text, swatch: createSwatch(preset.name, preset.spec) }]
+      : []
+  })
+
   return (
-    <div className="grid place-items-center py-40">
-      <Logo className="h-10" />
+    <>
+      <section className="pt-12 sm:pt-12">
+        <div className="flex flex-col items-center px-5 text-center">
+          <h1 className="headline text-hero">
+            <span className="block">Give your agent a vibe.</span>{" "}
+            <span className="block">Get a whole theme.</span>
+          </h1>
+          <p className="mt-7 max-w-[58rem] text-lg text-balance text-muted-foreground sm:mt-8 sm:text-xl">
+            DesignRift turns one color into a complete light and dark theme for
+            shadcn/ui. Every hover, border and chart is worked out for you, and
+            every text color passes contrast.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Button
+              className="h-13 px-6 text-base"
+              render={<Link href="/editor" />}
+            >
+              Open the editor
+            </Button>
+            <CopyButton
+              variant="outline"
+              className="h-13 px-6 text-base has-data-[icon=inline-start]:pl-5"
+              value={agentPrompt()}
+            >
+              Copy prompt for your agent
+            </CopyButton>
+          </div>
+        </div>
+        <div id="popular-presets" className="mt-12 sm:mt-14">
+          <PresetRows rows={deal(popular, 2)} />
+        </div>
+        <div className="mt-7 sm:mt-8">
+          <HeroBoard
+            start={
+              <>
+                <SiteMark className="size-5 shrink-0" />
+                <NowWearing presets={index} />
+              </>
+            }
+            end={
+              <Button variant="ghost" render={<Link href="/editor#presets" />}>
+                All {PRESETS.length} presets
+                <ArrowRightIcon data-icon="inline-end" />
+              </Button>
+            }
+          />
+        </div>
+      </section>
+
+      <Section
+        id="one-color"
+        title="One color does every job"
+        text="DesignRift grows your color into 12 steps, and each one has a job. Point at a step to see where it works, or at anything in the order to see which steps it uses."
+      >
+        <Scale />
+      </Section>
+
+      <section id="agents" className="py-28 sm:py-40">
+        <Heading
+          title="Same app, one sentence later"
+          text="Tell an agent how your app should feel. It reads our guide, picks a few colors and installs the theme. The code of the app stays the same."
+        />
+        <AgentStage />
+        <div className="mx-auto mt-16 grid max-w-7xl gap-x-16 gap-y-6 px-5 sm:mt-20 sm:px-8 lg:grid-cols-[2fr_3fr]">
+          <div>
+            <h3 className="headline text-2xl">Your turn</h3>
+            <p className="mt-3 max-w-md text-pretty text-muted-foreground">
+              A theme is an address, so anything that can run a command can use
+              it. These commands install <NowWearing presets={index} />, the
+              theme this page is wearing.
+            </p>
+          </div>
+          <div className="min-w-0">
+            <InstallTabs presets={index} />
+          </div>
+        </div>
+      </section>
+
+      <Section
+        id="interfaces"
+        title="Color the app, not just the buttons"
+        text="Agents, boards, charts and calendars all draw from the same few variables. Approve a refund, drag a card, then pick another preset and watch everything follow."
+      >
+        <Interfaces />
+      </Section>
+
+      <section className="py-28 sm:py-40">
+        <Heading
+          title="Say what it should feel like"
+          text="Things you could ask for, and the theme each one gets. Press one to wear it."
+        />
+        <PromptWall rows={deal(prompts, 2)} />
+      </section>
+
+      <section
+        id="questions"
+        className="mx-auto max-w-7xl space-y-12 px-5 py-28 sm:space-y-16 sm:px-8 sm:py-40"
+      >
+        <h2 className="headline text-poster">Questions</h2>
+        <div className="lg:ml-[25%]">
+          <Faq />
+        </div>
+      </section>
+
+      <Closing />
+      <ThemeBar presets={index} popular={popular} />
+    </>
+  )
+}
+
+function Section({
+  id,
+  title,
+  text,
+  children,
+}: {
+  id: string
+  title: string
+  text: React.ReactNode
+  children: React.ReactNode
+}) {
+  return (
+    <section id={id} className="py-28 sm:py-40">
+      <Heading title={title} text={text} />
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">{children}</div>
+    </section>
+  )
+}
+
+function Heading({ title, text }: { title: string; text: React.ReactNode }) {
+  return (
+    <div className="mx-auto mb-14 max-w-7xl px-5 sm:mb-20 sm:px-8">
+      <h2 className="headline text-poster">{title}</h2>
+      <p className="mt-6 text-lg text-pretty text-muted-foreground sm:mt-10 sm:text-xl lg:ml-[50%]">
+        {text}
+      </p>
     </div>
   )
 }
