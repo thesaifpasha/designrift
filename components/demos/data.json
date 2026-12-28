@@ -1,0 +1,1932 @@
+{
+  "today": "2026-10-15",
+  "team": [
+    {
+      "name": "Chesley Rutherford",
+      "role": "Owner",
+      "initials": "CR"
+    },
+    {
+      "name": "Gino Nicolas",
+      "role": "Operations",
+      "initials": "GN"
+    },
+    {
+      "name": "Charlie Armstrong",
+      "role": "Packing lead",
+      "initials": "CA"
+    },
+    {
+      "name": "Drew Bernhard",
+      "role": "Packing",
+      "initials": "DB"
+    },
+    {
+      "name": "Rozella VonRueden",
+      "role": "Customer support",
+      "initials": "RV"
+    },
+    {
+      "name": "Danielle Reinger",
+      "role": "Buying",
+      "initials": "DR"
+    },
+    {
+      "name": "Damian Haley",
+      "role": "Photography",
+      "initials": "DH"
+    },
+    {
+      "name": "Nathanial Terry",
+      "role": "Marketing",
+      "initials": "NT"
+    }
+  ],
+  "orders": [
+    {
+      "id": "FH-14853",
+      "customer": "Clayton Russel",
+      "email": "clayton.russel@example.com",
+      "product": "Brass reading lamp",
+      "items": 2,
+      "total": 296,
+      "date": "2026-10-15T07:07:00.000Z",
+      "status": "paid"
+    },
+    {
+      "id": "FH-14843",
+      "customer": "Dianna Harvey",
+      "email": "dianna.harvey@example.com",
+      "product": "Enamel stockpot",
+      "items": 2,
+      "total": 114,
+      "date": "2026-10-14T23:04:00.000Z",
+      "status": "packing"
+    },
+    {
+      "id": "FH-14832",
+      "customer": "Jimmie Sauer",
+      "email": "jimmie.sauer@example.com",
+      "product": "Linen duvet cover",
+      "items": 2,
+      "total": 242,
+      "date": "2026-10-14T14:16:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14826",
+      "customer": "Jamie Funk",
+      "email": "jamie.funk@example.com",
+      "product": "Paper globe lamp",
+      "items": 1,
+      "total": 74,
+      "date": "2026-10-14T09:50:00.000Z",
+      "status": "paid"
+    },
+    {
+      "id": "FH-14821",
+      "customer": "Aliyah Heller",
+      "email": "aliyah.heller@example.com",
+      "product": "Paper globe lamp",
+      "items": 1,
+      "total": 74,
+      "date": "2026-10-14T05:47:00.000Z",
+      "status": "refunded"
+    },
+    {
+      "id": "FH-14818",
+      "customer": "Germaine Mills",
+      "email": "germaine.mills@example.com",
+      "product": "Enamel stockpot",
+      "items": 3,
+      "total": 132,
+      "date": "2026-10-14T03:30:00.000Z",
+      "status": "overdue"
+    },
+    {
+      "id": "FH-14816",
+      "customer": "Wyatt Stiedemann",
+      "email": "wyatt.stiedemann@example.com",
+      "product": "Stoneware mug",
+      "items": 1,
+      "total": 18,
+      "date": "2026-10-14T02:37:00.000Z",
+      "status": "packing"
+    },
+    {
+      "id": "FH-14808",
+      "customer": "Eliezer Cole",
+      "email": "eliezer.cole@example.com",
+      "product": "Glazed bud vase",
+      "items": 1,
+      "total": 32,
+      "date": "2026-10-13T20:11:00.000Z",
+      "status": "packing"
+    },
+    {
+      "id": "FH-14797",
+      "customer": "Lauryn Yost",
+      "email": "lauryn.yost@example.com",
+      "product": "Enamel stockpot",
+      "items": 3,
+      "total": 132,
+      "date": "2026-10-13T10:59:00.000Z",
+      "status": "packing"
+    },
+    {
+      "id": "FH-14790",
+      "customer": "Tobin Hettinger",
+      "email": "tobin.hettinger@example.com",
+      "product": "Beeswax candles, pair",
+      "items": 2,
+      "total": 32,
+      "date": "2026-10-13T05:38:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14783",
+      "customer": "Zena Schulist",
+      "email": "zena.schulist@example.com",
+      "product": "Beeswax candles, pair",
+      "items": 3,
+      "total": 48,
+      "date": "2026-10-13T00:22:00.000Z",
+      "status": "paid"
+    },
+    {
+      "id": "FH-14773",
+      "customer": "Isabelle Wisoky",
+      "email": "isabelle.wisoky@example.com",
+      "product": "Ribbed pasta bowl",
+      "items": 2,
+      "total": 48,
+      "date": "2026-10-12T15:54:00.000Z",
+      "status": "packing"
+    },
+    {
+      "id": "FH-14771",
+      "customer": "Abdiel Feest",
+      "email": "abdiel.feest@example.com",
+      "product": "Oak chopping board",
+      "items": 2,
+      "total": 90,
+      "date": "2026-10-12T14:31:00.000Z",
+      "status": "packing"
+    },
+    {
+      "id": "FH-14770",
+      "customer": "Cooper Haag",
+      "email": "cooper.haag@example.com",
+      "product": "Enamel stockpot",
+      "items": 1,
+      "total": 96,
+      "date": "2026-10-12T13:53:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14760",
+      "customer": "Keely Lueilwitz",
+      "email": "keely.lueilwitz@example.com",
+      "product": "Speckled serving platter",
+      "items": 5,
+      "total": 130,
+      "date": "2026-10-12T05:54:00.000Z",
+      "status": "paid"
+    },
+    {
+      "id": "FH-14758",
+      "customer": "Lincoln Zulauf",
+      "email": "lincoln.zulauf@example.com",
+      "product": "Linen napkins, set of 4",
+      "items": 3,
+      "total": 64,
+      "date": "2026-10-12T04:21:00.000Z",
+      "status": "paid"
+    },
+    {
+      "id": "FH-14750",
+      "customer": "Angel Hoppe",
+      "email": "angel.hoppe@example.com",
+      "product": "Enamel stockpot",
+      "items": 2,
+      "total": 110,
+      "date": "2026-10-11T22:14:00.000Z",
+      "status": "packing"
+    },
+    {
+      "id": "FH-14742",
+      "customer": "Jess Keebler",
+      "email": "jess.keebler@example.com",
+      "product": "Ribbed pasta bowl",
+      "items": 3,
+      "total": 72,
+      "date": "2026-10-11T15:40:00.000Z",
+      "status": "paid"
+    },
+    {
+      "id": "FH-14739",
+      "customer": "Verona Boyer",
+      "email": "verona.boyer@example.com",
+      "product": "Cherry wood spoon",
+      "items": 3,
+      "total": 42,
+      "date": "2026-10-11T13:32:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14731",
+      "customer": "Kole Konopelski",
+      "email": "kole.konopelski@example.com",
+      "product": "Cherry wood spoon",
+      "items": 2,
+      "total": 28,
+      "date": "2026-10-11T07:19:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14726",
+      "customer": "Clair Rogahn",
+      "email": "clair.rogahn@example.com",
+      "product": "Enamel stockpot",
+      "items": 2,
+      "total": 154,
+      "date": "2026-10-11T03:22:00.000Z",
+      "status": "refunded"
+    },
+    {
+      "id": "FH-14718",
+      "customer": "Frankie Hodkiewicz",
+      "email": "frankie.hodkiewicz@example.com",
+      "product": "Linen napkins, set of 4",
+      "items": 2,
+      "total": 148,
+      "date": "2026-10-10T20:42:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14711",
+      "customer": "Khalil Lueilwitz",
+      "email": "khalil.lueilwitz@example.com",
+      "product": "Oak chopping board",
+      "items": 5,
+      "total": 176,
+      "date": "2026-10-10T15:17:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14703",
+      "customer": "Leonard Kassulke",
+      "email": "leonard.kassulke@example.com",
+      "product": "Speckled serving platter",
+      "items": 4,
+      "total": 154,
+      "date": "2026-10-10T09:08:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14701",
+      "customer": "Myah Boyle",
+      "email": "myah.boyle@example.com",
+      "product": "Brass reading lamp",
+      "items": 4,
+      "total": 182,
+      "date": "2026-10-10T07:59:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14697",
+      "customer": "Deonte Oberbrunner",
+      "email": "deonte.oberbrunner@example.com",
+      "product": "Ribbed pasta bowl",
+      "items": 3,
+      "total": 72,
+      "date": "2026-10-10T05:24:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14694",
+      "customer": "Geneva Abshire",
+      "email": "geneva.abshire@example.com",
+      "product": "Glazed bud vase",
+      "items": 4,
+      "total": 138,
+      "date": "2026-10-10T03:25:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14693",
+      "customer": "Clair Beer",
+      "email": "clair.beer@example.com",
+      "product": "Paper globe lamp",
+      "items": 1,
+      "total": 74,
+      "date": "2026-10-10T02:35:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14683",
+      "customer": "Carolyne Prosacco",
+      "email": "carolyne.prosacco@example.com",
+      "product": "Ribbed pasta bowl",
+      "items": 2,
+      "total": 120,
+      "date": "2026-10-09T18:46:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14672",
+      "customer": "Brenna Sanford",
+      "email": "brenna.sanford@example.com",
+      "product": "Glazed bud vase",
+      "items": 5,
+      "total": 128,
+      "date": "2026-10-09T09:48:00.000Z",
+      "status": "refunded"
+    },
+    {
+      "id": "FH-14668",
+      "customer": "Monty Lubowitz",
+      "email": "monty.lubowitz@example.com",
+      "product": "Cherry wood spoon",
+      "items": 1,
+      "total": 14,
+      "date": "2026-10-09T06:39:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14667",
+      "customer": "Brook Cole",
+      "email": "brook.cole@example.com",
+      "product": "Linen napkins, set of 4",
+      "items": 3,
+      "total": 108,
+      "date": "2026-10-09T05:50:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14658",
+      "customer": "Herta Gibson",
+      "email": "herta.gibson@example.com",
+      "product": "Wool throw",
+      "items": 2,
+      "total": 130,
+      "date": "2026-10-08T22:23:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14651",
+      "customer": "Oda DuBuque",
+      "email": "oda.dubuque@example.com",
+      "product": "Wool throw",
+      "items": 1,
+      "total": 112,
+      "date": "2026-10-08T17:09:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14642",
+      "customer": "Matthew Cronin",
+      "email": "matthew.cronin@example.com",
+      "product": "Linen duvet cover",
+      "items": 2,
+      "total": 210,
+      "date": "2026-10-08T10:14:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14632",
+      "customer": "Grover Willms",
+      "email": "grover.willms@example.com",
+      "product": "Linen duvet cover",
+      "items": 2,
+      "total": 210,
+      "date": "2026-10-08T01:52:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14628",
+      "customer": "Deja Jones",
+      "email": "deja.jones@example.com",
+      "product": "Paper globe lamp",
+      "items": 1,
+      "total": 74,
+      "date": "2026-10-07T23:06:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14618",
+      "customer": "Willis Gerlach",
+      "email": "willis.gerlach@example.com",
+      "product": "Oak chopping board",
+      "items": 2,
+      "total": 90,
+      "date": "2026-10-07T14:44:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14611",
+      "customer": "Coty Miller",
+      "email": "coty.miller@example.com",
+      "product": "Waffle bath towel",
+      "items": 1,
+      "total": 42,
+      "date": "2026-10-07T09:30:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14605",
+      "customer": "Lucile Rohan",
+      "email": "lucile.rohan@example.com",
+      "product": "Beeswax candles, pair",
+      "items": 4,
+      "total": 216,
+      "date": "2026-10-07T05:06:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14601",
+      "customer": "Lilyan Mayert",
+      "email": "lilyan.mayert@example.com",
+      "product": "Ribbed pasta bowl",
+      "items": 7,
+      "total": 138,
+      "date": "2026-10-07T01:46:00.000Z",
+      "status": "overdue"
+    },
+    {
+      "id": "FH-14597",
+      "customer": "Lafayette Hudson",
+      "email": "lafayette.hudson@example.com",
+      "product": "Oak chopping board",
+      "items": 1,
+      "total": 48,
+      "date": "2026-10-06T22:26:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14589",
+      "customer": "Joshuah Lang",
+      "email": "joshuah.lang@example.com",
+      "product": "Linen napkins, set of 4",
+      "items": 3,
+      "total": 130,
+      "date": "2026-10-06T16:02:00.000Z",
+      "status": "overdue"
+    },
+    {
+      "id": "FH-14582",
+      "customer": "Wade Kunde",
+      "email": "wade.kunde@example.com",
+      "product": "Oak chopping board",
+      "items": 2,
+      "total": 90,
+      "date": "2026-10-06T10:35:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14579",
+      "customer": "Ebba Lemke",
+      "email": "ebba.lemke@example.com",
+      "product": "Glazed bud vase",
+      "items": 2,
+      "total": 64,
+      "date": "2026-10-06T08:05:00.000Z",
+      "status": "refunded"
+    },
+    {
+      "id": "FH-14576",
+      "customer": "Trevor Champlin",
+      "email": "trevor.champlin@example.com",
+      "product": "Speckled serving platter",
+      "items": 1,
+      "total": 58,
+      "date": "2026-10-06T05:40:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14567",
+      "customer": "Ayla Reinger",
+      "email": "ayla.reinger@example.com",
+      "product": "Enamel stockpot",
+      "items": 1,
+      "total": 96,
+      "date": "2026-10-05T22:07:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14558",
+      "customer": "Joann Deckow",
+      "email": "joann.deckow@example.com",
+      "product": "Wool throw",
+      "items": 1,
+      "total": 112,
+      "date": "2026-10-05T14:34:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14553",
+      "customer": "Candido Pollich",
+      "email": "candido.pollich@example.com",
+      "product": "Brass reading lamp",
+      "items": 1,
+      "total": 128,
+      "date": "2026-10-05T10:50:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14544",
+      "customer": "Ena Lubowitz",
+      "email": "ena.lubowitz@example.com",
+      "product": "Cherry wood spoon",
+      "items": 5,
+      "total": 152,
+      "date": "2026-10-05T03:42:00.000Z",
+      "status": "refunded"
+    },
+    {
+      "id": "FH-14537",
+      "customer": "Desmond Fritsch",
+      "email": "desmond.fritsch@example.com",
+      "product": "Ribbed pasta bowl",
+      "items": 5,
+      "total": 170,
+      "date": "2026-10-04T22:29:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14534",
+      "customer": "Oceane Koepp",
+      "email": "oceane.koepp@example.com",
+      "product": "Enamel stockpot",
+      "items": 2,
+      "total": 138,
+      "date": "2026-10-04T20:00:00.000Z",
+      "status": "overdue"
+    },
+    {
+      "id": "FH-14523",
+      "customer": "Theo Reynolds",
+      "email": "theo.reynolds@example.com",
+      "product": "Glazed bud vase",
+      "items": 2,
+      "total": 106,
+      "date": "2026-10-04T11:20:00.000Z",
+      "status": "refunded"
+    },
+    {
+      "id": "FH-14521",
+      "customer": "Terrance Schroeder",
+      "email": "terrance.schroeder@example.com",
+      "product": "Beeswax candles, pair",
+      "items": 1,
+      "total": 16,
+      "date": "2026-10-04T10:00:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14511",
+      "customer": "Alvis Borer",
+      "email": "alvis.borer@example.com",
+      "product": "Paper globe lamp",
+      "items": 4,
+      "total": 122,
+      "date": "2026-10-04T02:14:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14502",
+      "customer": "Chris Howell",
+      "email": "chris.howell@example.com",
+      "product": "Brass reading lamp",
+      "items": 1,
+      "total": 128,
+      "date": "2026-10-03T18:40:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14500",
+      "customer": "Jaquelin Schumm",
+      "email": "jaquelin.schumm@example.com",
+      "product": "Speckled serving platter",
+      "items": 1,
+      "total": 58,
+      "date": "2026-10-03T17:11:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14499",
+      "customer": "Tyson Ankunding",
+      "email": "tyson.ankunding@example.com",
+      "product": "Oak chopping board",
+      "items": 4,
+      "total": 90,
+      "date": "2026-10-03T16:28:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14493",
+      "customer": "Priscilla Ernser",
+      "email": "priscilla.ernser@example.com",
+      "product": "Waffle bath towel",
+      "items": 4,
+      "total": 114,
+      "date": "2026-10-03T12:04:00.000Z",
+      "status": "shipped"
+    },
+    {
+      "id": "FH-14482",
+      "customer": "Garrett Gulgowski",
+      "email": "garrett.gulgowski@example.com",
+      "product": "Paper globe lamp",
+      "items": 1,
+      "total": 74,
+      "date": "2026-10-03T03:22:00.000Z",
+      "status": "shipped"
+    }
+  ],
+  "revenue": [
+    {
+      "date": "2026-07-18",
+      "revenue": 2469,
+      "previous": 2695,
+      "orders": 22,
+      "previousOrders": 25,
+      "returning": 8,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-07-19",
+      "revenue": 3008,
+      "previous": 3368,
+      "orders": 27,
+      "previousOrders": 30,
+      "returning": 10,
+      "previousReturning": 10
+    },
+    {
+      "date": "2026-07-20",
+      "revenue": 2612,
+      "previous": 2795,
+      "orders": 24,
+      "previousOrders": 26,
+      "returning": 8,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-07-21",
+      "revenue": 2282,
+      "previous": 2334,
+      "orders": 20,
+      "previousOrders": 21,
+      "returning": 7,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-07-22",
+      "revenue": 2038,
+      "previous": 2142,
+      "orders": 18,
+      "previousOrders": 20,
+      "returning": 7,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-07-23",
+      "revenue": 2084,
+      "previous": 2188,
+      "orders": 19,
+      "previousOrders": 20,
+      "returning": 6,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-07-24",
+      "revenue": 2178,
+      "previous": 2149,
+      "orders": 20,
+      "previousOrders": 19,
+      "returning": 7,
+      "previousReturning": 6
+    },
+    {
+      "date": "2026-07-25",
+      "revenue": 2574,
+      "previous": 2506,
+      "orders": 23,
+      "previousOrders": 23,
+      "returning": 8,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-07-26",
+      "revenue": 3263,
+      "previous": 3033,
+      "orders": 29,
+      "previousOrders": 28,
+      "returning": 10,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-07-27",
+      "revenue": 2802,
+      "previous": 2686,
+      "orders": 24,
+      "previousOrders": 24,
+      "returning": 9,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-07-28",
+      "revenue": 2404,
+      "previous": 2240,
+      "orders": 22,
+      "previousOrders": 20,
+      "returning": 8,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-07-29",
+      "revenue": 2090,
+      "previous": 2031,
+      "orders": 19,
+      "previousOrders": 19,
+      "returning": 7,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-07-30",
+      "revenue": 2228,
+      "previous": 2052,
+      "orders": 20,
+      "previousOrders": 18,
+      "returning": 7,
+      "previousReturning": 6
+    },
+    {
+      "date": "2026-07-31",
+      "revenue": 2204,
+      "previous": 1981,
+      "orders": 20,
+      "previousOrders": 19,
+      "returning": 7,
+      "previousReturning": 6
+    },
+    {
+      "date": "2026-08-01",
+      "revenue": 2586,
+      "previous": 2384,
+      "orders": 24,
+      "previousOrders": 21,
+      "returning": 9,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-08-02",
+      "revenue": 3404,
+      "previous": 2886,
+      "orders": 30,
+      "previousOrders": 27,
+      "returning": 11,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-08-03",
+      "revenue": 2933,
+      "previous": 2614,
+      "orders": 25,
+      "previousOrders": 23,
+      "returning": 9,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-08-04",
+      "revenue": 2393,
+      "previous": 2147,
+      "orders": 22,
+      "previousOrders": 19,
+      "returning": 8,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-08-05",
+      "revenue": 2271,
+      "previous": 1966,
+      "orders": 20,
+      "previousOrders": 18,
+      "returning": 7,
+      "previousReturning": 6
+    },
+    {
+      "date": "2026-08-06",
+      "revenue": 2185,
+      "previous": 2027,
+      "orders": 20,
+      "previousOrders": 19,
+      "returning": 7,
+      "previousReturning": 6
+    },
+    {
+      "date": "2026-08-07",
+      "revenue": 2256,
+      "previous": 2088,
+      "orders": 20,
+      "previousOrders": 19,
+      "returning": 7,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-08-08",
+      "revenue": 2673,
+      "previous": 2420,
+      "orders": 23,
+      "previousOrders": 23,
+      "returning": 8,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-08-09",
+      "revenue": 3299,
+      "previous": 3150,
+      "orders": 30,
+      "previousOrders": 29,
+      "returning": 11,
+      "previousReturning": 10
+    },
+    {
+      "date": "2026-08-10",
+      "revenue": 2869,
+      "previous": 2678,
+      "orders": 26,
+      "previousOrders": 25,
+      "returning": 9,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-08-11",
+      "revenue": 2464,
+      "previous": 2230,
+      "orders": 22,
+      "previousOrders": 21,
+      "returning": 8,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-08-12",
+      "revenue": 2179,
+      "previous": 2116,
+      "orders": 19,
+      "previousOrders": 20,
+      "returning": 7,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-08-13",
+      "revenue": 2205,
+      "previous": 2253,
+      "orders": 20,
+      "previousOrders": 20,
+      "returning": 7,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-08-14",
+      "revenue": 2202,
+      "previous": 2300,
+      "orders": 20,
+      "previousOrders": 21,
+      "returning": 7,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-08-15",
+      "revenue": 2600,
+      "previous": 2777,
+      "orders": 23,
+      "previousOrders": 26,
+      "returning": 8,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-08-16",
+      "revenue": 3245,
+      "previous": 3363,
+      "orders": 30,
+      "previousOrders": 32,
+      "returning": 11,
+      "previousReturning": 11
+    },
+    {
+      "date": "2026-08-17",
+      "revenue": 2788,
+      "previous": 3035,
+      "orders": 25,
+      "previousOrders": 27,
+      "returning": 9,
+      "previousReturning": 10
+    },
+    {
+      "date": "2026-08-18",
+      "revenue": 2371,
+      "previous": 2456,
+      "orders": 21,
+      "previousOrders": 23,
+      "returning": 8,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-08-19",
+      "revenue": 2160,
+      "previous": 2321,
+      "orders": 20,
+      "previousOrders": 22,
+      "returning": 7,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-08-20",
+      "revenue": 2103,
+      "previous": 2311,
+      "orders": 18,
+      "previousOrders": 21,
+      "returning": 7,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-08-21",
+      "revenue": 2263,
+      "previous": 2459,
+      "orders": 21,
+      "previousOrders": 23,
+      "returning": 7,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-08-22",
+      "revenue": 2566,
+      "previous": 3006,
+      "orders": 23,
+      "previousOrders": 27,
+      "returning": 8,
+      "previousReturning": 10
+    },
+    {
+      "date": "2026-08-23",
+      "revenue": 3215,
+      "previous": 3550,
+      "orders": 29,
+      "previousOrders": 32,
+      "returning": 11,
+      "previousReturning": 11
+    },
+    {
+      "date": "2026-08-24",
+      "revenue": 2800,
+      "previous": 3054,
+      "orders": 25,
+      "previousOrders": 29,
+      "returning": 9,
+      "previousReturning": 10
+    },
+    {
+      "date": "2026-08-25",
+      "revenue": 2264,
+      "previous": 2562,
+      "orders": 20,
+      "previousOrders": 24,
+      "returning": 8,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-08-26",
+      "revenue": 2157,
+      "previous": 2304,
+      "orders": 20,
+      "previousOrders": 22,
+      "returning": 7,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-08-27",
+      "revenue": 2111,
+      "previous": 2361,
+      "orders": 18,
+      "previousOrders": 22,
+      "returning": 6,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-08-28",
+      "revenue": 2282,
+      "previous": 2439,
+      "orders": 21,
+      "previousOrders": 22,
+      "returning": 8,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-08-29",
+      "revenue": 2721,
+      "previous": 2916,
+      "orders": 24,
+      "previousOrders": 26,
+      "returning": 9,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-08-30",
+      "revenue": 3186,
+      "previous": 3516,
+      "orders": 28,
+      "previousOrders": 32,
+      "returning": 10,
+      "previousReturning": 11
+    },
+    {
+      "date": "2026-08-31",
+      "revenue": 2864,
+      "previous": 2887,
+      "orders": 26,
+      "previousOrders": 27,
+      "returning": 10,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-09-01",
+      "revenue": 2388,
+      "previous": 2495,
+      "orders": 21,
+      "previousOrders": 22,
+      "returning": 8,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-09-02",
+      "revenue": 2201,
+      "previous": 2270,
+      "orders": 20,
+      "previousOrders": 20,
+      "returning": 8,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-09-03",
+      "revenue": 2235,
+      "previous": 2207,
+      "orders": 20,
+      "previousOrders": 21,
+      "returning": 8,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-09-04",
+      "revenue": 2286,
+      "previous": 2219,
+      "orders": 20,
+      "previousOrders": 21,
+      "returning": 8,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-09-05",
+      "revenue": 2679,
+      "previous": 2673,
+      "orders": 23,
+      "previousOrders": 24,
+      "returning": 9,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-09-06",
+      "revenue": 3478,
+      "previous": 3168,
+      "orders": 31,
+      "previousOrders": 31,
+      "returning": 12,
+      "previousReturning": 11
+    },
+    {
+      "date": "2026-09-07",
+      "revenue": 2932,
+      "previous": 2892,
+      "orders": 26,
+      "previousOrders": 26,
+      "returning": 10,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-09-08",
+      "revenue": 2468,
+      "previous": 2320,
+      "orders": 22,
+      "previousOrders": 22,
+      "returning": 8,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-09-09",
+      "revenue": 2341,
+      "previous": 2155,
+      "orders": 21,
+      "previousOrders": 20,
+      "returning": 8,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-09-10",
+      "revenue": 2402,
+      "previous": 2206,
+      "orders": 22,
+      "previousOrders": 20,
+      "returning": 8,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-09-11",
+      "revenue": 2379,
+      "previous": 2233,
+      "orders": 21,
+      "previousOrders": 20,
+      "returning": 8,
+      "previousReturning": 7
+    },
+    {
+      "date": "2026-09-12",
+      "revenue": 2925,
+      "previous": 2704,
+      "orders": 26,
+      "previousOrders": 24,
+      "returning": 10,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-09-13",
+      "revenue": 3793,
+      "previous": 3291,
+      "orders": 34,
+      "previousOrders": 30,
+      "returning": 13,
+      "previousReturning": 11
+    },
+    {
+      "date": "2026-09-14",
+      "revenue": 3223,
+      "previous": 2883,
+      "orders": 28,
+      "previousOrders": 26,
+      "returning": 11,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-09-15",
+      "revenue": 2801,
+      "previous": 2471,
+      "orders": 25,
+      "previousOrders": 22,
+      "returning": 10,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-09-16",
+      "revenue": 2669,
+      "previous": 2319,
+      "orders": 24,
+      "previousOrders": 21,
+      "returning": 10,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-09-17",
+      "revenue": 2714,
+      "previous": 2362,
+      "orders": 25,
+      "previousOrders": 22,
+      "returning": 9,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-09-18",
+      "revenue": 2775,
+      "previous": 2446,
+      "orders": 24,
+      "previousOrders": 22,
+      "returning": 9,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-09-19",
+      "revenue": 3352,
+      "previous": 2894,
+      "orders": 30,
+      "previousOrders": 26,
+      "returning": 12,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-09-20",
+      "revenue": 4268,
+      "previous": 3605,
+      "orders": 38,
+      "previousOrders": 33,
+      "returning": 15,
+      "previousReturning": 12
+    },
+    {
+      "date": "2026-09-21",
+      "revenue": 3838,
+      "previous": 3218,
+      "orders": 34,
+      "previousOrders": 29,
+      "returning": 13,
+      "previousReturning": 11
+    },
+    {
+      "date": "2026-09-22",
+      "revenue": 3213,
+      "previous": 2774,
+      "orders": 29,
+      "previousOrders": 25,
+      "returning": 11,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-09-23",
+      "revenue": 2916,
+      "previous": 2562,
+      "orders": 26,
+      "previousOrders": 23,
+      "returning": 10,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-09-24",
+      "revenue": 3155,
+      "previous": 2496,
+      "orders": 28,
+      "previousOrders": 24,
+      "returning": 11,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-09-25",
+      "revenue": 3111,
+      "previous": 2559,
+      "orders": 27,
+      "previousOrders": 24,
+      "returning": 11,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-09-26",
+      "revenue": 3591,
+      "previous": 3022,
+      "orders": 32,
+      "previousOrders": 29,
+      "returning": 13,
+      "previousReturning": 11
+    },
+    {
+      "date": "2026-09-27",
+      "revenue": 4633,
+      "previous": 3975,
+      "orders": 42,
+      "previousOrders": 35,
+      "returning": 17,
+      "previousReturning": 13
+    },
+    {
+      "date": "2026-09-28",
+      "revenue": 3709,
+      "previous": 3270,
+      "orders": 34,
+      "previousOrders": 32,
+      "returning": 14,
+      "previousReturning": 12
+    },
+    {
+      "date": "2026-09-29",
+      "revenue": 3070,
+      "previous": 2756,
+      "orders": 28,
+      "previousOrders": 26,
+      "returning": 11,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-09-30",
+      "revenue": 2907,
+      "previous": 2671,
+      "orders": 25,
+      "previousOrders": 24,
+      "returning": 10,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-10-01",
+      "revenue": 2903,
+      "previous": 2671,
+      "orders": 25,
+      "previousOrders": 23,
+      "returning": 10,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-10-02",
+      "revenue": 2823,
+      "previous": 2668,
+      "orders": 25,
+      "previousOrders": 24,
+      "returning": 10,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-10-03",
+      "revenue": 3355,
+      "previous": 3137,
+      "orders": 30,
+      "previousOrders": 29,
+      "returning": 12,
+      "previousReturning": 10
+    },
+    {
+      "date": "2026-10-04",
+      "revenue": 4123,
+      "previous": 3896,
+      "orders": 37,
+      "previousOrders": 35,
+      "returning": 15,
+      "previousReturning": 13
+    },
+    {
+      "date": "2026-10-05",
+      "revenue": 3480,
+      "previous": 3310,
+      "orders": 31,
+      "previousOrders": 31,
+      "returning": 12,
+      "previousReturning": 11
+    },
+    {
+      "date": "2026-10-06",
+      "revenue": 2961,
+      "previous": 2691,
+      "orders": 27,
+      "previousOrders": 25,
+      "returning": 10,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-10-07",
+      "revenue": 2690,
+      "previous": 2478,
+      "orders": 23,
+      "previousOrders": 23,
+      "returning": 9,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-10-08",
+      "revenue": 2558,
+      "previous": 2539,
+      "orders": 22,
+      "previousOrders": 23,
+      "returning": 9,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-10-09",
+      "revenue": 2658,
+      "previous": 2469,
+      "orders": 23,
+      "previousOrders": 23,
+      "returning": 9,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-10-10",
+      "revenue": 3087,
+      "previous": 3052,
+      "orders": 27,
+      "previousOrders": 27,
+      "returning": 11,
+      "previousReturning": 10
+    },
+    {
+      "date": "2026-10-11",
+      "revenue": 3896,
+      "previous": 3583,
+      "orders": 35,
+      "previousOrders": 33,
+      "returning": 14,
+      "previousReturning": 12
+    },
+    {
+      "date": "2026-10-12",
+      "revenue": 3452,
+      "previous": 3065,
+      "orders": 31,
+      "previousOrders": 28,
+      "returning": 13,
+      "previousReturning": 10
+    },
+    {
+      "date": "2026-10-13",
+      "revenue": 2718,
+      "previous": 2646,
+      "orders": 24,
+      "previousOrders": 24,
+      "returning": 9,
+      "previousReturning": 9
+    },
+    {
+      "date": "2026-10-14",
+      "revenue": 2589,
+      "previous": 2289,
+      "orders": 24,
+      "previousOrders": 21,
+      "returning": 9,
+      "previousReturning": 8
+    },
+    {
+      "date": "2026-10-15",
+      "revenue": 2624,
+      "previous": 2453,
+      "orders": 24,
+      "previousOrders": 21,
+      "returning": 9,
+      "previousReturning": 8
+    }
+  ],
+  "weekly": [
+    {
+      "week": "2026-07-24",
+      "ceramics": 5372,
+      "linen": 4752,
+      "lamps": 2575,
+      "kitchen": 2944,
+      "gifts": 1896,
+      "firstTime": 101,
+      "returning": 56
+    },
+    {
+      "week": "2026-07-31",
+      "ceramics": 5363,
+      "linen": 4874,
+      "lamps": 2741,
+      "kitchen": 3049,
+      "gifts": 1948,
+      "firstTime": 103,
+      "returning": 58
+    },
+    {
+      "week": "2026-08-07",
+      "ceramics": 5285,
+      "linen": 4661,
+      "lamps": 3003,
+      "kitchen": 3024,
+      "gifts": 1973,
+      "firstTime": 103,
+      "returning": 57
+    },
+    {
+      "week": "2026-08-14",
+      "ceramics": 5027,
+      "linen": 4591,
+      "lamps": 3073,
+      "kitchen": 2852,
+      "gifts": 1926,
+      "firstTime": 100,
+      "returning": 57
+    },
+    {
+      "week": "2026-08-21",
+      "ceramics": 4889,
+      "linen": 4182,
+      "lamps": 3151,
+      "kitchen": 3105,
+      "gifts": 2049,
+      "firstTime": 100,
+      "returning": 56
+    },
+    {
+      "week": "2026-08-28",
+      "ceramics": 5299,
+      "linen": 4220,
+      "lamps": 3252,
+      "kitchen": 3047,
+      "gifts": 2059,
+      "firstTime": 99,
+      "returning": 61
+    },
+    {
+      "week": "2026-09-04",
+      "ceramics": 5189,
+      "linen": 4235,
+      "lamps": 3699,
+      "kitchen": 3228,
+      "gifts": 2234,
+      "firstTime": 102,
+      "returning": 63
+    },
+    {
+      "week": "2026-09-11",
+      "ceramics": 5883,
+      "linen": 4720,
+      "lamps": 4039,
+      "kitchen": 3453,
+      "gifts": 2409,
+      "firstTime": 112,
+      "returning": 71
+    },
+    {
+      "week": "2026-09-18",
+      "ceramics": 6826,
+      "linen": 5259,
+      "lamps": 4666,
+      "kitchen": 4012,
+      "gifts": 2754,
+      "firstTime": 128,
+      "returning": 81
+    },
+    {
+      "week": "2026-09-25",
+      "ceramics": 6819,
+      "linen": 5062,
+      "lamps": 5093,
+      "kitchen": 3999,
+      "gifts": 2952,
+      "firstTime": 127,
+      "returning": 86
+    },
+    {
+      "week": "2026-10-02",
+      "ceramics": 6293,
+      "linen": 4774,
+      "lamps": 4814,
+      "kitchen": 3454,
+      "gifts": 2655,
+      "firstTime": 118,
+      "returning": 77
+    },
+    {
+      "week": "2026-10-09",
+      "ceramics": 5963,
+      "linen": 4249,
+      "lamps": 4653,
+      "kitchen": 3409,
+      "gifts": 2749,
+      "firstTime": 114,
+      "returning": 74
+    }
+  ],
+  "channels": [
+    {
+      "id": "store",
+      "label": "Online store",
+      "revenue": 55586
+    },
+    {
+      "id": "social",
+      "label": "Instagram",
+      "revenue": 16292
+    },
+    {
+      "id": "wholesale",
+      "label": "Wholesale",
+      "revenue": 11501
+    },
+    {
+      "id": "market",
+      "label": "Market stall",
+      "revenue": 7667
+    },
+    {
+      "id": "registry",
+      "label": "Gift registry",
+      "revenue": 4792
+    }
+  ],
+  "topProducts": [
+    {
+      "name": "Paper globe lamp",
+      "sold": 153,
+      "revenue": 11322
+    },
+    {
+      "name": "Linen duvet cover",
+      "sold": 59,
+      "revenue": 9912
+    },
+    {
+      "name": "Enamel stockpot",
+      "sold": 83,
+      "revenue": 7968
+    },
+    {
+      "name": "Stoneware mug",
+      "sold": 378,
+      "revenue": 6804
+    },
+    {
+      "name": "Wool throw",
+      "sold": 46,
+      "revenue": 5152
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-1",
+      "column": "to-pack",
+      "title": "6 stoneware mugs",
+      "label": "fragile",
+      "due": "2026-10-16",
+      "order": "FH-14853",
+      "assignee": "GN"
+    },
+    {
+      "id": "card-2",
+      "column": "to-pack",
+      "title": "Linen duvet cover and napkins",
+      "label": "gift",
+      "due": "2026-10-16",
+      "order": "FH-14843",
+      "assignee": "RV"
+    },
+    {
+      "id": "card-3",
+      "column": "to-pack",
+      "title": "Brass reading lamp",
+      "label": "fragile",
+      "due": "2026-10-19",
+      "order": "FH-14832",
+      "assignee": "NT"
+    },
+    {
+      "id": "card-4",
+      "column": "to-pack",
+      "title": "Wool throw for Lisbon",
+      "label": "abroad",
+      "due": "2026-10-19",
+      "order": "FH-14826",
+      "assignee": "CA"
+    },
+    {
+      "id": "card-5",
+      "column": "to-pack",
+      "title": "12 cherry wood spoons",
+      "label": "wholesale",
+      "due": "2026-10-20",
+      "order": "FH-14821",
+      "assignee": "DR"
+    },
+    {
+      "id": "card-6",
+      "column": "packing",
+      "title": "Speckled serving platter",
+      "label": "fragile",
+      "due": "2026-10-15",
+      "order": "FH-14818",
+      "assignee": "CR"
+    },
+    {
+      "id": "card-7",
+      "column": "packing",
+      "title": "Two paper globe lamps",
+      "label": "rush",
+      "due": "2026-10-15",
+      "order": "FH-14816",
+      "assignee": "DB"
+    },
+    {
+      "id": "card-8",
+      "column": "packing",
+      "title": "Enamel stockpot",
+      "label": "rush",
+      "due": "2026-10-16",
+      "order": "FH-14808",
+      "assignee": "DH"
+    },
+    {
+      "id": "card-9",
+      "column": "packing",
+      "title": "Napkins for a wedding, 40 pieces",
+      "label": "wholesale",
+      "due": "2026-10-19",
+      "order": "FH-14797",
+      "assignee": "GN"
+    },
+    {
+      "id": "card-10",
+      "column": "ready",
+      "title": "Beeswax candles, 3 pairs",
+      "label": "gift",
+      "due": "2026-10-15",
+      "order": "FH-14790",
+      "assignee": "RV"
+    },
+    {
+      "id": "card-11",
+      "column": "ready",
+      "title": "Oak chopping board",
+      "label": "gift",
+      "due": "2026-10-15",
+      "order": "FH-14783",
+      "assignee": "NT"
+    },
+    {
+      "id": "card-12",
+      "column": "ready",
+      "title": "Pasta bowls for Oslo, set of 8",
+      "label": "abroad",
+      "due": "2026-10-16",
+      "order": "FH-14773",
+      "assignee": "CA"
+    },
+    {
+      "id": "card-13",
+      "column": "shipped",
+      "title": "Waffle bath towels, 4 pieces",
+      "label": "rush",
+      "due": "2026-10-14",
+      "order": "FH-14771",
+      "assignee": "DR"
+    },
+    {
+      "id": "card-14",
+      "column": "shipped",
+      "title": "Glazed bud vases, 2 pieces",
+      "label": "fragile",
+      "due": "2026-10-14",
+      "order": "FH-14770",
+      "assignee": "CR"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-1",
+      "title": "Weekly planning",
+      "kind": "team",
+      "weekly": true,
+      "start": "2026-10-12T09:00:00.000Z",
+      "end": "2026-10-12T09:30:00.000Z"
+    },
+    {
+      "id": "event-2",
+      "title": "Photo shoot: autumn lamps",
+      "kind": "studio",
+      "weekly": false,
+      "start": "2026-10-12T10:30:00.000Z",
+      "end": "2026-10-12T12:00:00.000Z"
+    },
+    {
+      "id": "event-3",
+      "title": "Supplier call: Porto linen",
+      "kind": "buying",
+      "weekly": false,
+      "start": "2026-10-12T13:00:00.000Z",
+      "end": "2026-10-12T14:00:00.000Z"
+    },
+    {
+      "id": "event-4",
+      "title": "Courier pickup",
+      "kind": "shipping",
+      "weekly": true,
+      "start": "2026-10-12T15:00:00.000Z",
+      "end": "2026-10-12T16:00:00.000Z"
+    },
+    {
+      "id": "event-5",
+      "title": "Kiln test, moss glaze",
+      "kind": "studio",
+      "weekly": false,
+      "start": "2026-10-13T09:30:00.000Z",
+      "end": "2026-10-13T11:00:00.000Z"
+    },
+    {
+      "id": "event-6",
+      "title": "Support handover",
+      "kind": "team",
+      "weekly": false,
+      "start": "2026-10-13T11:30:00.000Z",
+      "end": "2026-10-13T12:30:00.000Z"
+    },
+    {
+      "id": "event-7",
+      "title": "Holiday catalog review",
+      "kind": "marketing",
+      "weekly": false,
+      "start": "2026-10-13T14:00:00.000Z",
+      "end": "2026-10-13T15:30:00.000Z"
+    },
+    {
+      "id": "event-8",
+      "title": "Stock count: ceramics",
+      "kind": "stock",
+      "weekly": false,
+      "start": "2026-10-14T09:00:00.000Z",
+      "end": "2026-10-14T10:00:00.000Z"
+    },
+    {
+      "id": "event-9",
+      "title": "New packer, first day",
+      "kind": "team",
+      "weekly": false,
+      "start": "2026-10-14T11:00:00.000Z",
+      "end": "2026-10-14T12:00:00.000Z"
+    },
+    {
+      "id": "event-10",
+      "title": "Wholesale visit: Oak & Co",
+      "kind": "buying",
+      "weekly": false,
+      "start": "2026-10-14T13:00:00.000Z",
+      "end": "2026-10-14T14:30:00.000Z"
+    },
+    {
+      "id": "event-11",
+      "title": "Courier pickup",
+      "kind": "shipping",
+      "weekly": true,
+      "start": "2026-10-14T15:00:00.000Z",
+      "end": "2026-10-14T16:00:00.000Z"
+    },
+    {
+      "id": "event-12",
+      "title": "Newsletter draft",
+      "kind": "marketing",
+      "weekly": false,
+      "start": "2026-10-15T10:00:00.000Z",
+      "end": "2026-10-15T11:30:00.000Z"
+    },
+    {
+      "id": "event-13",
+      "title": "Damaged parcels",
+      "kind": "problem",
+      "weekly": false,
+      "start": "2026-10-15T13:00:00.000Z",
+      "end": "2026-10-15T14:00:00.000Z"
+    },
+    {
+      "id": "event-14",
+      "title": "Lamp samples arrive",
+      "kind": "buying",
+      "weekly": false,
+      "start": "2026-10-16T09:00:00.000Z",
+      "end": "2026-10-16T10:30:00.000Z"
+    },
+    {
+      "id": "event-15",
+      "title": "Team lunch",
+      "kind": "team",
+      "weekly": false,
+      "start": "2026-10-16T11:30:00.000Z",
+      "end": "2026-10-16T12:30:00.000Z"
+    },
+    {
+      "id": "event-16",
+      "title": "Courier pickup",
+      "kind": "shipping",
+      "weekly": true,
+      "start": "2026-10-16T15:00:00.000Z",
+      "end": "2026-10-16T16:00:00.000Z"
+    }
+  ],
+  "conversation": {
+    "customer": "Carolyne Prosacco",
+    "initials": "CP",
+    "order": "FH-14683",
+    "messages": [
+      {
+        "id": "question",
+        "from": "customer",
+        "text": "Hi, my order FH-14683 was meant to arrive yesterday and it's a birthday present for Saturday. Do you know where it is?"
+      },
+      {
+        "id": "answer",
+        "from": "agent",
+        "text": "Hi Carolyne, your parcel missed its connection last night. It reached the depot in your city at 7 this morning and is due tomorrow before noon, so it will be there for Saturday."
+      },
+      {
+        "id": "thanks",
+        "from": "customer",
+        "text": "Great, thank you. Can the driver leave it with a neighbor if I'm out?"
+      },
+      {
+        "id": "neighbor",
+        "from": "agent",
+        "text": "Yes. I added a note for the driver to try next door first. You will get a text when it is delivered."
+      }
+    ],
+    "steps": [
+      {
+        "id": "order",
+        "title": "Looked up order FH-14683",
+        "time": "0.4s"
+      },
+      {
+        "id": "carrier",
+        "title": "Checked the carrier",
+        "time": "1.2s"
+      }
+    ]
+  }
+}
