@@ -9,6 +9,12 @@ Components in `components/ui`. https://github.com/shadcn-ui/ui
 
 Copyright (c) 2023 shadcn
 
+## ReUI
+
+Components in `components/reui`. https://github.com/keenthemes/reui
+
+Copyright (c) 2025 Keenthemes Inc
+
 ## Radix custom color generator
 
 The scale math in `lib/engine/radix.ts` is ported from
