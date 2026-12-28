@@ -9,6 +9,13 @@ Components in `components/ui`. https://github.com/shadcn-ui/ui
 
 Copyright (c) 2023 shadcn
 
+## Radix custom color generator
+
+The scale math in `lib/engine/radix.ts` is ported from
+`components/generate-radix-colors.tsx`. https://github.com/radix-ui/website
+
+Copyright (c) 2024 WorkOS
+
 ---
 
 Each project above is distributed under these terms:
