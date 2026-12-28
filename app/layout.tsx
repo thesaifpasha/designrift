@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 
 import "./globals.css"
+import { ThemeRuntime } from "@/components/site/theme-runtime"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -46,6 +47,7 @@ export default function RootLayout({
           type="font/woff2"
           crossOrigin=""
         />
+        <ThemeRuntime />
       </head>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
