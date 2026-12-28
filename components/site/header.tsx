@@ -1,0 +1,60 @@
+"use client"
+
+import Link from "next/link"
+
+import { LogoWord } from "@/components/logo"
+import { Button } from "@/components/ui/button"
+import { REPO } from "@/lib/site"
+import { applyRandomPreset } from "@/lib/theme-store"
+import { useOnScroll } from "@/lib/use-on-scroll"
+import { cn } from "@/lib/utils"
+
+import { GitHubIcon } from "./github-icon"
+import { Glass } from "./glass"
+import { LogoButton } from "./logo-button"
+import { ModeToggle } from "./mode-toggle"
+
+/** Lies flat on the page at the top and becomes a pane of glass above it. */
+export function SiteHeader() {
+  const floating = useOnScroll(isAwayFromTop)
+
+  return (
+    <header className="sticky top-0 z-40 mx-auto w-full max-w-7xl px-2 pt-2 sm:px-5">
+      <div className="relative flex h-14 items-center gap-1 px-3">
+        <Glass
+          className={cn(
+            "-z-10 transition-[opacity,scale] duration-300 ease-out",
+            !floating && "scale-[0.985] opacity-0"
+          )}
+        />
+        <LogoButton onPress={applyRandomPreset} className="size-7" />
+        <Link
+          href="/"
+          aria-label="DesignRift home"
+          className="mr-auto rounded-sm px-1 transition-opacity duration-150 outline-none hover:opacity-65 focus-visible:ring-3 focus-visible:ring-ring"
+        >
+          <LogoWord className="h-7" />
+        </Link>
+        <nav aria-label="Main" className="flex items-center gap-1">
+          <Button variant="ghost" render={<Link href="/editor" />}>
+            Editor
+          </Button>
+          <Button variant="ghost" render={<Link href="/docs" />}>
+            Docs
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="DesignRift on GitHub"
+            render={<a href={`https://github.com/${REPO}`} />}
+          >
+            <GitHubIcon />
+          </Button>
+        </nav>
+        <ModeToggle />
+      </div>
+    </header>
+  )
+}
+
+const isAwayFromTop = () => window.scrollY > 16
