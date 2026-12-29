@@ -1,10 +1,15 @@
+---
+title: How the colors are made
+description: From one color to a whole theme, without any AI.
+---
+
 There is no AI and no randomness in DesignRift. A theme is calculated from your parameters, step by step, and the code is open.
 
 ## It starts with Radix
 
 The heart of it is the [custom palette generator by Radix](https://www.radix-ui.com/colors/custom), which we ported from its open source code. It takes your color and blends the closest of the hand-tuned Radix scales into a new one with 12 steps. Each step has a job.
 
-<!-- demo: scales -->
+<ScalesDemo />
 
 | Steps     | Made for                                    |
 | --------- | ------------------------------------------- |
@@ -20,7 +25,7 @@ One scale comes from your brand color and one is gray. A `secondary` color adds 
 
 Plain gray looks lifeless next to a warm brand color. Tint decides how much color goes into the page, cards, borders and grays. Try it on this website:
 
-<!-- demo: tint -->
+<TintDemo />
 
 The hue comes from your brand color, or from `canvas` if you set one. A muted color tints less than a vivid one, and pure gray doesn't tint at all. Radix tunes its scales for nearly neutral pages, so on a tinted page we raise the color in fills and borders to match. Otherwise a golden page would get dusty gray buttons.
 

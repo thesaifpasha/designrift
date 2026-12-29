@@ -1,3 +1,8 @@
+---
+title: Terms of use
+description: What you may do with DesignRift and what we don't promise.
+---
+
 Last updated: December 28, 2026
 
 DesignRift is a free, open source website that makes color themes. These terms cover the website and its API at designrift.vercel.app. By using them you agree to these terms.

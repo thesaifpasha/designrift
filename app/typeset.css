@@ -12,6 +12,11 @@
       @apply mt-12 headline text-xl first:mt-0;
     }
 
+    /* Together with the padding in globals.css, clear of both bars on phones. */
+    > :is(h2, h3) {
+      @apply scroll-mt-6!;
+    }
+
     > h2 + * {
       @apply mt-3;
     }
@@ -42,6 +47,11 @@
       @apply whitespace-nowrap;
     }
 
+    /* Prompts are sentences, so they wrap instead of scrolling. */
+    pre:has(> .language-text) {
+      @apply w-auto! whitespace-pre-wrap;
+    }
+
     .table-scroll {
       @apply overflow-x-auto;
 
@@ -66,20 +76,5 @@
         @apply min-w-56;
       }
     }
-  }
-
-  /* Highlighted code uses the readable text shades, so it is AA on a card. */
-  .code {
-    --code-foreground: var(--card-foreground);
-    --code-background: transparent;
-    --code-token-constant: var(--info-text);
-    --code-token-string: var(--primary-text);
-    --code-token-string-expression: var(--primary-text);
-    --code-token-comment: var(--muted-foreground);
-    --code-token-keyword: var(--info-text);
-    --code-token-parameter: var(--card-foreground);
-    --code-token-function: var(--card-foreground);
-    --code-token-punctuation: var(--muted-foreground);
-    --code-token-link: var(--primary-text);
   }
 }

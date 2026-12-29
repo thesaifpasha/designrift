@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next"
 
-import { PAGES, pageHref } from "@/components/docs/pages"
 import { SITE_URL } from "@/lib/site"
+import { source } from "@/lib/source"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/editor", ...PAGES.map(pageHref), "/terms", "/policy"]
+  const docs = source.getPages().map(({ url }) => url)
+  const paths = ["", "/editor", ...docs, "/terms", "/policy"]
   return paths.map((path) => ({ url: `${SITE_URL}${path}` }))
 }

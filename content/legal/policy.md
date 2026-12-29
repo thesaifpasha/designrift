@@ -1,3 +1,8 @@
+---
+title: Privacy
+description: No accounts, no analytics, no cookies. What stays in your browser and what our server sees.
+---
+
 Last updated: December 28, 2026
 
 DesignRift has no accounts, no analytics, no ads and no tracking. We don't set cookies. This page explains the little that is left.
