@@ -10,6 +10,7 @@ import { HeroBoard } from "@/components/home/hero-board"
 import { Interfaces } from "@/components/home/interfaces"
 import {
   NowWearing,
+  ResetTheme,
   SiteMark,
   type PresetIndex,
 } from "@/components/home/now-wearing"
@@ -22,7 +23,6 @@ import { agentPrompt } from "@/lib/commands"
 import { specToParams } from "@/lib/engine/spec"
 import { PRESETS, findPreset } from "@/lib/engine/presets"
 import { PROMPTS } from "@/lib/prompts"
-import { DEFAULT_QUERY } from "@/lib/site-theme"
 import { createSwatch } from "@/lib/swatch"
 
 /** How many of the most popular presets move past. The editor has the rest. */
@@ -45,7 +45,6 @@ export default function HomePage() {
       { name, slug },
     ])
   )
-  index[DEFAULT_QUERY] = { name: "DesignRift" }
   const prompts = PROMPTS.flatMap(([text, slug]) => {
     const preset = findPreset(slug)
     return preset
@@ -91,6 +90,7 @@ export default function HomePage() {
               <>
                 <SiteMark className="size-5 shrink-0" />
                 <NowWearing presets={index} />
+                <ResetTheme />
               </>
             }
             end={
