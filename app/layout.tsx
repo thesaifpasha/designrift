@@ -55,6 +55,11 @@ export default function RootLayout({
           type="font/woff2"
           crossOrigin=""
         />
+        {/*
+          Makes UI SDK add its styles without a <style> element. A late one lays
+          out the whole page again.
+        */}
+        <meta property="csp-nonce" />
         <ThemeRuntime />
       </head>
       <body>
