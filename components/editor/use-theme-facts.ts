@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import type { ColorFormat } from "@/lib/engine/format"
 import type { ThemeSpec } from "@/lib/engine/spec"
 
+import { isSame } from "./history"
 import type { ThemeFacts } from "./theme-facts"
 import type { ThemeJob } from "./theme-worker"
 
@@ -14,6 +15,7 @@ let worker: Worker | undefined
  * The facts of the theme being edited. They take several engine runs, so a
  * worker does them and dragging a color only costs the page a repaint. While
  * the worker is busy, only the newest theme waits; the ones between are skipped.
+ * The setter is for facts that somebody else has already found.
  */
 export function useThemeFacts(spec: ThemeSpec, initial: ThemeFacts) {
   const [facts, setFacts] = useState(initial)
@@ -28,13 +30,15 @@ export function useThemeFacts(spec: ThemeSpec, initial: ThemeFacts) {
       while (line.next) {
         const next = line.next
         line.next = undefined
-        setFacts(await run<ThemeFacts>({ type: "facts", spec: next }))
+        const latest = await run<ThemeFacts>({ type: "facts", spec: next })
+        // Often it only confirms what the server sent, and nothing renders.
+        setFacts((now) => (isSame(now.spec, latest.spec) ? now : latest))
       }
       line.busy = false
     })()
   }, [spec])
 
-  return facts
+  return [facts, setFacts] as const
 }
 
 /** The stylesheet for a theme, or undefined until it has been written once. */

@@ -1,12 +1,11 @@
 "use client"
 
 import { useShortcut } from "@ui-sdk/react/shortcuts"
-import { useSearchParams } from "next/navigation"
 import {
   createContext,
   use,
   useCallback,
-  useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react"
@@ -20,8 +19,10 @@ import {
   type Origin,
 } from "@/lib/theme-store"
 
+import { Address } from "./address"
 import {
   commit,
+  isSame,
   preview,
   redo,
   startHistory,
@@ -32,8 +33,6 @@ import { shuffle } from "./shuffle"
 import type { ThemeFacts } from "./theme-facts"
 import type { Lockable, PresetCard } from "./types"
 import { useThemeFacts } from "./use-theme-facts"
-
-const URL_DELAY_MS = 250
 
 /** Everything where Space already means something. */
 const USES_SPACE =
@@ -73,72 +72,65 @@ export function useEditor(): Editor {
  * changes. The demos don't: they get new colors from the page's stylesheet.
  */
 export function EditorProvider({
-  shared,
-  query,
   initialFacts,
   presets,
   primaries,
   children,
 }: {
-  /** The theme in the URL, if it had one. */
-  shared?: ThemeSpec
-  /** The query `shared` was read from. */
-  query: string
+  /** About the start theme. */
   initialFacts: ThemeFacts
   presets: PresetCard[]
   primaries: Suggestion[]
   children: React.ReactNode
 }) {
   const site = useSiteTheme()
-  const address = useSearchParams().toString()
-  // Coming back to a page whose address was rewritten while editing, the
-  // server's answer is outdated and the site still wears the newer theme.
-  const [linked] = useState(address === query ? shared : undefined)
   const [state, setState] = useState<{
     history: History<ThemeSpec>
-    untouched: boolean
-  }>({ history: startHistory(linked ?? site), untouched: !linked })
+    /** Nobody has changed the theme on this visit, so it is the site's. */
+    following: boolean
+  }>({ history: startHistory(site), following: true })
   const [locks, setLocks] = useState({
     color: false,
     tint: false,
     radius: false,
   })
 
-  // The visitor's own theme is only known once the page is interactive.
-  if (state.untouched && state.history.present !== site) {
-    setState({ history: startHistory(site), untouched: true })
+  // A saved theme is only known once the page is interactive. And while Next.js
+  // hides the editor, another one can be picked on the homepage.
+  if (state.following && !isSame(state.history.present, site)) {
+    setState({ history: adopt(state.history, site), following: true })
   }
+  useLayoutEffect(
+    () => () => setState((now) => ({ ...now, following: true })),
+    []
+  )
 
   const { history } = state
   const spec = history.present
-  const facts = useThemeFacts(spec, initialFacts)
+  const [facts, setFacts] = useThemeFacts(spec, initialFacts)
   const frame = useRef(0)
 
-  useEffect(() => {
-    if (linked) void applyTheme(linked)
-    else warmUp()
-  }, [linked])
-
-  useEffect(() => {
-    if (window.location.search.slice(1) === facts.query) return
-    const timer = setTimeout(() => {
-      window.history.replaceState(null, "", `?${facts.query}`)
-    }, URL_DELAY_MS)
-    return () => clearTimeout(timer)
-  }, [facts.query])
+  const arrive = (linked?: ThemeSpec, linkedFacts?: ThemeFacts) => {
+    // Whoever was faster than the address keeps what they chose.
+    if (!state.following) return
+    if (linkedFacts) setFacts(linkedFacts)
+    if (!linked || isSame(linked, site)) return warmUp()
+    setState({ history: adopt(history, linked), following: false })
+    void applyTheme(linked)
+  }
 
   // Stable, so the preset tiles can sit out every other change.
   const replace = useCallback((next: ThemeSpec, origin?: Origin) => {
     cancelAnimationFrame(frame.current)
     setState((now) => ({
       history: commit(now.history, next),
-      untouched: false,
+      following: false,
     }))
     void applyTheme(next, origin)
   }, [])
   const show = (next: History<ThemeSpec>) => {
     cancelAnimationFrame(frame.current)
-    setState({ history: next, untouched: false })
+    setState({ history: next, following: false })
     void applyTheme(next.present)
   }
   const shuffleTheme = (origin?: Origin) =>
@@ -172,7 +164,7 @@ export function EditorProvider({
         primaries,
         drag: (change) => {
           const next = { ...spec, ...change }
-          setState({ history: preview(history, next), untouched: false })
+          setState({ history: preview(history, next), following: false })
           // Pointers can report faster than the screen repaints.
           cancelAnimationFrame(frame.current)
           frame.current = requestAnimationFrame(() => void applyTheme(next))
@@ -187,7 +179,17 @@ export function EditorProvider({
         redo: canRedo ? goForward : undefined,
       }}
     >
+      <Address spec={spec} facts={facts} onRead={arrive} />
       {children}
     </EditorContext>
   )
+}
+
+/** Takes over a theme that was chosen elsewhere. Undo leads back, if there is a way back. */
+function adopt(
+  history: History<ThemeSpec>,
+  theme: ThemeSpec
+): History<ThemeSpec> {
+  const unused = history.past.length + history.future.length === 0
+  return unused ? startHistory(theme) : commit(history, theme)
 }

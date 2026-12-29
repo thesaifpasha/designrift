@@ -123,6 +123,7 @@ export function StrengthPicker({ compact }: { compact?: boolean }) {
   const { spec, facts, change } = useEditor()
   return (
     <RadioGroup
+      data-values
       aria-label="Background strength"
       value={spec.tint}
       onValueChange={(tint) => tint && change({ tint: tint as Tint })}

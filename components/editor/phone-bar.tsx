@@ -54,6 +54,7 @@ export function PhoneBar() {
     >
       <Popover>
         <PopoverTrigger
+          data-values
           aria-label={`Color, ${spec.color}`}
           style={{ backgroundColor: spec.color }}
           className="size-11 shrink-0 press rounded-md border outline-none focus-visible:ring-3 focus-visible:ring-ring"

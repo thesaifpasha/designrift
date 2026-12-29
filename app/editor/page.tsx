@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
+import { Suspense } from "react"
 
 import { Editor } from "@/components/editor/editor"
 import { describeTheme } from "@/components/editor/theme-facts"
 import { PRESET_CARDS } from "@/components/editor/preset-cards"
 import { toRuntimeCss } from "@/lib/engine/format"
-import { parseSpec, type ThemeSpec } from "@/lib/engine/spec"
+import { parseSpec } from "@/lib/engine/spec"
 import { PRIMARIES } from "@/lib/engine/suggestions"
 import { createTheme } from "@/lib/engine/theme"
 import { DEFAULT_THEME, THEME_STYLE_ID } from "@/lib/site-theme"
@@ -15,21 +16,15 @@ export const metadata: Metadata = {
     "Shape a light and dark shadcn/ui theme from one color, see it on working apps, and install it with one command.",
 }
 
-export default async function EditorPage({
-  searchParams,
-}: PageProps<"/editor">) {
-  const query = toQuery(await searchParams)
-  // A link that doesn't hold a theme opens the one the visitor already wears.
-  const { spec } = parseSpec(query)
-
+/** The same for everyone, so it is ready in advance. The theme comes on top. */
+export default function EditorPage({ searchParams }: PageProps<"/editor">) {
   return (
     <>
-      {spec && <FirstPaint spec={spec} />}
+      <Suspense>
+        <LinkedColors searchParams={searchParams} />
+      </Suspense>
       <Editor
-        key={query.toString()}
-        shared={spec}
-        query={query.toString()}
-        initialFacts={describeTheme(spec ?? DEFAULT_THEME)}
+        initialFacts={describeTheme(DEFAULT_THEME)}
         presets={PRESET_CARDS}
         primaries={PRIMARIES}
       />
@@ -38,17 +33,27 @@ export default async function EditorPage({
 }
 
 /**
- * Puts a linked theme on before the browser paints, so it never flashes the
- * visitor's own. As plain HTML, the script runs on a page load and is ignored
- * on client navigation, where the editor applies the theme itself.
+ * Puts the theme in the address on before the browser paints, and leaves what
+ * the controls need to show it for address.tsx. As plain HTML, the script runs
+ * on a page load and is ignored on client navigation, where the editor reads the
+ * address itself.
  */
-function FirstPaint({ spec }: { spec: ThemeSpec }) {
-  const css = JSON.stringify(toRuntimeCss(createTheme(spec)))
-  const script = `document.getElementById("${THEME_STYLE_ID}").textContent=${css}`
+async function LinkedColors({
+  searchParams,
+}: Pick<PageProps<"/editor">, "searchParams">) {
+  const { spec } = parseSpec(toQuery(await searchParams))
+  const script = [
+    spec
+      ? `document.getElementById("${THEME_STYLE_ID}").textContent=${JSON.stringify(toRuntimeCss(createTheme(spec)))};window.linkedTheme=${JSON.stringify(describeTheme(spec))}`
+      : "delete document.documentElement.dataset.unread",
+    "delete document.documentElement.dataset.awaiting",
+  ]
   return (
     <div
       hidden
-      dangerouslySetInnerHTML={{ __html: `<script>${script}</script>` }}
+      dangerouslySetInnerHTML={{
+        __html: `<script>${script.join(";")}</script>`,
+      }}
     />
   )
 }

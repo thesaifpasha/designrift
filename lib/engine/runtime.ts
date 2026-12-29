@@ -4,5 +4,5 @@
  */
 export { toRuntimeCss } from "./format"
 export { PRESETS } from "./presets"
-export { specToParams } from "./spec"
+export { parseSpec, specToParams } from "./spec"
 export { checkContrast, createTheme } from "./theme"
