@@ -1,6 +1,6 @@
 "use client"
 
-import { Fragment, useRef } from "react"
+import { Fragment, startTransition, useEffect, useRef, useState } from "react"
 
 import { cn } from "@/lib/utils"
 
@@ -12,22 +12,42 @@ export function Marquee<T>({
   items,
   render,
   seconds,
-  repeat = 1,
   reverse,
   className,
 }: {
   items: T[]
-  /** `copy` marks repetitions: same look, but skipped by Tab. */
+  /** `copy` marks the repetition: same look, but skipped by Tab. */
   render: (item: T, copy: boolean) => React.ReactNode
   /** Time for all items to pass once. */
   seconds: number
-  /** How often the items repeat before the loop, so short rows fill wide screens. */
-  repeat?: number
   reverse?: boolean
   className?: string
 }) {
   const track = useRef<HTMLDivElement>(null)
   const frame = useRef(0)
+  const first = useRef<HTMLDivElement>(null)
+  const [copies, setCopies] = useState(0)
+
+  // The row needs to repeat once its end comes into view, minutes later on most
+  // screens. So the copies wait until half of the way there is done.
+  useEffect(() => {
+    if (!first.current) return
+    let timer = 0
+    const observer = new IntersectionObserver(([{ boundingClientRect }]) => {
+      if (!boundingClientRect.width) return
+      observer.disconnect()
+      const screens = window.innerWidth / boundingClientRect.width
+      timer = window.setTimeout(
+        () => startTransition(() => setCopies(Math.ceil(screens))),
+        Math.max(0, 1 - screens) * seconds * 500
+      )
+    })
+    observer.observe(first.current)
+    return () => {
+      observer.disconnect()
+      clearTimeout(timer)
+    }
+  }, [seconds])
 
   const easeTo = (target: number) => {
     const animation = track.current?.getAnimations()[0]
@@ -43,6 +63,9 @@ export function Marquee<T>({
     frame.current = requestAnimationFrame(step)
   }
 
+  const set = (copy: boolean) =>
+    items.map((item, i) => <Fragment key={i}>{render(item, copy)}</Fragment>)
+
   return (
     <div
       className={cn("overflow-hidden", className)}
@@ -53,30 +76,41 @@ export function Marquee<T>({
     >
       <div
         ref={track}
-        className={cn("flex w-max marquee", reverse && "marquee-reverse")}
+        className={cn(
+          "relative flex w-max marquee",
+          // Its end is at the right edge and moves out of sight. Without motion
+          // it starts at the left, or nobody could get to its beginning.
+          reverse && "left-full motion-reduce:left-0"
+        )}
         style={
           {
-            "--marquee-duration": `${seconds * repeat}s`,
+            "--marquee-duration": `${seconds}s`,
+            "--marquee-from": reverse ? "-100%" : "0%",
+            "--marquee-to": reverse ? "0%" : "-100%",
           } as React.CSSProperties
         }
       >
-        {/* Two identical halves. The animation moves by one of them. */}
-        {Array.from({ length: repeat * 2 }, (_, round) => {
-          const copy = round > 0
-          return (
-            <div
-              key={round}
-              aria-hidden={copy || undefined}
-              className="flex shrink-0 gap-3 pr-3"
-              // Keeps focus out of hidden copies when they are clicked.
-              onMouseDown={copy ? (event) => event.preventDefault() : undefined}
-            >
-              {items.map((item, i) => (
-                <Fragment key={i}>{render(item, copy)}</Fragment>
-              ))}
-            </div>
-          )
-        })}
+        <div ref={first} className="flex gap-3 pr-3">
+          {set(false)}
+        </div>
+        {copies > 0 && (
+          <div
+            aria-hidden
+            // Beside the first set, so they take no part in the layout.
+            className={cn(
+              "absolute flex w-max",
+              reverse ? "right-full" : "left-full"
+            )}
+            // Keeps focus out of the copies when they are clicked.
+            onMouseDown={(event) => event.preventDefault()}
+          >
+            {Array.from({ length: copies }, (_, i) => (
+              <div key={i} className="flex gap-3 pr-3">
+                {set(true)}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   )
