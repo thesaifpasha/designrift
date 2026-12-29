@@ -28,12 +28,10 @@ import { ControlPanel } from "./control-panel"
 import { useEditor } from "./editor-provider"
 import { ShuffleButton } from "./history-buttons"
 import { usePresetsLink } from "./use-presets-link"
+import { NARROW } from "./wake-on-width"
 
 /** At half height the preview above stays visible and usable. */
 const HALF = 0.55
-
-/** Where Tailwind's `lg:hidden` still shows this bar. */
-const NARROW = "(width < 64rem)"
 
 /** Below 1024px: the quick controls, and a drawer with the full panel. */
 export function PhoneBar() {
