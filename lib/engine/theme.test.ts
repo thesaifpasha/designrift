@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest"
 
 import { contrast, fromOklch, parseColor, toOklch } from "./color"
-import { TINTS, parseSpec, specToParams, type ThemeSpec } from "./spec"
+import { parseSpec, specToParams, type ThemeSpec } from "./spec"
 import { checkContrast, createTheme } from "./theme"
+import { TINTS } from "./tints"
 import { PRESETS, closestPresets, searchPresets } from "./presets"
 
 /** Evenly spread over the whole sRGB cube, plus the awkward corners. */

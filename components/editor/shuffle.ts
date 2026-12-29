@@ -1,11 +1,11 @@
 import { formatColor, parseColor } from "@/components/reui/color-picker"
-import type { ThemeSpec, Tint } from "@/lib/engine/spec"
+import type { ThemeSpec } from "@/lib/engine/spec"
+import { TINTS } from "@/lib/engine/tints"
 import { isGray } from "@/lib/is-gray"
 
 import type { Lockable, PresetCard } from "./types"
 
 const RADII = [0, 0.25, 0.5, 0.625, 0.75, 1, 1.25, 1.5]
-const TINTS: Tint[] = ["none", "soft", "rich", "full"]
 
 /** A new look: half the time from the library, otherwise made up on the spot. */
 export function shuffle(
@@ -78,6 +78,6 @@ function between(min: number, max: number): number {
   return min + Math.random() * (max - min)
 }
 
-function pick<T>(items: T[]): T {
+function pick<T>(items: readonly T[]): T {
   return items[Math.floor(Math.random() * items.length)]
 }

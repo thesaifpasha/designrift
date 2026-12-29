@@ -1,10 +1,6 @@
 import { parseColor } from "./color"
 import { findPreset } from "./presets"
-
-export const TINTS = ["none", "soft", "rich", "full"] as const
-
-/** How much of the canvas color backgrounds, cards and borders carry. */
-export type Tint = (typeof TINTS)[number]
+import { TINTS, type Tint } from "./tints"
 
 /** Everything needed to rebuild a theme. It fits in a URL, so nothing is stored. */
 export interface ThemeSpec {

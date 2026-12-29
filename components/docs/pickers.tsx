@@ -1,7 +1,8 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { TINTS, type ThemeSpec } from "@/lib/engine/spec"
+import type { ThemeSpec } from "@/lib/engine/spec"
+import { TINTS } from "@/lib/engine/tints"
 import { applyTheme, originOf, useSiteTheme } from "@/lib/theme-store"
 
 /** Puts another theme on the whole site. */
