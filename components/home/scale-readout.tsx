@@ -1,9 +1,9 @@
 "use client"
 
-import { useTheme } from "next-themes"
 import { useEffect, useState } from "react"
 
 import { CopyButton } from "@/components/copy-button"
+import { useMode } from "@/lib/mode"
 import { useSiteQuery } from "@/lib/theme-store"
 import { cn } from "@/lib/utils"
 
@@ -103,7 +103,7 @@ export function Readout({
 /** The hex value of every step in the theme and mode on screen. */
 function useHexes() {
   const query = useSiteQuery()
-  const { resolvedTheme } = useTheme()
+  const mode = useMode()
   const [hexes, setHexes] = useState<Partial<Record<Step, string>>>({})
 
   useEffect(() => {
@@ -120,7 +120,7 @@ function useHexes() {
       )
     })
     return () => cancelAnimationFrame(frame)
-  }, [query, resolvedTheme])
+  }, [query, mode])
 
   return hexes
 }

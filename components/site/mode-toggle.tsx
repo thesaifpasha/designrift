@@ -1,25 +1,21 @@
 "use client"
 
 import { MoonIcon, SunIcon } from "lucide-react"
-import { useTheme } from "next-themes"
-import { flushSync } from "react-dom"
 
 import { Button } from "@/components/ui/button"
+import { setMode, useMode } from "@/lib/mode"
 import { reveal } from "@/lib/theme-store"
 import { cn } from "@/lib/utils"
 
 export function ModeToggle() {
-  const { resolvedTheme, setTheme } = useTheme()
+  const mode = useMode()
 
   return (
     <Button
       variant="ghost"
       size="icon"
       aria-label="Switch between light and dark"
-      onClick={() => {
-        const next = resolvedTheme === "dark" ? "light" : "dark"
-        reveal(() => flushSync(() => setTheme(next)))
-      }}
+      onClick={() => reveal(() => setMode(mode === "dark" ? "light" : "dark"))}
     >
       <span className="grid *:[grid-area:1/1]">
         <SunIcon

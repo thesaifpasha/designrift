@@ -1,15 +1,14 @@
 "use client"
 
 import { ArrowRightIcon, CheckIcon } from "lucide-react"
-import { useTheme } from "next-themes"
 import Link from "next/link"
-import { flushSync } from "react-dom"
 
 import { CopyButton } from "@/components/copy-button"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { installCommand } from "@/lib/commands"
+import { setMode } from "@/lib/mode"
 import { applyTheme, originOf, useSiteQuery } from "@/lib/theme-store"
 import { cn } from "@/lib/utils"
 
@@ -181,7 +180,6 @@ function Step({
 
 /** Takes the theme out of the stage and onto the whole site, in the same mode. */
 function Wear({ scene }: { scene: Scene }) {
-  const { setTheme } = useTheme()
   const worn = useSiteQuery() === scene.siteQuery
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -189,7 +187,7 @@ function Wear({ scene }: { scene: Scene }) {
         variant={worn ? "secondary" : "default"}
         onClick={({ currentTarget }) =>
           applyTheme(scene.spec, originOf(currentTarget), () =>
-            flushSync(() => setTheme(scene.look.mode))
+            setMode(scene.look.mode)
           )
         }
       >

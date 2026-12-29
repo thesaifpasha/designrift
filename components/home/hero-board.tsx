@@ -1,16 +1,14 @@
 "use client"
 
 import { MoonIcon, SunIcon } from "lucide-react"
-import { useTheme } from "next-themes"
 import { useRef, useState } from "react"
 import { flushSync } from "react-dom"
 
 import { CutHandle } from "@/components/cut-handle"
 import { ShowcaseDemo } from "@/components/demos/showcase"
-import { useHydrated } from "@/lib/use-hydrated"
+import { useMode, type Mode } from "@/lib/mode"
 import { cn } from "@/lib/utils"
 
-type Mode = "light" | "dark"
 type View = Mode | "compare"
 
 /** Where the cut stands when it is out of sight. Light lies left of it, dark right. */
@@ -36,9 +34,7 @@ export function HeroBoard({
   start: React.ReactNode
   end: React.ReactNode
 }) {
-  const { resolvedTheme } = useTheme()
-  const hydrated = useHydrated()
-  const site = hydrated ? (resolvedTheme as Mode) : undefined
+  const site = useMode()
   // Switching the whole site to another mode overrules what was chosen here.
   const [chosen, setChosen] = useState<{ view: View; mode: Mode; site: Mode }>()
   const choice = chosen?.site === site ? chosen : undefined
