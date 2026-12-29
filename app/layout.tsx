@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 
 import "./globals.css"
 import { ThemeRuntime } from "@/components/site/theme-runtime"
+import { ThemeMarkShapes } from "@/components/theme-mark"
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -48,7 +49,10 @@ export default function RootLayout({
         />
         <ThemeRuntime />
       </head>
-      <body>{children}</body>
+      <body>
+        <ThemeMarkShapes />
+        {children}
+      </body>
     </html>
   )
 }
