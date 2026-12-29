@@ -6,7 +6,8 @@ import {
   type TokenName,
 } from "@/lib/engine/tokens"
 
-import { Stage, type Look, type Scene } from "./agent-stage-live"
+import type { Look, Scene } from "./agent-stage-live"
+import { Stage } from "./below-fold"
 
 interface Answer {
   sentence: string

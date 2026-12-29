@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { Suspense, useEffect, useRef, useState } from "react"
 
 /** Mounts its children once they are about to scroll into view. */
 export function WhenNear({
@@ -29,7 +29,8 @@ export function WhenNear({
 
   return (
     <div ref={box} className={className}>
-      {near && children}
+      {/* Their code may still be on its way, and nothing else waits for it. */}
+      {near && <Suspense>{children}</Suspense>}
     </div>
   )
 }
