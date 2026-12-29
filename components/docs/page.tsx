@@ -1,5 +1,6 @@
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 import type { Metadata } from "next"
+import { cacheLife } from "next/cache"
 import Link from "next/link"
 
 import { CopyButton } from "@/components/copy-button"
@@ -28,6 +29,8 @@ export function docsMetadata(slug: DocsSlug): Metadata {
 }
 
 export async function DocsPage({ slug }: { slug: DocsSlug }) {
+  "use cache"
+  cacheLife("max")
   const index = indexOf(slug)
   const page = PAGES[index]
   const previous = PAGES[index - 1]

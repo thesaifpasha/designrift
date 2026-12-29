@@ -2,7 +2,7 @@
 
 import { Tabs } from "@ui-sdk/react/tabs"
 import Link from "next/link"
-import { useState } from "react"
+import { useLayoutEffect, useState } from "react"
 
 import { DEMOS } from "@/components/demos"
 import { LogoMark, LogoWord } from "@/components/logo"
@@ -22,10 +22,22 @@ export function Editor(
   props: Omit<React.ComponentProps<typeof EditorProvider>, "children">
 ) {
   const [split, setSplit] = useState(false)
+  const [visit, setVisit] = useState(0)
+
+  // Next.js only hides the editor when somebody leaves. Starting over then
+  // closes every menu and dialog. The theme and its history live further up.
+  useLayoutEffect(
+    () => () => {
+      setVisit((now) => now + 1)
+      setSplit(false)
+    },
+    []
+  )
 
   return (
     <EditorProvider {...props}>
       <Tabs
+        key={visit}
         defaultValue={DEMOS[0].id}
         className="relative flex h-dvh flex-col overflow-hidden"
       >
