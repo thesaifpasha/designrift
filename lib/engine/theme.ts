@@ -7,7 +7,8 @@ import {
   type Oklch,
 } from "./color"
 import { generateRadixScales, type Appearance, type Scale } from "./radix"
-import type { ThemeSpec, Tint } from "./spec"
+import type { ThemeSpec } from "./spec"
+import type { Tint } from "./tints"
 import { TEXT_PAIRS, type TokenName, type Tokens } from "./tokens"
 
 /** WCAG AA for body text. */

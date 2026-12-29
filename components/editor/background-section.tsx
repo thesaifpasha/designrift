@@ -3,7 +3,8 @@
 import { RadioGroup } from "@ui-sdk/react/radio"
 import { useId } from "react"
 
-import type { ThemeSpec, Tint } from "@/lib/engine/spec"
+import type { ThemeSpec } from "@/lib/engine/spec"
+import type { Tint } from "@/lib/engine/tints"
 import { cn } from "@/lib/utils"
 
 import { useEditor } from "./editor-provider"

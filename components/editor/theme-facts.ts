@@ -1,4 +1,4 @@
-import { specToParams, type ThemeSpec, type Tint } from "@/lib/engine/spec"
+import { specToParams, type ThemeSpec } from "@/lib/engine/spec"
 import {
   neutralFor,
   NEUTRALS,
@@ -13,6 +13,7 @@ import {
   type Theme,
 } from "@/lib/engine/theme"
 
+import type { Tint } from "@/lib/engine/tints"
 import type { TokenName } from "@/lib/engine/tokens"
 import { markTokens } from "@/lib/mark-tokens"
 
