@@ -16,6 +16,19 @@
   font-display: swap;
 }
 
+/*
+ * Stands in for Geist Mono on Windows until it has loaded. Consolas is narrower,
+ * so it is enlarged to the same width, and no line breaks in another place.
+ */
+@font-face {
+  font-family: "Geist Mono Stand-in";
+  src: local("Consolas");
+  size-adjust: 109.13%;
+  ascent-override: 92.09%;
+  descent-override: 27.03%;
+  line-gap-override: 0%;
+}
+
 @theme inline {
   --font-display: "Clash Grotesk", var(--font-sans);
   --font-heading: var(--font-sans);
