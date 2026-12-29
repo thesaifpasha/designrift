@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef } from "react"
+import { useId, useRef } from "react"
 
 import { LOGO_SHAPES, LogoGradient } from "@/components/logo"
 import { originOf, type Origin } from "@/lib/theme-store"
@@ -28,6 +28,7 @@ export function LogoButton({
   const square = useRef<SVGGElement>(null)
   const halfCircle = useRef<SVGPathElement>(null)
   const halfDot = useRef<SVGPathElement>(null)
+  const gradient = useId()
 
   const whirl = () => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -114,7 +115,7 @@ export function LogoButton({
         <path
           ref={halfCircle}
           d={LOGO_SHAPES.halfCircle}
-          fill="url(#designrift-button)"
+          fill={`url(#${gradient})`}
           className={cn(
             piece,
             "origin-left [--apart:2.4px_0] [--tight:-1.4px_0]"
@@ -129,7 +130,7 @@ export function LogoButton({
             "origin-center [--apart:2.4px_1.6px] [--tight:-1.4px_-1px]"
           )}
         />
-        <LogoGradient id="designrift-button" />
+        <LogoGradient id={gradient} />
       </svg>
       {/* Plain CSS. The real tooltips would add 45 KB to every page. */}
       <span
