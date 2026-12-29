@@ -17,6 +17,7 @@ import { PhoneBar } from "./phone-bar"
 import { Preview } from "./preview"
 import { UseThemeDialog } from "./use-theme-dialog"
 import { ViewSwitch } from "./view-switch"
+import { NARROW, WakeOnWidth, WIDE } from "./wake-on-width"
 
 export function Editor(
   props: Omit<React.ComponentProps<typeof EditorProvider>, "children">
@@ -65,13 +66,17 @@ export function Editor(
             aria-label="Theme controls"
             className="flex w-80 shrink-0 flex-col border-r bg-card text-card-foreground max-lg:hidden"
           >
-            <ControlPanel />
+            <WakeOnWidth media={WIDE}>
+              <ControlPanel />
+            </WakeOnWidth>
           </aside>
           <main className="flex min-w-0 flex-1 flex-col">
             <Preview split={split} />
           </main>
         </div>
-        <PhoneBar />
+        <WakeOnWidth media={NARROW}>
+          <PhoneBar />
+        </WakeOnWidth>
       </Tabs>
     </EditorProvider>
   )
