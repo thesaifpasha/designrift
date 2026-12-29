@@ -1,18 +1,30 @@
-import { useSyncExternalStore } from "react"
+import { useEffect, useState } from "react"
 
 /**
- * A yes or no that depends on where the page is scrolled to. Renders only when
- * the answer changes. Pass a function that stays the same between renders.
+ * A yes or no that depends on where the page is scrolled to. Asked once per
+ * frame, right before the browser lays the page out anyway, so it costs nothing
+ * extra. Pass a function that stays the same between renders.
  */
 export function useOnScroll(read: () => boolean): boolean {
-  return useSyncExternalStore(onScroll, read, () => false)
-}
+  const [answer, setAnswer] = useState(false)
 
-function onScroll(notify: () => void) {
-  window.addEventListener("scroll", notify, { passive: true })
-  window.addEventListener("resize", notify)
-  return () => {
-    window.removeEventListener("scroll", notify)
-    window.removeEventListener("resize", notify)
-  }
+  useEffect(() => {
+    let frame = 0
+    const ask = () => {
+      frame ||= requestAnimationFrame(() => {
+        frame = 0
+        setAnswer(read())
+      })
+    }
+    ask()
+    window.addEventListener("scroll", ask, { passive: true })
+    window.addEventListener("resize", ask)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", ask)
+      window.removeEventListener("resize", ask)
+    }
+  }, [read])
+
+  return answer
 }
