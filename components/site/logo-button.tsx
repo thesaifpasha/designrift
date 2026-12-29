@@ -2,7 +2,6 @@
 
 import { useRef } from "react"
 
-import { Hint } from "@/components/hint"
 import { LOGO_SHAPES, LogoGradient } from "@/components/logo"
 import { originOf, type Origin } from "@/lib/theme-store"
 import { cn } from "@/lib/utils"
@@ -74,67 +73,72 @@ export function LogoButton({
   }
 
   return (
-    <Hint label="Try a random theme">
-      <button
-        type="button"
-        aria-label="Try a random theme"
-        onClick={({ currentTarget }) => {
-          onPress(originOf(currentTarget))
-          whirl()
-        }}
-        className={cn(
-          "group/logo shrink-0 rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring",
-          className
-        )}
+    <button
+      type="button"
+      aria-label="Try a random theme"
+      onClick={({ currentTarget }) => {
+        onPress(originOf(currentTarget))
+        whirl()
+      }}
+      className={cn(
+        "group/logo relative shrink-0 rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring",
+        className
+      )}
+    >
+      <svg
+        viewBox="0 0 32 32"
+        fill="none"
+        aria-hidden
+        className="size-full overflow-visible *:[transform-box:fill-box]"
       >
-        <svg
-          viewBox="0 0 32 32"
-          fill="none"
-          aria-hidden
-          className="size-full overflow-visible *:[transform-box:fill-box]"
-        >
-          <g ref={square} className="origin-center">
-            <path
-              ref={lower}
-              d={LOGO_SHAPES.triangles[0]}
-              fill="currentColor"
-              className={cn(
-                piece,
-                "[--apart:-1.7px_1.4px] [--tight:0.7px_-0.6px]"
-              )}
-            />
-            <path
-              ref={upper}
-              d={LOGO_SHAPES.triangles[1]}
-              fill="currentColor"
-              className={cn(
-                piece,
-                "[--apart:1.7px_-1.4px] [--tight:-0.7px_0.6px]"
-              )}
-            />
-          </g>
+        <g ref={square} className="origin-center">
           <path
-            ref={halfCircle}
-            d={LOGO_SHAPES.halfCircle}
-            fill="url(#designrift-button)"
-            className={cn(
-              piece,
-              "origin-left [--apart:2.4px_0] [--tight:-1.4px_0]"
-            )}
-          />
-          <path
-            ref={halfDot}
-            d={LOGO_SHAPES.halfDot}
+            ref={lower}
+            d={LOGO_SHAPES.triangles[0]}
             fill="currentColor"
             className={cn(
               piece,
-              "origin-center [--apart:2.4px_1.6px] [--tight:-1.4px_-1px]"
+              "[--apart:-1.7px_1.4px] [--tight:0.7px_-0.6px]"
             )}
           />
-          <LogoGradient id="designrift-button" />
-        </svg>
-      </button>
-    </Hint>
+          <path
+            ref={upper}
+            d={LOGO_SHAPES.triangles[1]}
+            fill="currentColor"
+            className={cn(
+              piece,
+              "[--apart:1.7px_-1.4px] [--tight:-0.7px_0.6px]"
+            )}
+          />
+        </g>
+        <path
+          ref={halfCircle}
+          d={LOGO_SHAPES.halfCircle}
+          fill="url(#designrift-button)"
+          className={cn(
+            piece,
+            "origin-left [--apart:2.4px_0] [--tight:-1.4px_0]"
+          )}
+        />
+        <path
+          ref={halfDot}
+          d={LOGO_SHAPES.halfDot}
+          fill="currentColor"
+          className={cn(
+            piece,
+            "origin-center [--apart:2.4px_1.6px] [--tight:-1.4px_-1px]"
+          )}
+        />
+        <LogoGradient id="designrift-button" />
+      </svg>
+      {/* Plain CSS. The real tooltips would add 45 KB to every page. */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute top-full left-0 z-50 mt-2 w-max origin-top-left scale-97 rounded-sm bg-invert px-2 py-1 text-xs font-medium text-invert-foreground opacity-0 transition-[scale,opacity] duration-100 ease-out group-hover/logo:scale-100 group-hover/logo:opacity-100 group-hover/logo:delay-500 group-hover/logo:duration-150 group-focus-visible/logo:scale-100 group-focus-visible/logo:opacity-100 group-active/logo:opacity-0 motion-reduce:scale-100 pointer-coarse:hidden"
+      >
+        Try a random theme
+      </span>
+    </button>
   )
 }
 
