@@ -415,6 +415,25 @@
   }
 }
 
+/*
+ * Set by theme-runtime.tsx until the colors of a linked theme are here. What
+ * was never rendered can't fade from the old colors to the new ones either.
+ */
+[data-awaiting] body {
+  display: none;
+}
+
+/* The same until the editor shows the values of that theme. */
+[data-unread] [data-values] {
+  &,
+  & *,
+  & *::before,
+  & *::after {
+    visibility: hidden;
+    transition: none !important;
+  }
+}
+
 /* While the theme changes, colors switch at once and only movement goes on. */
 [data-repainting] * {
   transition-property:

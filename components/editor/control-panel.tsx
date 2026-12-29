@@ -42,7 +42,7 @@ export function ControlPanel({
         <EditorTabs label="Theme" tabs={TABS} />
         {action}
       </div>
-      <TabsPanel value="customize" keepMounted className={panel}>
+      <TabsPanel value="customize" keepMounted data-values className={panel}>
         <ScrollArea shown={tab === "customize"}>
           <ColorSection />
           <BackgroundSection />

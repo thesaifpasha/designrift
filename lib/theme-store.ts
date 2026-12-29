@@ -93,6 +93,13 @@ export async function applyRandomPreset(origin?: Origin) {
   return applyTheme(spec, origin)
 }
 
+/** The theme that a query string describes, if it describes one. */
+export async function readTheme(query: string): Promise<ThemeSpec | undefined> {
+  if (!query) return undefined
+  const { parseSpec } = await import("@/lib/engine/runtime")
+  return parseSpec(new URLSearchParams(query)).spec
+}
+
 /** Downloads the engine ahead of the first click and refreshes a saved theme. */
 export function warmUp() {
   const saved = readStored()
