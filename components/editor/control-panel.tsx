@@ -83,7 +83,10 @@ function ScrollArea({
   const place = useRef(0)
 
   useLayoutEffect(() => {
-    if (shown && area.current) area.current.scrollTop = place.current
+    // Even setting it to 0 makes the browser lay out the whole page at once.
+    if (shown && area.current && place.current > 0) {
+      area.current.scrollTop = place.current
+    }
   }, [shown])
 
   return (

@@ -1,6 +1,6 @@
 "use client"
 
-import { use, useEffect, useLayoutEffect, useRef } from "react"
+import { use, useEffect, useLayoutEffect, useRef, useState } from "react"
 
 import { XrayContext } from "./scale-parts"
 
@@ -31,20 +31,35 @@ interface Box {
 export function Wires() {
   const { look, steps } = use(XrayContext)
   const svg = useRef<SVGSVGElement>(null)
+  // Measuring makes the browser lay everything out on the spot, which would
+  // hold up the page while it loads. So the wires wait until they can be seen.
+  const [near, setNear] = useState(false)
 
   // No dependencies: a click can move a step to another element.
   useLayoutEffect(() => {
-    if (svg.current) draw(svg.current)
+    if (near && svg.current) draw(svg.current)
   })
 
   useEffect(() => {
+    const figure = svg.current?.closest("figure")
+    if (!figure) return
+    const sight = new IntersectionObserver(
+      ([entry]) => setNear(entry.isIntersecting),
+      { rootMargin: "300px" }
+    )
+    sight.observe(figure)
+    return () => sight.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const figure = svg.current?.closest("figure")
+    if (!near || !figure) return
     const observer = new ResizeObserver(() => {
       if (svg.current) draw(svg.current)
     })
-    const figure = svg.current?.closest("figure")
-    if (figure) observer.observe(figure)
+    observer.observe(figure)
     return () => observer.disconnect()
-  }, [])
+  }, [near])
 
   // The new key restarts the entrance: up from the bar, or down from the part.
   return (

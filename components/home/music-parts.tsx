@@ -34,26 +34,30 @@ const BEATS = [
 /** Three bars that move while music plays and hold still when it is paused. */
 export function Equalizer({ playing }: { playing: boolean }) {
   const bars = useRef<HTMLSpanElement>(null)
+  const beats = useRef<Animation[]>([])
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const elements = Array.from(bars.current?.children ?? [])
-    elements.forEach((bar, i) => {
+    beats.current = Array.from(bars.current?.children ?? [], (bar, i) => {
       const { transform, duration } = BEATS[i]
-      const beat =
-        bar.getAnimations()[0] ??
-        bar.animate(
-          { transform },
-          {
-            duration,
-            iterations: Infinity,
-            direction: "alternate",
-            easing: "ease-in-out",
-          }
-        )
+      return bar.animate(
+        { transform },
+        {
+          duration,
+          iterations: Infinity,
+          direction: "alternate",
+          easing: "ease-in-out",
+        }
+      )
+    })
+    return () => beats.current.forEach((beat) => beat.cancel())
+  }, [])
+
+  useEffect(() => {
+    for (const beat of beats.current) {
       if (playing) beat.play()
       else beat.pause()
-    })
+    }
   }, [playing])
 
   return (
