@@ -9,9 +9,10 @@
  * colorjs.io is pinned to the version Radix uses. From 0.6 on, an input that
  * equals an existing Radix step (#8d8d8d, for example) produces NaN.
  */
-import * as RadixColors from "@radix-ui/colors"
 import BezierEasing from "bezier-easing"
 import Color from "colorjs.io"
+
+import palettes from "./radix-palettes.json"
 
 export type Appearance = "light" | "dark"
 
@@ -37,32 +38,27 @@ const COLOR_NAMES = [
 const DARK_EASING: EasingCurve = [1, 0, 1, 0]
 const LIGHT_EASING: EasingCurve = [0, 2, 0, 2]
 
-const palettes = RadixColors as unknown as Record<
-  string,
-  Record<string, string>
->
+type Scales = Record<string, Color[]>
 
-function loadScales(names: string[], suffix: string): Record<string, Color[]> {
-  return Object.fromEntries(
-    names.map((name) => [
-      name,
-      Object.values(palettes[name + suffix]).map((value) =>
-        new Color(value).to("oklch")
-      ),
-    ])
-  )
+/** The twelve steps of a palette, which come as one row of P3 numbers. */
+function loadScale(name: string): Color[] {
+  const numbers = (palettes as Record<string, number[]>)[name]
+  return Array.from({ length: 12 }, (_, step) => {
+    const [r, g, b] = numbers.slice(step * 3)
+    return new Color("p3", [r, g, b]).to("oklch")
+  })
 }
 
-const SCALES = {
-  light: {
-    all: loadScales(COLOR_NAMES, "P3"),
-    gray: loadScales(GRAY_NAMES, "P3"),
-  },
-  dark: {
-    all: loadScales(COLOR_NAMES, "DarkP3"),
-    gray: loadScales(GRAY_NAMES, "DarkP3"),
-  },
+function loadScales(suffix: string): { all: Scales; gray: Scales } {
+  const all: Scales = {}
+  for (const name of COLOR_NAMES) all[name] = loadScale(name + suffix)
+  return {
+    all,
+    gray: Object.fromEntries(GRAY_NAMES.map((name) => [name, all[name]])),
+  }
 }
+
+const SCALES = { light: loadScales(""), dark: loadScales("Dark") }
 
 /** `#abc` and out-of-range values become plain `#rrggbb`. */
 export function toHex(color: Color): string {
@@ -132,7 +128,7 @@ export function hoverColor(source: Color, scale: Color[]): Color {
 
 function scaleFromColor(
   source: Color,
-  scales: Record<string, Color[]>,
+  scales: Scales,
   background: Color
 ): Color[] {
   // The nearest step of every scale, closest scale first.

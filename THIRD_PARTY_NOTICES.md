@@ -22,6 +22,13 @@ The scale math in `lib/engine/radix.ts` is ported from
 
 Copyright (c) 2024 WorkOS
 
+## Radix Colors
+
+The palettes in `lib/engine/radix-palettes.json`.
+https://github.com/radix-ui/colors
+
+Copyright (c) 2021 Radix
+
 ## awesome-design-md
 
 Most colors behind the presets in `lib/engine/preset-library.ts` were looked up
