@@ -2,17 +2,16 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { Rift } from "@/components/rift"
-import { SiteFooter } from "@/components/site/footer"
-import { SiteHeader } from "@/components/site/header"
 import { Button } from "@/components/ui/button"
+
+import SiteLayout from "./(site)/layout"
 
 export const metadata: Metadata = { title: "Page not found" }
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-svh flex-col">
-      <SiteHeader />
-      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-10 px-5 py-12 sm:px-8">
+    <SiteLayout>
+      <div className="mx-auto flex h-full w-full max-w-7xl flex-col justify-center gap-10 px-5 py-12 sm:px-8">
         <Rift
           label="The number 404, half in light mode and half in dark mode"
           className="h-[clamp(12rem,42vw,32rem)] rounded-xl border"
@@ -37,8 +36,7 @@ export default function NotFound() {
             </Button>
           </div>
         </div>
-      </main>
-      <SiteFooter />
-    </div>
+      </div>
+    </SiteLayout>
   )
 }
