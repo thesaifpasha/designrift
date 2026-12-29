@@ -40,6 +40,15 @@ Run lint, typecheck and tests before you finish. For one test file: `pnpm exec v
 - When you add or change a parameter, token or endpoint, update `skills/designrift` in the same change. A test compares them.
 - Server components by default. Small typed components, no `any`, no dead code. Comment only what isn't obvious.
 
+## Rules for speed
+
+- Every page is ready before somebody asks for it (`cacheComponents`). What depends on the request, such as `searchParams`, goes into a small component inside `<Suspense>`, so the rest of the page can stay ready.
+- While a page loads, never change `<html>` or `<body>` and never add a stylesheet. Each time, the browser styles every element again. The scripts in `components/site/theme-runtime.tsx` do it before the first paint.
+- Don't measure while mounting (`offsetWidth`, `getBoundingClientRect`, `scrollY`). It makes the browser lay out the whole page on the spot. Use an observer, or measure once the element is on screen.
+- On the homepage, everything below the board loads and sleeps through `components/home/below-fold.tsx`. What needs no code of its own goes into `WakeWhenNear` directly.
+- Pages stay mounted while others are open. Effects run again on every visit, so they have to clean up after themselves.
+- Judge speed by a production build with a slowed-down CPU and network, never by `pnpm dev`.
+
 ## Rules for design
 
 The page is the palette: one click changes every color on it. Something that keeps its color is a bug.
