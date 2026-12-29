@@ -1,13 +1,13 @@
 import dynamic from "next/dynamic"
 
-/** Every demo, in tab order. Each one downloads when it is first shown. */
+import { ShowcaseDemo } from "./showcase"
+
+/** Every demo, in tab order. All but the first download when they are shown. */
 export const DEMOS = [
   {
     id: "showcase",
     label: "Overview",
-    Component: dynamic(() =>
-      import("./showcase").then((demo) => demo.ShowcaseDemo)
-    ),
+    Component: ShowcaseDemo,
   },
   {
     id: "agent",
