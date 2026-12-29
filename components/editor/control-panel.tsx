@@ -31,6 +31,9 @@ export function ControlPanel({
   const [chosen, setChosen] = useState<string | null>(null)
   const tab = chosen ?? (linked ? "presets" : "customize")
   const [search, setSearch] = useState("")
+  // The library is long, so it waits until somebody wants to see it.
+  const [browsed, setBrowsed] = useState(false)
+  if (tab === "presets" && !browsed) setBrowsed(true)
 
   return (
     <Tabs
@@ -53,10 +56,14 @@ export function ControlPanel({
         </ScrollArea>
       </TabsPanel>
       <TabsPanel value="presets" keepMounted className={panel}>
-        <PresetSearch value={search} onChange={setSearch} />
-        <ScrollArea shown={tab === "presets"} className="px-5 pt-1 pb-5">
-          <PresetTiles search={search} />
-        </ScrollArea>
+        {browsed && (
+          <>
+            <PresetSearch value={search} onChange={setSearch} />
+            <ScrollArea shown={tab === "presets"} className="px-5 pt-1 pb-5">
+              <PresetTiles search={search} />
+            </ScrollArea>
+          </>
+        )}
       </TabsPanel>
     </Tabs>
   )

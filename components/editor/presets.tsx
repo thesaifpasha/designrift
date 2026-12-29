@@ -17,6 +17,7 @@ import { chosenFrame, pressable } from "@/lib/feel"
 import { useEditor } from "./editor-provider"
 import { isSame } from "./history"
 import type { PresetCard } from "./types"
+import { usePresetCards } from "./use-preset-cards"
 
 export function PresetSearch({
   value,
@@ -62,17 +63,27 @@ export function PresetSearch({
 
 /** The library, narrowed to what matches every word of the search. */
 export function PresetTiles({ search }: { search: string }) {
-  const { spec, presets, replace } = useEditor()
+  const { spec, replace } = useEditor()
+  const presets = usePresetCards()
   // Typing goes first; the list may follow a moment later.
   const settled = useDeferredValue(search.trim().toLowerCase())
-  const found = useMemo(() => findPresets(presets, settled), [presets, settled])
+  const found = useMemo(
+    () => (Array.isArray(presets) ? findPresets(presets, settled) : []),
+    [presets, settled]
+  )
 
   return (
     <>
       <p role="status" className="text-sm text-muted-foreground">
-        {found.length === 0
-          ? "No preset matches. Try a brand, an industry or a color."
-          : settled && <span className="sr-only">{found.length} found</span>}
+        {!presets
+          ? "Loading the presets."
+          : presets === "failed"
+            ? "The presets could not load. Check your connection and reload the page."
+            : found.length === 0
+              ? "No preset matches. Try a brand, an industry or a color."
+              : settled && (
+                  <span className="sr-only">{found.length} found</span>
+                )}
       </p>
       <Tiles
         presets={found}

@@ -31,7 +31,8 @@ import {
 } from "./history"
 import { shuffle } from "./shuffle"
 import type { ThemeFacts } from "./theme-facts"
-import type { Lockable, PresetCard } from "./types"
+import type { Lockable } from "./types"
+import { loadPresetCards, presetCardsSoFar } from "./use-preset-cards"
 import { useThemeFacts } from "./use-theme-facts"
 
 /** Everything where Space already means something. */
@@ -42,7 +43,6 @@ interface Editor {
   spec: ThemeSpec
   /** May trail a step behind `spec` while a color is being dragged. */
   facts: ThemeFacts
-  presets: PresetCard[]
   /** Named colors to start from. */
   primaries: Suggestion[]
   /** Shows a change while it is still being dragged. */
@@ -73,13 +73,11 @@ export function useEditor(): Editor {
  */
 export function EditorProvider({
   initialFacts,
-  presets,
   primaries,
   children,
 }: {
   /** About the start theme. */
   initialFacts: ThemeFacts
-  presets: PresetCard[]
   primaries: Suggestion[]
   children: React.ReactNode
 }) {
@@ -111,6 +109,8 @@ export function EditorProvider({
   const frame = useRef(0)
 
   const arrive = (linked?: ThemeSpec, linkedFacts?: ThemeFacts) => {
+    // Shuffling and the Presets tab are quicker with these at hand.
+    loadPresetCards().catch(() => {})
     // Whoever was faster than the address keeps what they chose.
     if (!state.following) return
     if (linkedFacts) setFacts(linkedFacts)
@@ -134,7 +134,7 @@ export function EditorProvider({
     void applyTheme(next.present)
   }
   const shuffleTheme = (origin?: Origin) =>
-    replace(shuffle(spec, presets, locks), origin)
+    replace(shuffle(spec, presetCardsSoFar(), locks), origin)
   const goBack = () => show(undo(history))
   const goForward = () => show(redo(history))
   const canUndo = history.past.length > 0
@@ -160,7 +160,6 @@ export function EditorProvider({
       value={{
         spec,
         facts,
-        presets,
         primaries,
         drag: (change) => {
           const next = { ...spec, ...change }
