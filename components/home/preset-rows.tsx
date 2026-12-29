@@ -19,11 +19,7 @@ export function PresetRows({ rows }: { rows: Swatch[][] }) {
           // Room for the focus ring and the lift on hover.
           className="py-1"
           render={(swatch, copy) => (
-            <PresetChip
-              swatch={swatch}
-              tabIndex={copy ? -1 : undefined}
-              className="motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0"
-            />
+            <PresetChip swatch={swatch} tabIndex={copy ? -1 : undefined} />
           )}
         />
       ))}
@@ -52,16 +48,13 @@ export function PresetChip({
       }
       style={swatch.style}
       className={cn(
-        "group/chip flex h-12 shrink-0 items-center gap-3.5 rounded-(--radius) border border-(--swatch-line) bg-(--swatch) pr-3 pl-4 text-sm font-medium text-(--swatch-text) transition-[translate,scale] duration-200 ease-out outline-none focus-visible:ring-3 focus-visible:ring-ring active:scale-[0.97] active:duration-100",
+        "flex h-12 shrink-0 items-center gap-3.5 rounded-(--radius) border border-(--swatch-line) bg-(--swatch) pr-3 pl-4 text-sm font-medium text-(--swatch-text) transition-[translate,scale] duration-200 ease-out outline-none focus-visible:ring-3 focus-visible:ring-ring active:scale-[0.97] active:duration-100 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0",
         className
       )}
       {...props}
     >
       {swatch.name}
-      <ThemeMark
-        colors={SWATCH_COLORS}
-        className="size-6 transition-[scale] duration-200 ease-out motion-safe:group-hover/chip:scale-115"
-      />
+      <ThemeMark colors={SWATCH_COLORS} className="size-6" />
     </button>
   )
 }
