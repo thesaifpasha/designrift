@@ -3,7 +3,18 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/*
+ * The docs. Instead of fumadocs-ui/css/preset.css, which has all six layouts, this
+ * lists its parts with the one we use. It is on every page, so size matters.
+ */
+@import "fumadocs-ui/css/shadcn.css";
+@import "fumadocs-ui/css/lib/base.css";
+@import "fumadocs-ui/css/lib/shiki.css";
 @import "./typeset.css";
+
+@source "../node_modules/fumadocs-ui/dist/components";
+@source "../node_modules/fumadocs-ui/dist/layouts/docs";
+@source "../node_modules/fumadocs-ui/dist/layouts/shared";
 
 /* A page has one mode, but [data-mode] lets any part of it show the other. */
 @custom-variant dark (&:is(.dark *, [data-mode="dark"] *):not([data-mode="light"] *));
@@ -115,6 +126,7 @@
   --text-color-success: var(--success-text);
   --text-color-warning: var(--warning-text);
   --text-color-info: var(--info-text);
+  --text-color-fd-primary: var(--primary-text);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: min(var(--radius), 1rem);
@@ -200,6 +212,14 @@
   }
   [data-mode="dark"] {
     color-scheme: dark;
+  }
+}
+
+@layer utilities {
+  /* The current page in the sidebar of the docs. Fumadocs tints it with the main
+     color, and in some themes that is too little contrast for its text. */
+  aside[id^="nd-sidebar"] a[data-active="true"] {
+    background-color: var(--accent);
   }
 }
 

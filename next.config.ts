@@ -1,6 +1,12 @@
+import { readdirSync } from "node:fs"
+
+import { createMDX } from "fumadocs-mdx/next"
 import type { NextConfig } from "next"
 
-import { PAGES, pageHref } from "./components/docs/pages"
+/** What comes after /docs/, one name for each file in content/docs. */
+const DOCS = readdirSync("content/docs")
+  .filter((file) => file.endsWith(".mdx") && file !== "index.mdx")
+  .map((file) => file.replace(".mdx", ""))
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -9,10 +15,8 @@ const nextConfig: NextConfig = {
   // the visitor stream in, and links on screen load their page in advance.
   cacheComponents: true,
   partialPrefetching: true,
-  // The texts are read while building. Once a month they are read again.
-  outputFileTracingIncludes: {
-    "/**": ["./content/**/*.md", "./skills/**/*.md"],
-  },
+  // Read while building, and once a month after that.
+  outputFileTracingIncludes: { "/llms.txt": ["./skills/**/*.md"] },
   // Version 1 had a blog. Its links still exist elsewhere.
   async redirects() {
     return ["/blog", "/blog/:path*", "/rss"].map((source) => ({
@@ -35,13 +39,22 @@ const nextConfig: NextConfig = {
       },
     ]
   },
-  // Every docs page is also plain Markdown, for agents: /docs/tokens.md
   async rewrites() {
-    return PAGES.map((page) => ({
-      source: `${pageHref(page)}.md`,
-      destination: `/docs/raw/${page.slug || "index"}`,
-    }))
+    return [
+      // Every docs page is also plain Markdown, for agents: /docs/tokens.md
+      { source: "/docs.md", destination: "/markdown/index" },
+      {
+        source: `/docs/:slug(${DOCS.join("|")}).md`,
+        destination: "/markdown/:slug",
+      },
+      // For docs that don't exist, Next.js would send an empty page that needs
+      // JavaScript. An address outside of the docs gets our normal 404 page.
+      {
+        source: `/docs/:slug((?!(?:${DOCS.join("|")})$).+)`,
+        destination: "/not-found",
+      },
+    ]
   },
 }
 
-export default nextConfig
+export default createMDX()(nextConfig)

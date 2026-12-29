@@ -1,13 +1,21 @@
+import { readdirSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
-import { PAGES, readSource } from "@/components/docs/pages"
 import { THEME_PARAMS } from "@/lib/api"
 import { parseSpec } from "@/lib/engine/spec"
 import { EXTRA_TOKENS, SHADCN_TOKENS } from "@/lib/engine/tokens"
 import { PRESETS } from "@/lib/engine/presets"
 import { SWITCHER_PARAMS, readSwitcherThemes } from "@/lib/registry/switcher"
 
-import { buildLlmsTxt } from "./content"
+import { buildLlmsTxt, readSource } from "./content"
+
+/** Everything the docs show. Three pages include files of the skill. */
+const DOCS = ["content/docs", "skills/designrift/references"].flatMap(
+  (folder) =>
+    readdirSync(folder)
+      .filter((file) => /\.mdx?$/.test(file))
+      .map((file) => `${folder}/${file}`)
+)
 
 const THEME_URL =
   /designrift\.vercel\.app\/(?:api\/theme(?:\.css)?|r\/theme\.json|init|editor)\?([^\s"`]+)/g
@@ -37,11 +45,7 @@ describe("texts for agents", () => {
   })
 
   it("only shows parameters the API accepts", async () => {
-    const files = [
-      ...PAGES.map(({ file }) => file),
-      "skills/designrift/SKILL.md",
-      "README.md",
-    ]
+    const files = [...DOCS, "skills/designrift/SKILL.md", "README.md"]
     const text = (await Promise.all(files.map(readSource))).join("\n")
     const examples = [
       ...[...text.matchAll(THEME_URL)].map(([, query]) => query),
@@ -65,7 +69,7 @@ describe("texts for agents", () => {
   })
 
   it("only links presets that exist", async () => {
-    const files = [...PAGES.map(({ file }) => file), "README.md"]
+    const files = [...DOCS, "README.md"]
     const text = (await Promise.all(files.map(readSource)))
       .concat(await buildLlmsTxt())
       .join("\n")
@@ -81,7 +85,7 @@ describe("texts for agents", () => {
   })
 
   it("only shows theme switchers the registry accepts", async () => {
-    const text = (await Promise.all(PAGES.map(({ file }) => readSource(file))))
+    const text = (await Promise.all(DOCS.map(readSource)))
       .concat(await buildLlmsTxt())
       .join("\n")
     const queries = [...text.matchAll(/r\/switcher\.json\?([^\s"`]+)/g)]

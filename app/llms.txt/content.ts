@@ -1,5 +1,8 @@
-import { readSource } from "@/components/docs/pages"
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
+
 import { PRESETS } from "@/lib/engine/presets"
+import { PUBLIC_URL, SITE_URL } from "@/lib/site"
 
 /** The skill and its references as one file, so both always say the same. */
 export async function buildLlmsTxt(): Promise<string> {
@@ -22,4 +25,13 @@ export async function buildLlmsTxt(): Promise<string> {
     `# Tokens\n\n${tokens.trim()}`,
     `# Presets\n\nUse one with \`preset=<name>\` on any theme URL. \`/api/presets\` describes them.\n\n${presets}`,
   ].join("\n\n")
+}
+
+/** Reads a text and points its links at this site, wherever it is hosted. */
+export async function readSource(file: string): Promise<string> {
+  const text = await readFile(
+    join(/*turbopackIgnore: true*/ process.cwd(), file),
+    "utf8"
+  )
+  return text.replaceAll(PUBLIC_URL, SITE_URL)
 }
