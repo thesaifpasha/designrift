@@ -1,9 +1,9 @@
 "use client"
 
-import { useTheme } from "next-themes"
 import { useEffect, useRef } from "react"
 
 import { GLYPHS, drawGlyphSheet, type Cell, type Ink } from "@/lib/glyph-sheet"
+import { useMode } from "@/lib/mode"
 import { useSiteQuery } from "@/lib/theme-store"
 
 const WORD = ["design", "rift"] as const
@@ -37,7 +37,7 @@ interface Mark {
 export function AsciiWordmark({ className }: { className?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const query = useSiteQuery()
-  const { resolvedTheme } = useTheme()
+  const mode = useMode()
 
   useEffect(() => {
     const element = canvas.current!
@@ -176,7 +176,7 @@ export function AsciiWordmark({ className }: { className?: string }) {
       element.removeEventListener("pointerdown", press)
     }
     // A new theme or mode means new inks.
-  }, [query, resolvedTheme])
+  }, [query, mode])
 
   return <canvas ref={canvas} aria-hidden className={className} />
 }

@@ -23,6 +23,7 @@ Run lint, typecheck and tests before you finish. For one test file: `pnpm exec v
 | `lib/api.ts` | Limits, parameter checks and caching shared by all public endpoints |
 | `lib/commands.ts` | The shadcn commands we show. Spell them only here |
 | `lib/theme-store.ts` | Repaints the site when a visitor changes the theme |
+| `lib/mode.ts` | Light and dark mode of the site |
 | `app/api`, `app/r`, `app/init`, `app/og` | The public endpoints |
 | `app/(site)` | The website |
 | `skills/designrift` | The agent skill. `/llms.txt`, `/docs/setup`, `/docs/api` and `/docs/tokens` are built from the same files |

@@ -14,3 +14,8 @@ export const DEFAULT_QUERY = "color=db0761&tint=none&radius=0&secondary=4fabf2"
 export const THEME_STYLE_ID = "designrift-theme"
 
 export const THEME_STORAGE_KEY = "designrift-theme"
+
+/** Holds "light" or "dark" once somebody chose. Until then the system decides. */
+export const MODE_STORAGE_KEY = "theme"
+
+export const PREFERS_DARK = "(prefers-color-scheme: dark)"

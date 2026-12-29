@@ -6,13 +6,12 @@ import {
   SegmentedControlItem,
 } from "@ui-sdk/react/segmented-control"
 import { Columns2Icon, MoonIcon, SunIcon } from "lucide-react"
-import { useTheme } from "next-themes"
-import { useSyncExternalStore } from "react"
 import { flushSync } from "react-dom"
 
 import { Hint } from "@/components/hint"
-import { cn } from "@/lib/utils"
+import { setMode, useMode } from "@/lib/mode"
 import { reveal } from "@/lib/theme-store"
+import { cn } from "@/lib/utils"
 import { sliding } from "@/lib/feel"
 
 const VIEWS = [
@@ -20,8 +19,6 @@ const VIEWS = [
   { value: "dark", label: "Dark", Icon: MoonIcon },
   { value: "split", label: "Split", Icon: Columns2Icon },
 ]
-
-const subscribe = () => () => {}
 
 /** Light and Dark change the whole site; Split shows the preview in both. */
 export function ViewSwitch({
@@ -31,13 +28,8 @@ export function ViewSwitch({
   split: boolean
   onSplitChange: (split: boolean) => void
 }) {
-  const { resolvedTheme, setTheme } = useTheme()
   // The server can't know the visitor's mode, so nothing is checked at first.
-  const mode = useSyncExternalStore(
-    subscribe,
-    () => resolvedTheme,
-    () => undefined
-  )
+  const mode = useMode()
 
   return (
     <SegmentedControl
@@ -47,7 +39,7 @@ export function ViewSwitch({
         reveal(() =>
           flushSync(() => {
             onSplitChange(view === "split")
-            if (view && view !== "split") setTheme(view)
+            if (view === "light" || view === "dark") setMode(view)
           })
         )
       }

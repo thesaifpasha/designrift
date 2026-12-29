@@ -171,6 +171,13 @@
 }
 
 @layer components {
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+
   /* Part of a page showing the other mode. Children inherit its text color. */
   [data-mode] {
     @apply bg-background text-foreground;
