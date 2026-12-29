@@ -115,6 +115,7 @@ The first start downloads Clash Grotesk, the font of the headlines, from [Fontsh
 | `lib/api.ts`                             | Limits, parameter checks and caching for the public endpoints          |
 | `app/api`, `app/r`, `app/init`, `app/og` | The API, the shadcn registry, setups for new projects and share images |
 | `app/(site)`                             | The website                                                            |
+| `app/docs`                               | The docs, built with [Fumadocs](https://www.fumadocs.dev)              |
 | `skills/designrift`                      | The agent skill, also the source of `/llms.txt`                        |
 | `content`                                | Docs and legal pages                                                   |
 

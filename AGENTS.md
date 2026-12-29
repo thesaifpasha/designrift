@@ -26,8 +26,9 @@ Run lint, typecheck and tests before you finish. For one test file: `pnpm exec v
 | `lib/mode.ts` | Light and dark mode of the site |
 | `app/api`, `app/r`, `app/init`, `app/og` | The public endpoints |
 | `app/(site)` | The website |
+| `app/docs`, `components/docs` | The docs, built with [Fumadocs](https://www.fumadocs.dev). `lib/source.ts` loads the texts, `source.config.ts` sets up Markdown and code colors |
 | `skills/designrift` | The agent skill. `/llms.txt`, `/docs/setup`, `/docs/api` and `/docs/tokens` are built from the same files |
-| `content` | Docs and legal pages as Markdown |
+| `content` | Docs and legal pages as Markdown. Each file in `content/docs` is a page, and `meta.json` puts them in order |
 
 ## Rules for code
 
@@ -55,7 +56,7 @@ The page is the palette: one click changes every color on it. Something that kee
 
 - Use theme classes only. No hex values, `white`, `black` or Tailwind palette colors. The exception is a swatch that shows one specific color.
 - Put text only on the pairs in `lib/engine/tokens.ts`.
-- Solid fills and 1px borders. No gradients, glows, blurs or added shadows. Exceptions: the floating header and theme bar are `Glass`, the closing section has one moving gradient, because the logo has one, and in the demo apps the sale tile and the dashboard charts may shine.
+- Solid fills and 1px borders. No gradients, glows, blurs or added shadows. Exceptions: the floating header and theme bar are `Glass`, the closing section has one moving gradient, because the logo has one, and in the demo apps the sale tile and the dashboard charts may shine. The docs look the way Fumadocs ships them, in the colors of the theme.
 - Everything slanted is the cut of the logo: 40 degrees from the vertical, falling to the right, with a thin gap (`cut-left` and `cut-right` in `app/globals.css`). Never let two slanted shapes share an edge. Each edge is smoothed on its own, so light specks shine through.
 - A theme is shown as the logo in its colors, with `ThemeMark`.
 - Corners use `rounded-sm` to `rounded-2xl`, so radius 0 is truly square. `rounded-full` is for dots, avatars and switches.
