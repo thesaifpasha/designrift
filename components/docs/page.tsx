@@ -11,13 +11,14 @@ import {
   pageHref,
   readRawPage,
   readSource,
-  type DocsPageInfo,
+  type DocsSlug,
 } from "./pages"
 
-export function docsMetadata(page: DocsPageInfo): Metadata {
+export function docsMetadata(slug: DocsSlug): Metadata {
+  const page = PAGES[indexOf(slug)]
   const href = pageHref(page)
   return {
-    title: page.slug ? page.title : "Docs",
+    title: slug ? page.title : "Docs",
     description: page.description,
     alternates: {
       canonical: href,
@@ -26,15 +27,16 @@ export function docsMetadata(page: DocsPageInfo): Metadata {
   }
 }
 
-export async function DocsPage({ page }: { page: DocsPageInfo }) {
+export async function DocsPage({ slug }: { slug: DocsSlug }) {
+  const index = indexOf(slug)
+  const page = PAGES[index]
+  const previous = PAGES[index - 1]
+  const next = PAGES[index + 1]
   const [source, raw] = await Promise.all([
     readSource(page.file),
     readRawPage(page),
   ])
   const headings = headingsOf(source)
-  const index = PAGES.indexOf(page)
-  const previous = PAGES[index - 1]
-  const next = PAGES[index + 1]
 
   return (
     <div className="grid gap-12 xl:grid-cols-[minmax(0,44rem)_12rem] xl:justify-between">
@@ -59,7 +61,7 @@ export async function DocsPage({ page }: { page: DocsPageInfo }) {
           </div>
         </header>
 
-        <Markdown source={source} swatches={page.slug === "tokens"} />
+        <Markdown source={source} swatches={slug === "tokens"} />
 
         <nav
           aria-label="Previous and next page"
@@ -107,4 +109,8 @@ export async function DocsPage({ page }: { page: DocsPageInfo }) {
       </nav>
     </div>
   )
+}
+
+function indexOf(slug: DocsSlug): number {
+  return PAGES.findIndex((page) => page.slug === slug)
 }

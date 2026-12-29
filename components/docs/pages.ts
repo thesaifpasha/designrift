@@ -1,7 +1,8 @@
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 
-import { PUBLIC_URL, SITE_URL } from "@/lib/site"
+// Relative, because next.config.ts reads this file too.
+import { PUBLIC_URL, SITE_URL } from "../../lib/site"
 
 export interface DocsPageInfo {
   /** Empty for the first page, which lives at /docs itself. */
@@ -11,8 +12,11 @@ export interface DocsPageInfo {
   file: string
 }
 
-/** In reading order. The setup, API and token pages are the skill's own reference files. */
-export const PAGES: DocsPageInfo[] = [
+/**
+ * In reading order. Each one has a folder in app/(site)/docs. The setup, API and
+ * token pages are the skill's own reference files.
+ */
+export const PAGES = [
   {
     slug: "",
     title: "Quick start",
@@ -62,11 +66,9 @@ export const PAGES: DocsPageInfo[] = [
     description: "From one color to a whole theme, without any AI.",
     file: "content/docs/colors.md",
   },
-]
+] as const satisfies DocsPageInfo[]
 
-export function findPage(slug: string): DocsPageInfo | undefined {
-  return PAGES.find((page) => page.slug === slug)
-}
+export type DocsSlug = (typeof PAGES)[number]["slug"]
 
 export function pageHref({ slug }: DocsPageInfo): string {
   return slug ? `/docs/${slug}` : "/docs"

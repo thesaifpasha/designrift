@@ -1,5 +1,7 @@
 import type { NextConfig } from "next"
 
+import { PAGES, pageHref } from "./components/docs/pages"
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -27,10 +29,10 @@ const nextConfig: NextConfig = {
   },
   // Every docs page is also plain Markdown, for agents: /docs/tokens.md
   async rewrites() {
-    return [
-      { source: "/docs.md", destination: "/docs/raw/index" },
-      { source: "/docs/:slug([\\w-]+).md", destination: "/docs/raw/:slug" },
-    ]
+    return PAGES.map((page) => ({
+      source: `${pageHref(page)}.md`,
+      destination: `/docs/raw/${page.slug || "index"}`,
+    }))
   },
 }
 
