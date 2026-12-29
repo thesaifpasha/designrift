@@ -3,7 +3,6 @@ import { Suspense } from "react"
 
 import { Editor } from "@/components/editor/editor"
 import { describeTheme } from "@/components/editor/theme-facts"
-import { PRESET_CARDS } from "@/components/editor/preset-cards"
 import { toRuntimeCss } from "@/lib/engine/format"
 import { parseSpec } from "@/lib/engine/spec"
 import { PRIMARIES } from "@/lib/engine/suggestions"
@@ -25,7 +24,6 @@ export default function EditorPage({ searchParams }: PageProps<"/editor">) {
       </Suspense>
       <Editor
         initialFacts={describeTheme(DEFAULT_THEME)}
-        presets={PRESET_CARDS}
         primaries={PRIMARIES}
       />
     </>

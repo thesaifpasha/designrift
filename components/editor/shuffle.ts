@@ -7,7 +7,10 @@ import type { Lockable, PresetCard } from "./types"
 
 const RADII = [0, 0.25, 0.5, 0.625, 0.75, 1, 1.25, 1.5]
 
-/** A new look: half the time from the library, otherwise made up on the spot. */
+/**
+ * A new look: half the time from the library, otherwise made up on the spot.
+ * Until the library has loaded, all of them are made up.
+ */
 export function shuffle(
   spec: ThemeSpec,
   presets: PresetCard[],
@@ -19,7 +22,7 @@ export function shuffle(
       (preset.spec.secondary || !isGray(preset.spec.color))
   )
   const next: ThemeSpec =
-    Math.random() < 0.5
+    others.length > 0 && Math.random() < 0.5
       ? pick(others).spec
       : { color: pleasantColor(), tint: pick(TINTS), radius: pick(RADII) }
 
