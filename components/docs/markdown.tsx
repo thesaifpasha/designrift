@@ -20,7 +20,11 @@ const TOKENS = new Set<string>([...SHADCN_TOKENS, ...EXTRA_TOKENS])
 
 const components: Components = {
   h2: ({ node, children }) => <h2 id={slugify(textOf(node))}>{children}</h2>,
-  a: ({ href = "", children }) => <Link href={href}>{children}</Link>,
+  a: ({ href = "", children }) => (
+    <Link prefetch={href.startsWith("/docs/") || undefined} href={href}>
+      {children}
+    </Link>
+  ),
   table: ({ children }) => (
     <div className="table-scroll">
       <table>{children}</table>

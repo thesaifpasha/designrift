@@ -74,7 +74,7 @@ export async function DocsPage({ slug }: { slug: DocsSlug }) {
             <Button
               variant="ghost"
               className="-ml-2.5"
-              render={<Link href={pageHref(previous)} />}
+              render={<Link prefetch href={pageHref(previous)} />}
             >
               <ArrowLeftIcon data-icon="inline-start" />
               {previous.title}
@@ -84,7 +84,7 @@ export async function DocsPage({ slug }: { slug: DocsSlug }) {
             <Button
               variant="ghost"
               className="-mr-2.5 ml-auto"
-              render={<Link href={pageHref(next)} />}
+              render={<Link prefetch href={pageHref(next)} />}
             >
               {next.title}
               <ArrowRightIcon data-icon="inline-end" />

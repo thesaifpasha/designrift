@@ -197,7 +197,7 @@ function Wear({ scene }: { scene: Scene }) {
       <Button
         variant="link"
         className="px-0"
-        render={<Link href={`/editor?${scene.siteQuery}`} prefetch={false} />}
+        render={<Link href={`/editor?${scene.siteQuery}`} />}
       >
         Edit it
         <ArrowRightIcon data-icon="inline-end" />
