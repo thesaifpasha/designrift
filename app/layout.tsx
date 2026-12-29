@@ -9,7 +9,15 @@ import { cn } from "@/lib/utils"
 
 const fontSans = Geist({ subsets: ["latin"], variable: "--font-sans" })
 
-const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
+/** Only for bits of code, so it comes last. Until then the system's own stands in. */
+const fontMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  preload: false,
+  // The first one is in globals.css. The others are as wide as Geist Mono anyway.
+  fallback: ["Geist Mono Stand-in", "Menlo", "monospace"],
+  adjustFontFallback: false,
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
