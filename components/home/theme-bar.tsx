@@ -84,7 +84,7 @@ export function ThemeBar({
           <Button
             variant="ghost"
             className="h-11"
-            render={<Link href="/editor#presets" prefetch={false} />}
+            render={<Link href="/editor#presets" />}
           >
             All presets
             <ArrowRightIcon data-icon="inline-end" />
@@ -126,7 +126,7 @@ export function ThemeBar({
         variant="ghost"
         size="lg"
         aria-label="Edit this theme"
-        render={<Link href={`/editor?${query}`} prefetch={false} />}
+        render={<Link href={`/editor?${query}`} />}
       >
         <SlidersHorizontalIcon data-icon="inline-start" />
         <span className="max-sm:sr-only">Edit</span>

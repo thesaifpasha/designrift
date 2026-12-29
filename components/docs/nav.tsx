@@ -20,6 +20,8 @@ export function DocsNav({ items }: { items: NavItem[] }) {
         <li key={href}>
           <Link
             href={href}
+            // The text too, not just the frame all docs pages share.
+            prefetch
             aria-current={href === pathname ? "page" : undefined}
             className="block rounded-md px-3 py-2 text-sm text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring active:bg-accent-active aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-accent-foreground"
           >

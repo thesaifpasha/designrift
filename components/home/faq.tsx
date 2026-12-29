@@ -27,7 +27,11 @@ const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
         Any project that uses shadcn/ui with Tailwind CSS v4, whether the
         components are built on UI SDK, Base UI, Radix or React Aria. For
         Tailwind v3, or without shadcn/ui, take the CSS variables from the
-        editor or from <Link href="/docs/api">the API</Link>.
+        editor or from{" "}
+        <Link prefetch href="/docs/api">
+          the API
+        </Link>
+        .
       </>
     ),
   },
@@ -49,7 +53,10 @@ const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
         Every text color is measured on every background it is meant for, in
         light and dark, and reaches at least 4.5 to 1, the WCAG AA level for
         body text. Combinations you invent yourself are not covered.{" "}
-        <Link href="/docs/contrast">See the full list</Link>.
+        <Link prefetch href="/docs/contrast">
+          See the full list
+        </Link>
+        .
       </>
     ),
   },

@@ -61,7 +61,8 @@ export function SiteFooter() {
                   <li key={href}>
                     <Link
                       href={href}
-                      prefetch={/^\/[\w/#]*$/.test(href) ? undefined : false}
+                      // Only pages, not files or other sites.
+                      prefetch={/^\/[\w/#]*$/.test(href)}
                       className="inline-block press rounded-md px-2 py-1.5 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring"
                     >
                       {label}
