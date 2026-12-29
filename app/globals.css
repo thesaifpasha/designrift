@@ -416,6 +416,16 @@
 }
 
 /*
+ * A section below the fold, which is only laid out nearby. The value is roughly
+ * how tall it is, without the padding. Until then it holds the place, so the
+ * page doesn't jump.
+ */
+@utility below-fold-* {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto --value([length]);
+}
+
+/*
  * Set by theme-runtime.tsx until the colors of a linked theme are here. What
  * was never rendered can't fade from the old colors to the new ones either.
  */
@@ -453,6 +463,14 @@
   &:active {
     translate: none;
   }
+}
+
+/*
+ * An answer that is open from the start is just there and doesn't unfold. UI SDK
+ * sets a height in pixels while a visitor opens or closes one.
+ */
+[data-slot="accordion-panel"]:not([style*="px"]) {
+  animation: none;
 }
 
 /* What every DesignRift theme installs: real hover and pressed colors for stock buttons. */

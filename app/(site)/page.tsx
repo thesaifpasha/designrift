@@ -1,22 +1,26 @@
 import { ArrowRightIcon } from "lucide-react"
 import Link from "next/link"
+import { Activity } from "react"
 
 import { CopyButton } from "@/components/copy-button"
 import { AgentStage } from "@/components/home/agent-stage"
-import { InstallTabs } from "@/components/home/agents"
-import { Closing } from "@/components/home/closing"
+import {
+  Closing,
+  InstallTabs,
+  Interfaces,
+  PromptWall,
+  Scale,
+} from "@/components/home/below-fold"
 import { Faq } from "@/components/home/faq"
 import { HeroBoard } from "@/components/home/hero-board"
-import { Interfaces } from "@/components/home/interfaces"
 import {
   NowWearing,
   ResetTheme,
   SiteMark,
   type PresetIndex,
 } from "@/components/home/now-wearing"
-import { PromptWall } from "@/components/home/prompts"
-import { Scale } from "@/components/home/scale"
-import { ThemeBar } from "@/components/home/theme-bar"
+import { LateThemeBar } from "@/components/home/late-theme-bar"
+import { WakeWhenNear } from "@/components/home/wake-when-near"
 import { PresetRows } from "@/components/home/preset-rows"
 import { Button } from "@/components/ui/button"
 import { agentPrompt } from "@/lib/commands"
@@ -24,6 +28,7 @@ import { specToParams } from "@/lib/engine/spec"
 import { PRESETS, findPreset } from "@/lib/engine/presets"
 import { PROMPTS } from "@/lib/prompts"
 import { createSwatch } from "@/lib/swatch"
+import { cn } from "@/lib/utils"
 
 /** How many of the most popular presets move past. The editor has the rest. */
 const ON_THE_BELT = 64
@@ -82,36 +87,47 @@ export default function HomePage() {
           </div>
         </div>
         <div id="popular-presets" className="mt-12 sm:mt-14">
-          <PresetRows rows={deal(popular, 2)} />
+          <Activity>
+            <PresetRows rows={deal(popular, 2)} />
+          </Activity>
         </div>
         <div className="mt-7 sm:mt-8">
-          <HeroBoard
-            start={
-              <>
-                <SiteMark className="size-5 shrink-0" />
-                <NowWearing presets={index} />
-                <ResetTheme />
-              </>
-            }
-            end={
-              <Button variant="ghost" render={<Link href="/editor#presets" />}>
-                All {PRESETS.length} presets
-                <ArrowRightIcon data-icon="inline-end" />
-              </Button>
-            }
-          />
+          <Activity>
+            <HeroBoard
+              start={
+                <>
+                  <SiteMark className="size-5 shrink-0" />
+                  <NowWearing presets={index} />
+                  <ResetTheme />
+                </>
+              }
+              end={
+                <Button
+                  variant="ghost"
+                  render={<Link href="/editor#presets" />}
+                >
+                  All {PRESETS.length} presets
+                  <ArrowRightIcon data-icon="inline-end" />
+                </Button>
+              }
+            />
+          </Activity>
         </div>
       </section>
 
       <Section
         id="one-color"
+        className="below-fold-[59rem] lg:below-fold-[63.5rem]"
         title="One color does every job"
         text="DesignRift grows your color into 12 steps, and each one has a job. Point at a step to see where it works, or at anything in the order to see which steps it uses."
       >
         <Scale />
       </Section>
 
-      <section id="agents" className="py-28 sm:py-40">
+      <section
+        id="agents"
+        className="py-28 below-fold-[118rem] sm:py-40 lg:below-fold-[96rem]"
+      >
         <Heading
           title="Same app, one sentence later"
           text="Tell an agent how your app should feel. It reads our guide, picks a few colors and installs the theme. The code of the app stays the same."
@@ -134,13 +150,14 @@ export default function HomePage() {
 
       <Section
         id="interfaces"
+        className="below-fold-[254rem] lg:below-fold-[187rem]"
         title="Color the app, not just the buttons"
         text="Agents, boards, charts and calendars all draw from the same few variables. Approve a refund, drag a card, then pick another preset and watch everything follow."
       >
         <Interfaces />
       </Section>
 
-      <section className="py-28 sm:py-40">
+      <section className="py-28 below-fold-[44rem] sm:py-40 lg:below-fold-[54rem]">
         <Heading
           title="Say what it should feel like"
           text="Things you could ask for, and the theme each one gets. Press one to wear it."
@@ -150,33 +167,37 @@ export default function HomePage() {
 
       <section
         id="questions"
-        className="mx-auto max-w-7xl space-y-12 px-5 py-28 sm:space-y-16 sm:px-8 sm:py-40"
+        className="mx-auto max-w-7xl space-y-12 px-5 py-28 below-fold-[48rem] sm:space-y-16 sm:px-8 sm:py-40"
       >
         <h2 className="headline text-poster">Questions</h2>
         <div className="lg:ml-[25%]">
-          <Faq />
+          <WakeWhenNear>
+            <Faq />
+          </WakeWhenNear>
         </div>
       </section>
 
       <Closing />
-      <ThemeBar presets={index} popular={popular} />
+      <LateThemeBar presets={index} popular={popular} />
     </>
   )
 }
 
 function Section({
   id,
+  className,
   title,
   text,
   children,
 }: {
   id: string
+  className: string
   title: string
   text: React.ReactNode
   children: React.ReactNode
 }) {
   return (
-    <section id={id} className="py-28 sm:py-40">
+    <section id={id} className={cn("py-28 sm:py-40", className)}>
       <Heading title={title} text={text} />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">{children}</div>
     </section>
