@@ -1,11 +1,11 @@
 import type { ThemeSpec } from "./spec"
 
 /**
- * The looks people ask for by name, roughly the most wanted first. Most are the
- * brands on https://getdesign.md/registry, with values looked up in
- * https://github.com/VoltAgent/awesome-design-md. The others come from public
- * brand guides and from the palettes code editors use. They are our reading of
- * a public style, not anyone's official theme.
+ * Our own look, then the ones people ask for by name, roughly the most wanted
+ * first. Most are the brands on https://getdesign.md/registry, with values
+ * looked up in https://github.com/VoltAgent/awesome-design-md. The others come
+ * from public brand guides and from the palettes code editors use. They are our
+ * reading of a public style, not anyone's official theme.
  */
 export const LIBRARY: [
   slug: string,
@@ -15,6 +15,13 @@ export const LIBRARY: [
   tags: string,
   spec: ThemeSpec,
 ][] = [
+  [
+    "designrift",
+    "DesignRift",
+    "Hot pink and sky blue with razor-sharp corners.",
+    "brand bold loud vivid sharp square modern creative tool pink magenta blue",
+    { color: "#db0761", secondary: "#4fabf2", tint: "none", radius: 0 },
+  ],
   [
     "apple",
     "Apple",
