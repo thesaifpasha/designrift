@@ -5,6 +5,14 @@ import { PAGES, pageHref } from "./components/docs/pages"
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Pages are ready before anyone asks for them. The few parts that depend on
+  // the visitor stream in, and links on screen load their page in advance.
+  cacheComponents: true,
+  partialPrefetching: true,
+  // The texts are read while building. Once a month they are read again.
+  outputFileTracingIncludes: {
+    "/**": ["./content/**/*.md", "./skills/**/*.md"],
+  },
   // Version 1 had a blog. Its links still exist elsewhere.
   async redirects() {
     return ["/blog", "/blog/:path*", "/rss"].map((source) => ({
