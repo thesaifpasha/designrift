@@ -8,7 +8,7 @@
 ### Give your agent a vibe. Get a whole theme.
 
 DesignRift turns one color into a complete light and dark theme for [shadcn/ui](https://ui.shadcn.com).
-Every hover, border and chart is worked out for you, and every text color passes contrast.
+Your buttons and charts wear it, your illustrations and animations can too, and every text color passes contrast.
 Free, with no account and no key.
 
 [Website](https://designrift.vercel.app) · [Editor](https://designrift.vercel.app/editor) · [Docs](https://designrift.vercel.app/docs) · [Presets](https://designrift.vercel.app/editor#presets)

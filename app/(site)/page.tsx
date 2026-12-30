@@ -84,8 +84,8 @@ export default function HomePage() {
           </h1>
           <p className="mt-7 max-w-[58rem] text-lg text-balance text-muted-foreground sm:mt-8 sm:text-xl">
             DesignRift turns one color into a complete light and dark theme for
-            shadcn/ui. Every hover, border and chart is worked out for you, and
-            every text color passes contrast.
+            shadcn/ui. Your buttons and charts wear it, your illustrations and
+            animations can too, and every text color passes contrast.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <KeyButton href="/editor">Open the editor</KeyButton>
@@ -129,7 +129,7 @@ export default function HomePage() {
 
       <Section
         id="one-color"
-        className="below-fold-[59rem] lg:below-fold-[63.5rem]"
+        className="below-fold-[58rem] lg:below-fold-[63.5rem]"
         title="One color does every job"
         text="DesignRift grows your color into 12 steps, and each one has a job. Point at a step to see where it works, or at anything in the order to see which steps it uses."
       >
@@ -138,7 +138,7 @@ export default function HomePage() {
 
       <section
         id="agents"
-        className="py-28 below-fold-[118rem] sm:py-40 lg:below-fold-[96rem]"
+        className="py-28 below-fold-[117rem] sm:py-40 lg:below-fold-[96rem]"
       >
         <Heading
           title="Same app, one sentence later"
@@ -190,7 +190,7 @@ export default function HomePage() {
 
       <section
         id="questions"
-        className="mx-auto max-w-7xl space-y-12 px-5 py-28 below-fold-[48rem] sm:space-y-16 sm:px-8 sm:py-40"
+        className="mx-auto max-w-7xl space-y-12 px-5 py-28 below-fold-[59.5rem] sm:space-y-16 sm:px-8 sm:py-40 lg:below-fold-[56.5rem]"
       >
         <h2 className="headline text-poster">Questions</h2>
         <div className="lg:ml-[25%]">

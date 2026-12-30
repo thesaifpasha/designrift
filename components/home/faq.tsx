@@ -50,6 +50,21 @@ const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
     ),
   },
   {
+    question: "Does it only color interfaces?",
+    answer: (
+      <>
+        No. A theme is a set of CSS variables, and anything that draws can use
+        them: illustrations, charts, maps, Lottie animations, 3D scenes. Photos
+        and film can wear them as well, with a mask for each color or a small
+        shader.{" "}
+        <Link prefetch href="/docs/graphics">
+          See how it works
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
     question: "What does it change in my code?",
     answer: (
       <>
