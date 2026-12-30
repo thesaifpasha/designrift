@@ -16,6 +16,7 @@ import {
   applyTheme,
   useSiteTheme,
   warmUp,
+  wornTheme,
   type Origin,
 } from "@/lib/theme-store"
 
@@ -114,7 +115,7 @@ export function EditorProvider({
     // Whoever was faster than the address keeps what they chose.
     if (!state.following) return
     if (linkedFacts) setFacts(linkedFacts)
-    if (!linked || isSame(linked, site)) return warmUp()
+    if (!linked || isSame(linked, wornTheme())) return warmUp()
     setState({ history: adopt(history, linked), following: false })
     void applyTheme(linked)
   }
