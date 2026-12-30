@@ -1,5 +1,6 @@
 import { PRESETS } from "@/lib/engine/presets"
 
+import { FilmDemo as Film } from "./film-demo"
 import { ThemePicker, TintPicker } from "./pickers"
 
 const SURFACES = [
@@ -204,6 +205,16 @@ export function SwitcherDemo() {
   )
   return (
     <ThemePicker themes={themes.map(({ name, spec }) => ({ name, spec }))} />
+  )
+}
+
+/** The film, with a few themes to try on it. */
+export function FilmDemo() {
+  return (
+    <div className="space-y-3">
+      <Film />
+      <SwitcherDemo />
+    </div>
   )
 }
 
