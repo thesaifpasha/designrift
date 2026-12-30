@@ -3,10 +3,18 @@ import { readdirSync } from "node:fs"
 import { createMDX } from "fumadocs-mdx/next"
 import type { NextConfig } from "next"
 
-/** What comes after /docs/, one name for each file in content/docs. */
+/**
+ * For docs that don't exist, Next.js would send an empty page that needs
+ * JavaScript. An address outside of the docs gets our normal 404 page. The list
+ * is read once, so `pnpm dev`, which doesn't need this, finds new files at once.
+ */
 const DOCS = readdirSync("content/docs")
   .filter((file) => file.endsWith(".mdx") && file !== "index.mdx")
   .map((file) => file.replace(".mdx", ""))
+const MISSING_DOCS = {
+  source: `/docs/:slug((?!(?:${DOCS.join("|")})$).+)`,
+  destination: "/not-found",
+}
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -43,16 +51,8 @@ const nextConfig: NextConfig = {
     return [
       // Every docs page is also plain Markdown, for agents: /docs/tokens.md
       { source: "/docs.md", destination: "/markdown/index" },
-      {
-        source: `/docs/:slug(${DOCS.join("|")}).md`,
-        destination: "/markdown/:slug",
-      },
-      // For docs that don't exist, Next.js would send an empty page that needs
-      // JavaScript. An address outside of the docs gets our normal 404 page.
-      {
-        source: `/docs/:slug((?!(?:${DOCS.join("|")})$).+)`,
-        destination: "/not-found",
-      },
+      { source: "/docs/:slug([\\w-]+).md", destination: "/markdown/:slug" },
+      ...(process.env.NODE_ENV === "production" ? [MISSING_DOCS] : []),
     ]
   },
 }
