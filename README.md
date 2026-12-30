@@ -154,7 +154,9 @@ Rules are drafts until you publish them. Run `vercel firewall diff` first to see
 
 ## License and credits
 
-MIT, see [LICENSE](LICENSE). Made by [Saif Pasha](https://saifpasha.com). Found a bug or missing a preset? Open an [issue](https://github.com/thesaifpasha/designrift/issues).
+Use it, change it, sell it, do whatever you like. The only condition is that copies of the code keep the notice with the name of Saif Pasha. That is the [MIT license](LICENSE). Themes you make with it are yours, and nobody has to be mentioned for them.
+
+Made by [Saif Pasha](https://saifpasha.com). Found a bug or missing a preset? Open an [issue](https://github.com/thesaifpasha/designrift/issues).
 
 - [Radix Colors](https://www.radix-ui.com/colors) by WorkOS: the scales, and the custom palette generator our engine is ported from
 - [shadcn/ui](https://ui.shadcn.com): the components, the token names and the registry format
