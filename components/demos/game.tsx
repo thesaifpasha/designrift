@@ -55,7 +55,7 @@ export function GameDemo() {
           Full screen
         </Button>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="[container-type:size] min-h-0 flex-1 overflow-y-auto">
         <World stage={stage} />
       </div>
     </div>
