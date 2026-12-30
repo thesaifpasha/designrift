@@ -1,7 +1,7 @@
 # Third-party notices
 
 DesignRift is MIT licensed. It includes source code from the projects below,
-each under the MIT License.
+each under the MIT License. At the end follows a figure in the public domain.
 
 ## shadcn/ui
 
@@ -57,3 +57,12 @@ FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+---
+
+## VRoid
+
+The girl in the film, `components/graphics/film/girl.json`, was traced from the
+3D figure "Vita", also called β Ver AvatarSample_3, by pixiv Inc. The colors and
+the movements are ours. pixiv has waived all rights to the figure under CC0 1.0.
+https://vroid.pixiv.help/hc/en-us/articles/360014900113
