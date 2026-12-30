@@ -229,10 +229,15 @@
 }
 
 @layer utilities {
-  /* The current page in the sidebar of the docs. Fumadocs tints it with the main
-     color, and in some themes that is too little contrast for its text. */
-  aside[id^="nd-sidebar"] a[data-active="true"] {
-    background-color: var(--accent);
+  /* The sidebar of the docs: icons in the main color, and the current page as
+     solid as a button. A tint would be too little contrast in some themes. */
+  aside[id^="nd-sidebar"] a[data-active] > svg {
+    color: var(--primary-text);
+  }
+  aside[id^="nd-sidebar"] a[data-active="true"],
+  aside[id^="nd-sidebar"] a[data-active="true"] > svg {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
   }
 }
 
