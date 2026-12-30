@@ -74,7 +74,8 @@ All of them are in the public domain. We took them apart into gray masks, or
 graded them, so the theme can color them. The museums and agencies below have
 nothing to do with DesignRift and don't endorse it.
 
-| Where                            | What                                                                                                                                                                      |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `components/graphics/film/oil`   | Vincent van Gogh, Wheat Field with Cypresses, 1889. The Metropolitan Museum of Art, 1993.132, [CC0](https://www.metmuseum.org/art/collection/search/436535)               |
-| `components/graphics/film/print` | Katsushika Hokusai, Under the Wave off Kanagawa, about 1830 to 1832. The Metropolitan Museum of Art, JP1847, [CC0](https://www.metmuseum.org/art/collection/search/45434) |
+| Where                              | What                                                                                                                                                                                         |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `components/graphics/film/oil`     | Vincent van Gogh, Wheat Field with Cypresses, 1889. The Metropolitan Museum of Art, 1993.132, [CC0](https://www.metmuseum.org/art/collection/search/436535)                                  |
+| `components/graphics/film/print`   | Katsushika Hokusai, Under the Wave off Kanagawa, about 1830 to 1832. The Metropolitan Museum of Art, JP1847, [CC0](https://www.metmuseum.org/art/collection/search/45434)                    |
+| `components/graphics/film/footage` | Jellyfish at Enigma Seamount, April 24, 2016. [NOAA Ocean Exploration](https://oceanexplorer.noaa.gov/multimedia/video-playlist-best-jellyfish/), 2016 Deepwater Exploration of the Marianas |
