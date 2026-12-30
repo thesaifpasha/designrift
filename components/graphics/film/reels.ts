@@ -1,0 +1,52 @@
+import { whenIdle } from "@/lib/when-idle"
+
+import { compiled } from "./gl"
+import { readPalette } from "./projector"
+import type { Reel } from "./reel"
+
+interface Entry {
+  slug: string
+  name: string
+  /** Who made it, if it wasn't us. */
+  credit?: string
+  /** Gives a new one each time, so that two players never disturb each other. */
+  open: () => Promise<Reel>
+}
+
+/** Every technique we have. Each one loads when somebody is about to see it. */
+export const REELS: Entry[] = [
+  {
+    slug: "animation",
+    name: "Animation",
+    open: () => import("./scenes").then(({ animation }) => animation),
+  },
+]
+
+let last: Promise<unknown> = Promise.resolve()
+
+/**
+ * Gives a film that can start at once, without holding up the one that plays. One
+ * after the other, because nine at once would stall a phone.
+ */
+export function openReel(slug: string) {
+  const { open } = REELS.find((entry) => entry.slug === slug)!
+  const opened = last.then(idle).then(open).then(rehearse)
+  last = opened.catch(() => undefined)
+  return opened
+}
+
+const idle = () => new Promise<void>(whenIdle)
+
+/**
+ * The first picture takes the longest, because everything travels to the graphics
+ * card. So it is drawn where nobody sees it.
+ */
+async function rehearse(reel: Reel) {
+  await compiled()
+  await idle()
+  const [width, height] = [32, 18]
+  const canvas = document.createElement("canvas")
+  const ctx = Object.assign(canvas, { width, height }).getContext("2d")!
+  reel.draw({ ctx, width, height, palette: readPalette(document.body) }, 0)
+  return reel
+}
