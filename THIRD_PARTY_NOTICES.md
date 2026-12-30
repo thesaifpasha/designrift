@@ -15,10 +15,11 @@ Components in `components/reui`. https://github.com/keenthemes/reui
 
 Copyright (c) 2025 Keenthemes Inc
 
-## Radix custom color generator
+## Radix website
 
 The scale math in `lib/engine/radix.ts` is ported from
-`components/generate-radix-colors.tsx`. https://github.com/radix-ui/website
+`components/generate-radix-colors.tsx`, and `content/docs/scales.mdx` quotes
+from `data/colors/docs`. https://github.com/radix-ui/website
 
 Copyright (c) 2024 WorkOS
 

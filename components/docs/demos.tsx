@@ -91,6 +91,112 @@ export function ScalesDemo() {
   )
 }
 
+const EXAMPLES = {
+  "1-2": Backgrounds,
+  "3-5": Fills,
+  "6-8": Borders,
+  "9-10": Solids,
+  "11-12": Texts,
+}
+
+const step = (scale: string, number: number) => `var(--${scale}-${number})`
+
+/** A few steps at work, in the brand color and in gray. */
+export function StepsDemo({ steps }: { steps: keyof typeof EXAMPLES }) {
+  const Example = EXAMPLES[steps]
+  return (
+    <BothModes>
+      <div className="grid grid-cols-2 gap-3 text-[0.8125rem] leading-none font-medium">
+        <Example scale="primary" />
+        <Example scale="gray" />
+      </div>
+    </BothModes>
+  )
+}
+
+function Backgrounds({ scale }: { scale: string }) {
+  return (
+    <ul
+      className="overflow-hidden rounded-md border"
+      style={{ color: step(scale, 11), borderColor: step(scale, 6) }}
+    >
+      {["Page 1", "Stripe 2", "Page 1", "Stripe 2"].map((label, index) => (
+        <li
+          key={index}
+          style={{ backgroundColor: step(scale, 1 + (index % 2)) }}
+          className="px-3 py-2.5"
+        >
+          {label}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Fills({ scale }: { scale: string }) {
+  return (
+    <ul className="space-y-1" style={{ color: step(scale, 12) }}>
+      {["Rest 3", "Hover 4", "Pressed 5"].map((label, index) => (
+        <li
+          key={label}
+          style={{ backgroundColor: step(scale, 3 + index) }}
+          className="rounded-md px-3 py-2.5"
+        >
+          {label}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Borders({ scale }: { scale: string }) {
+  return (
+    <ul className="space-y-2" style={{ color: step(scale, 11) }}>
+      {["Card 6", "Field 7", "Focus 8"].map((label, index) => (
+        <li
+          key={label}
+          style={{ borderColor: step(scale, 6 + index) }}
+          className="rounded-md border-2 px-3 py-2"
+        >
+          {label}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** The lone gray 9 is quiet on purpose, so the text sits next to it, not on it. */
+function Solids({ scale }: { scale: string }) {
+  return (
+    <ul className="space-y-2">
+      {["Solid 9", "Hover 10"].map((label, index) => (
+        <li key={label} className="flex items-center gap-2.5">
+          <span
+            aria-hidden
+            style={{ backgroundColor: step(scale, 9 + index) }}
+            className="h-9 flex-1 rounded-md"
+          />
+          <span className="w-16">{label}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Texts({ scale }: { scale: string }) {
+  return (
+    <div
+      style={{ backgroundColor: step(scale, 2) }}
+      className="space-y-2.5 rounded-md p-3"
+    >
+      <p style={{ color: step(scale, 12) }} className="headline text-lg">
+        Strong 12
+      </p>
+      <p style={{ color: step(scale, 11) }}>Quiet 11</p>
+    </div>
+  )
+}
+
 /** The themes from the example command, worn by this website. */
 export function SwitcherDemo() {
   const themes = ["claude", "linear", "spotify", "ferrari"].flatMap((slug) =>

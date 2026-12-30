@@ -3,7 +3,13 @@ import type { MDXComponents } from "mdx/types"
 
 import { EXTRA_TOKENS, SHADCN_TOKENS } from "@/lib/engine/tokens"
 
-import { ScalesDemo, StatesDemo, SwitcherDemo, TintDemo } from "./demos"
+import {
+  ScalesDemo,
+  StatesDemo,
+  StepsDemo,
+  SwitcherDemo,
+  TintDemo,
+} from "./demos"
 
 const TOKENS = new Set<string>([...SHADCN_TOKENS, ...EXTRA_TOKENS])
 
@@ -17,6 +23,7 @@ export const mdxComponents: MDXComponents = {
   ),
   ScalesDemo,
   StatesDemo,
+  StepsDemo,
   SwitcherDemo,
   TintDemo,
 }
