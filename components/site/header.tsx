@@ -20,7 +20,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 mx-auto w-full max-w-7xl px-2 pt-2 sm:px-5">
-      <div className="relative flex h-14 items-center gap-1 px-3">
+      <div className="relative flex h-14 items-center gap-1 px-3 max-[22.5rem]:gap-0 max-[22.5rem]:px-1.5">
         <Glass
           className={cn(
             "-z-10 transition-[opacity,scale] duration-300 ease-out",
@@ -46,6 +46,8 @@ export function SiteHeader() {
             variant="ghost"
             size="icon"
             aria-label="DesignRift on GitHub"
+            // Phones have no room for it. The footer has it as well.
+            className="max-sm:hidden"
             render={<a href={`https://github.com/${REPO}`} />}
           >
             <GitHubIcon />
