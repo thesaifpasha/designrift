@@ -4,114 +4,101 @@ import { join } from "node:path"
 import { ImageResponse } from "next/og"
 import { Children, cloneElement, isValidElement } from "react"
 
+import type { Palette } from "@/components/graphics/film/stage"
 import { Logo } from "@/components/logo"
+import { themeVars } from "@/lib/engine/format"
 import type { ThemeSpec } from "@/lib/engine/spec"
-import { createTheme, type ThemeMode } from "@/lib/engine/theme"
+import { createTheme } from "@/lib/engine/theme"
+import { OG_SIZE } from "@/lib/site"
 
-export const OG_SIZE = { width: 1200, height: 630 }
-
-/** The cut of the logo, 40 degrees. The gap starts below the title to leave it whole. */
-const DARK_SIDE = "polygon(500px 0px, 1200px 0px, 1200px 630px, 1029px 630px)"
-const GAP = "polygon(759px 330px, 778px 330px, 1031px 630px, 1012px 630px)"
+import { paintHangar } from "./hangar"
 
 /** Missing when scripts/fetch-fonts.mjs couldn't get it. Titles are in Geist then. */
 const headlineFont = readFile(
   join(process.cwd(), "fonts/clash-grotesk-semibold.ttf")
 ).catch(() => undefined)
 
-/** A theme as a picture: one layout in light and dark, divided by the cut of the logo. */
-export async function themeImage(
+/**
+ * The moon hangar in the colors of a theme, by day and at night, with a title. On
+ * the image of a theme, the steps of its color stand above the title.
+ */
+export async function shareImage(
   spec: ThemeSpec,
   title: string,
-  init?: ConstructorParameters<typeof ImageResponse>[1]
+  { eyebrow }: { eyebrow?: string } = {}
 ) {
   const theme = createTheme(spec)
-  const font = await headlineFont
-  return new ImageResponse(
-    <div style={{ display: "flex", ...OG_SIZE }}>
-      <Half mode={theme.light} title={title} radius={spec.radius} />
-      <Half
-        mode={theme.dark}
-        title={title}
-        radius={spec.radius}
-        clipPath={DARK_SIDE}
-      />
-      <div
-        style={{
-          position: "absolute",
-          ...OG_SIZE,
-          clipPath: GAP,
-          backgroundColor: theme.light.tokens.background,
-        }}
-      />
-    </div>,
-    {
-      ...OG_SIZE,
-      ...(font && { fonts: [{ name: "Clash Grotesk", data: font }] }),
-      ...init,
-    }
-  )
+  const { light, dark } = themeVars(theme, { format: "hex", scales: true })
+  const palette = (dark: boolean, colors: Palette["colors"]) => ({
+    dark,
+    colors,
+  })
+  const [picture, words] = await Promise.all([
+    paintHangar(palette(false, light), palette(true, dark), dark.background),
+    lettering(title, dark, eyebrow),
+  ])
+  return picture
+    .composite([{ input: words }])
+    .jpeg({ quality: 86, progressive: true })
+    .toBuffer()
 }
 
-function Half({
-  mode: { tokens, scales },
-  title,
-  radius,
-  clipPath,
-}: {
-  mode: ThemeMode
-  title: string
-  radius: number
-  clipPath?: string
-}) {
-  const charts = [
-    tokens["chart-1"],
-    tokens["chart-2"],
-    tokens["chart-3"],
-    tokens["chart-4"],
-    tokens["chart-5"],
-  ]
-  const statuses = [tokens.success, tokens.warning, tokens.info]
-  const corner = Math.min(radius * 28, 36)
-
-  return (
+async function lettering(
+  title: string,
+  colors: Record<string, string>,
+  eyebrow?: string
+) {
+  const font = await headlineFont
+  const response = new ImageResponse(
     <div
       style={{
-        position: "absolute",
-        ...OG_SIZE,
         display: "flex",
         flexDirection: "column",
-        padding: "64px 72px",
-        color: tokens.foreground,
-        backgroundColor: tokens.background,
-        ...(clipPath && { clipPath }),
+        ...OG_SIZE,
+        padding: "52px 54px 48px",
+        color: colors.foreground,
       }}
     >
-      {inlineSvg(<Logo />, { width: 220, height: 44 })}
+      {inlineSvg(<Logo />, { width: 190, height: 38 })}
+      <div
+        style={{ display: "flex", marginTop: "auto", marginBottom: 24, gap: 5 }}
+      >
+        {eyebrow ? (
+          <div style={{ fontSize: 30, color: colors["primary-text"] }}>
+            {eyebrow}
+          </div>
+        ) : (
+          // Steps 1 and 2 are backgrounds and would vanish into the page.
+          Array.from({ length: 10 }, (_, i) => (
+            <div
+              key={i}
+              style={{
+                width: 40,
+                height: 40,
+                backgroundColor: colors[`primary-${i + 3}`],
+              }}
+            />
+          ))
+        )}
+      </div>
       <div
         style={{
           display: "flex",
-          marginTop: "auto",
-          marginBottom: 52,
-          fontSize: title.length > 24 ? 74 : 112,
-          lineHeight: 1.05,
-          letterSpacing: "-0.02em",
+          width: 570,
+          fontSize: title.length > 11 ? 74 : 104,
+          lineHeight: 0.98,
+          letterSpacing: "-0.025em",
         }}
       >
         {title}
       </div>
-      {/* Steps 1 and 2 are backgrounds and would vanish into the page. */}
-      <Swatches colors={scales.primary.slice(2)} height={132} corner={corner} />
-      <div style={{ display: "flex", gap: 14, marginTop: 14 }}>
-        <Swatches colors={scales.gray.slice(2)} height={76} corner={corner} />
-        <Swatches
-          colors={[...charts, ...statuses]}
-          height={76}
-          corner={corner}
-        />
-      </div>
-    </div>
+    </div>,
+    {
+      ...OG_SIZE,
+      ...(font && { fonts: [{ name: "Clash Grotesk", data: font }] }),
+    }
   )
+  return Buffer.from(await response.arrayBuffer())
 }
 
 /** The image renderer takes no components inside an <svg>, so unfold them first. */
@@ -125,31 +112,4 @@ function inlineSvg(node: React.ReactNode, size?: object): React.ReactNode {
     inlineSvg(child)
   )
   return cloneElement(node, size, children)
-}
-
-function Swatches({
-  colors,
-  height,
-  corner,
-}: {
-  colors: string[]
-  height: number
-  corner: number
-}) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        flex: "1 1 0",
-        height,
-        maxHeight: height,
-        borderRadius: corner,
-        overflow: "hidden",
-      }}
-    >
-      {colors.map((color, i) => (
-        <div key={i} style={{ flex: "1 1 0", backgroundColor: color }} />
-      ))}
-    </div>
-  )
 }

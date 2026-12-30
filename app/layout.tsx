@@ -4,7 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeRuntime } from "@/components/site/theme-runtime"
 import { ThemeMarkShapes } from "@/components/theme-mark"
-import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site"
+import { openGraph, SITE_DESCRIPTION, SITE_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const fontSans = Geist({ subsets: ["latin"], variable: "--font-sans" })
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     icon: "/favicon/icon-192.png",
     apple: "/favicon/apple-touch-icon.png",
   },
-  openGraph: { type: "website", siteName: "designrift", url: "/" },
+  openGraph: { ...openGraph(), url: "/" },
   twitter: { card: "summary_large_image" },
 }
 
