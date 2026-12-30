@@ -24,7 +24,15 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // Read while building, and once a month after that.
-  outputFileTracingIncludes: { "/llms.txt": ["./skills/**/*.md"] },
+  outputFileTracingIncludes: {
+    "/llms.txt": ["./skills/**/*.md"],
+    "/og": [
+      "./components/graphics/scenes/hangar/*.avif",
+      "./fonts/*.ttf",
+      // The part of sharp that is not JavaScript. Nothing else would bring it along.
+      "./node_modules/.pnpm/@img+sharp-*/**/*",
+    ],
+  },
   // Version 1 had a blog. Its links still exist elsewhere.
   async redirects() {
     return ["/blog", "/blog/:path*", "/rss"].map((source) => ({

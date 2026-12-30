@@ -9,7 +9,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { mdxComponents, withSwatches } from "@/components/docs/mdx"
-import { REPO } from "@/lib/site"
+import { openGraph, REPO } from "@/lib/site"
 import { source } from "@/lib/source"
 
 // Every page is complete before anybody asks for it. Links load the next one ahead,
@@ -26,6 +26,7 @@ export async function generateMetadata({
 }: PageProps<"/docs/[[...slug]]">): Promise<Metadata> {
   const page = await findPage(params)
   if (!page) return {}
+  const [slug = "index"] = page.slugs
   return {
     title: page.url === "/docs" ? "Docs" : page.data.title,
     description: page.data.description,
@@ -33,6 +34,7 @@ export async function generateMetadata({
       canonical: page.url,
       types: { "text/markdown": `${page.url}.md` },
     },
+    openGraph: openGraph(`/og/docs/${slug}`),
   }
 }
 
