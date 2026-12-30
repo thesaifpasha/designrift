@@ -10,6 +10,20 @@ import { REPO } from "@/lib/site"
 
 const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
   {
+    question: "Why not just use shadcn/ui and Tailwind colors?",
+    answer: (
+      <>
+        Keep using them. Tailwind gives you colors and shadcn/ui gives you
+        places to put them. DesignRift works out which color goes where, 62
+        times for light and dark, and checks that people can read the result.{" "}
+        <Link prefetch href="/docs/why">
+          See what happens without it
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
     question: "Is it really free?",
     answer: (
       <>

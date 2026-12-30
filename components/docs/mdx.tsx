@@ -10,6 +10,7 @@ import {
   SwitcherDemo,
   TintDemo,
 } from "./demos"
+import { OnlyPrimaryDemo } from "./why-demo"
 
 const TOKENS = new Set<string>([...SHADCN_TOKENS, ...EXTRA_TOKENS])
 
@@ -21,6 +22,7 @@ export const mdxComponents: MDXComponents = {
       <table {...props} />
     </div>
   ),
+  OnlyPrimaryDemo,
   ScalesDemo,
   StatesDemo,
   StepsDemo,

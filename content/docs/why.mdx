@@ -1,0 +1,65 @@
+---
+title: Why DesignRift
+description: You already have shadcn/ui and Tailwind colors. This is what's missing between them.
+---
+
+Tailwind gives you colors. shadcn/ui gives you places to put them. Which color goes where is still up to you, and that's the hard part.
+
+## Paint, slots and the gap between
+
+**Tailwind's palette is paint.** Every color comes in 11 shades, and they look great. But a shade doesn't say what it's for. Is a border `zinc-200` or `zinc-300`? What does it turn into in dark mode? Can anybody read `amber-600` on `amber-50`? You decide, again in every project.
+
+**shadcn/ui is slots.** Its components ask for `primary`, `border` or `muted-foreground` and don't care which color is behind the name. DesignRift is built on that idea. But the slots come filled with neutral grays, and few people refill them. So many apps end up looking alike.
+
+**Filling the slots is the gap.** There are 31 of them in light mode and 31 more in dark mode, and they depend on each other. Most people change one, `--primary`, and hope for the best:
+
+<OnlyPrimaryDemo />
+
+The yellow button lost its label. The navy one sank into the page. The second button, the bars and the focus ring never heard of the brand. Nothing in your code warns you, and an agent that edits your stylesheet can't see it.
+
+DesignRift fills all the slots at once, from one color, and measures the result before you get it.
+
+## What we believe
+
+### One color should be enough
+
+You know your brand color. You shouldn't need to know the hover shade of a quiet button in dark mode. That can be calculated, so we calculate it. When you have a stronger opinion, there are a few more settings, not a hundred.
+
+### A color needs a job
+
+`blue-500` says how something looks. `primary` says what it does. Only the second one survives a new brand, a dark mode or a new customer. [The 12 steps](/docs/scales) shows the jobs a color can have.
+
+### Dark mode is a second theme
+
+It isn't light mode turned around. It has its own scales, its own borders and its own idea of depth. A color that glows on white can look dull on black, and the other way around.
+
+### Readable is not optional
+
+Every pair of text and background that belongs together is measured in both modes and moved until it reaches WCAG AA. You get [the list](/docs/contrast) and the numbers, not a promise.
+
+### Agents should choose a mood, not hex codes
+
+Ask a coding agent for a design, and it has to guess dozens of values without seeing the result. That's why so much of it looks the same. We give it a short list of choices with clear names, and code does the rest. The same address always gives the same theme, so nothing depends on luck.
+
+### Your code stays yours
+
+A theme is CSS variables in your own stylesheet. No package, no account, nothing that runs in your app. If DesignRift disappeared tomorrow, your colors would stay.
+
+## Next to other tools
+
+|              | What you get                                         | What's left to you                                                       |
+| ------------ | ---------------------------------------------------- | ------------------------------------------------------------------------ |
+| Tailwind CSS | Many colors in 11 shades                             | Which shade does which job, dark mode, contrast                          |
+| shadcn/ui    | Components, tokens and simple themes to start from   | Making all tokens fit your own brand color, in both modes                |
+| Radix Colors | 12 steps per color, each with a job, light and dark  | Connecting them to shadcn's tokens, tinted pages, charts, checking pairs |
+| DesignRift   | A finished shadcn/ui theme, light and dark, measured | Taste: which color, and how much of it                                   |
+
+These aren't rivals. DesignRift uses the Radix scales, fills shadcn's tokens and writes Tailwind classes.
+
+## When you don't need it
+
+- Neutral gray suits your app. shadcn's defaults are good at that.
+- You have designers who already look after a palette for both modes.
+- Your project doesn't use CSS variables for its colors.
+
+Otherwise, [start here](/docs). It takes one command.
