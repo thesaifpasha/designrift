@@ -31,8 +31,12 @@ import {
   installCommand,
   THEME_FILE,
   THEME_FILE_IMPORT,
+  tokensUrl,
+  USES,
+  type Artwork,
   type Base,
   type Framework,
+  type Use,
 } from "@/lib/commands"
 import type { ColorFormat } from "@/lib/engine/format"
 import { cn } from "@/lib/utils"
@@ -40,7 +44,7 @@ import { pressable, unfolding } from "@/lib/feel"
 
 import { useEditor } from "./editor-provider"
 import { disclosureIcon } from "./section"
-import { useThemeCss } from "./use-theme-facts"
+import { makeFile, useThemeCss } from "./use-theme-facts"
 
 const FORMATS: Record<ColorFormat, string> = {
   oklch: "OKLCH",
@@ -55,37 +59,55 @@ const PLACES = [
   { value: "file", label: "Theme file", Panel: ThemeFile },
 ]
 
+/** Files for tools that can't read CSS. Artwork without footage has no use for a LUT. */
+const FILES = {
+  palette: {
+    name: "designrift.gpl",
+    label: "Palette file",
+    help: "The palette opens in Aseprite, Krita, GIMP and Inkscape, with the name of every token.",
+  },
+  lut: {
+    name: "designrift.cube",
+    label: "LUT",
+    help: "The LUT grades footage by its brightness. Load it in DaVinci Resolve, Premiere Pro or OBS.",
+  },
+} as const
+
+const ARTWORK: Record<Artwork, { about: string; file: keyof typeof FILES }> = {
+  graphics: {
+    about: "illustrations, posters, icons and photos",
+    file: "palette",
+  },
+  film: { about: "footage, animations and titles", file: "lut" },
+  game: { about: "scenes, sprites and the HUD", file: "palette" },
+}
+
+/** What somebody most likely colors, by the demo they are looking at. */
+const USE_OF: Record<string, Use> = {
+  graphics: "graphics",
+  video: "film",
+  game: "game",
+}
+
 /**
- * The way out: this theme, ready for a project or an agent. It hangs from a
- * fixed height, so the tabs stay put while the panels differ in size.
+ * The way out: these colors, ready for a project, a tool or an agent. It hangs
+ * from a fixed height, so everything stays put while the panels differ in size.
  */
-export function UseThemeDialog() {
+export function UseThemeDialog({ demo }: { demo: string }) {
   return (
     <Dialog>
-      <DialogTrigger render={<Button />}>Use this theme</DialogTrigger>
+      <DialogTrigger render={<Button />}>Use these colors</DialogTrigger>
       <DialogOverlay className="animate-none! bg-foreground/20 backdrop-blur-none! transition-opacity duration-200 ease-out data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:opacity-0 dark:bg-background/70" />
       <DialogContent className={dialog}>
         <DialogHeader>
           <DialogTitle className="text-lg font-semibold tracking-tight">
-            Use this theme
+            Use these colors
           </DialogTitle>
           <DialogDescription>
-            Light and dark, every shadcn/ui color, and no DesignRift code in
-            your project.
+            One set of design tokens in light and dark, for anything that draws.
           </DialogDescription>
         </DialogHeader>
-        <Tabs defaultValue="existing" className="gap-5">
-          <SlidingTabs
-            label="Ways to use it"
-            tabs={PLACES}
-            className="h-9 text-xs *:px-1.5 sm:text-sm sm:*:flex-1"
-          />
-          {PLACES.map(({ value, Panel }) => (
-            <TabsContent key={value} value={value} className="space-y-4">
-              <Panel />
-            </TabsContent>
-          ))}
-        </Tabs>
+        <Ways first={USE_OF[demo] ?? "app"} />
         <DialogClose
           render={
             <Button
@@ -100,6 +122,90 @@ export function UseThemeDialog() {
         </DialogClose>
       </DialogContent>
     </Dialog>
+  )
+}
+
+function Ways({ first }: { first: Use }) {
+  const [use, setUse] = useState(first)
+  return (
+    <>
+      <Choice
+        label="What are you coloring?"
+        options={USES}
+        value={use}
+        onChange={setUse}
+      />
+      {use === "app" ? (
+        <Tabs defaultValue="existing" className="gap-5">
+          <SlidingTabs
+            label="Ways to use it"
+            tabs={PLACES}
+            className="h-9 text-xs *:px-1.5 sm:text-sm sm:*:flex-1"
+          />
+          {PLACES.map(({ value, Panel }) => (
+            <TabsContent key={value} value={value} className="space-y-4">
+              <Panel />
+            </TabsContent>
+          ))}
+        </Tabs>
+      ) : (
+        <ForArtwork use={use} />
+      )}
+    </>
+  )
+}
+
+/** The tokens themselves, for what has no stylesheet to install them in. */
+function ForArtwork({ use }: { use: Artwork }) {
+  const { facts } = useEditor()
+  const { about, file } = ARTWORK[use]
+  const { name, label, help } = FILES[file]
+  return (
+    <div className="space-y-6">
+      <div className="space-y-4">
+        <p className={note}>
+          For {about}. Paste this into Claude Code, Cursor or Codex, in the
+          project you want to color.
+        </p>
+        <Prompt text={agentPrompt(facts.query, use)} />
+      </div>
+      <div className="space-y-3 border-t pt-5">
+        <p className="font-medium">Or take the colors into your own tool</p>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="outline"
+            onClick={() =>
+              void makeFile(facts.spec, file).then((text) =>
+                download(text, name)
+              )
+            }
+          >
+            <DownloadIcon data-icon="inline-start" className={dropping} />
+            {label}
+          </Button>
+          <CopyButton value={tokensUrl(facts.query)} variant="outline">
+            Copy JSON address
+          </CopyButton>
+        </div>
+        <p className={note}>
+          {help} The JSON holds every token as hex, for code, engines and
+          shaders.
+        </p>
+      </div>
+    </div>
+  )
+}
+
+function Prompt({ text }: { text: string }) {
+  return (
+    <>
+      <p className="rounded-lg border bg-card p-4 font-mono text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap text-card-foreground">
+        {text}
+      </p>
+      <CopyButton value={text} variant="default">
+        Copy prompt
+      </CopyButton>
+    </>
   )
 }
 
@@ -152,19 +258,13 @@ function NewProject() {
 
 function AgentPrompt() {
   const { facts } = useEditor()
-  const prompt = agentPrompt(facts.query)
   return (
     <>
       <p className={note}>
         Paste this into Claude Code, Cursor or Codex, in the project you want to
         change.
       </p>
-      <p className="rounded-lg border bg-card p-4 font-mono text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap text-card-foreground">
-        {prompt}
-      </p>
-      <CopyButton value={prompt} variant="default">
-        Copy prompt
-      </CopyButton>
+      <Prompt text={agentPrompt(facts.query)} />
     </>
   )
 }
@@ -304,11 +404,11 @@ function Choice<T extends string>({
   )
 }
 
-function download(css: string) {
-  const url = URL.createObjectURL(new Blob([css], { type: "text/css" }))
+function download(text: string, name: string = THEME_FILE) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }))
   const link = document.createElement("a")
   link.href = url
-  link.download = THEME_FILE
+  link.download = name
   link.click()
   URL.revokeObjectURL(url)
 }
