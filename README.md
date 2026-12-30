@@ -92,7 +92,7 @@ The [docs](https://designrift.vercel.app/docs) cover every parameter and token, 
 
 ## Run it yourself
 
-You need Node.js 22 or newer and pnpm.
+You need Node.js 24 and pnpm.
 
 ```bash
 git clone https://github.com/thesaifpasha/designrift.git
