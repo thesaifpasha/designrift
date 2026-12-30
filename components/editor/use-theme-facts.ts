@@ -58,6 +58,10 @@ export function useThemeCss(spec: ThemeSpec, format: ColorFormat) {
   return css
 }
 
+/** A palette for drawing programs, or a LUT for video editors. */
+export const makeFile = (spec: ThemeSpec, type: "palette" | "lut") =>
+  run<string>({ type, spec })
+
 function run<Result>(job: ThemeJob): Promise<Result> {
   worker ??= new Worker(new URL("./theme-worker.ts", import.meta.url), {
     type: "module",
