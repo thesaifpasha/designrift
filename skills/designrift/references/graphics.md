@@ -1,4 +1,14 @@
-Anything that draws can wear the theme, because a theme is a set of CSS variables. Illustrations, maps, charts, photos, 3D scenes and film then change with it, and switch between light and dark on their own. The technique doesn't matter: the [Video tab](https://designrift.vercel.app/editor#video) of the editor shows one theme as oil paint, pixel art, wool and real footage, and the [Game tab](https://designrift.vercel.app/editor#game) turns it into two games.
+Anything that draws can wear the theme, because a theme is a set of design tokens: colors with a name and a job. Illustrations, maps, charts, photos, 3D scenes and film then change with it, and switch between light and dark on their own. The technique doesn't matter: the [Video tab](https://designrift.vercel.app/editor#video) of the editor shows one theme as oil paint, pixel art, wool and real footage, and the [Game tab](https://designrift.vercel.app/editor#game) turns it into two games.
+
+## Where the colors come from
+
+On a web page, the tokens are CSS variables. Everything else reads them as JSON. `light` and `dark` hold every token as hex, and `scales` the numbered steps:
+
+```bash
+curl "https://designrift.vercel.app/api/theme?color=db0761&format=hex&scales=1"
+```
+
+The [editor](https://designrift.vercel.app/editor) also saves them as a palette file for Aseprite, Krita, GIMP and Inkscape, and as a LUT that grades footage in DaVinci Resolve, Premiere Pro or OBS. Both are behind **Use these colors**.
 
 ## Which color for what
 
@@ -119,4 +129,5 @@ new MutationObserver(() => {
 - **3D:** the glaze, the paint and the light get their colors from the theme, not the finished picture. Then shadows and reflections stay believable. Mix in linear light.
 - **A scene that is too heavy to render live:** light it in a 3D program such as Blender, then render it once for each group of lights, always in white, and save every result as a gray picture. A shader multiplies each picture with a color of the theme and adds them up, just as light does. Both places in the Game tab are made this way.
 - **Real footage:** a fragment shader looks at the brightness of each pixel and puts a step of the theme in its place, from `primary-1` for the darkest parts to `primary-12` for the brightest. That is what a colorist does, only live. Without WebGL, record the film once for each theme.
+- **A game:** every light in a scene gets a token instead of a fixed color, and so does the HUD. Text goes on the pairs that are made for it, such as `card-foreground` on `card`. Use `destructive` for danger, and add a shape or a word, so nobody has to see the color.
 - **Pixel art:** keep the picture as numbers into a palette of 16 colors, and fill the palette from the theme.

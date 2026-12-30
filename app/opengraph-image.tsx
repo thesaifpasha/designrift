@@ -5,7 +5,7 @@ import { DEFAULT_THEME } from "@/lib/site-theme"
 import { OG_SIZE, themeImage } from "./og/image"
 
 export const alt =
-  "DesignRift: one color in, a whole theme out. A palette shown in light and dark, divided by a slanted cut."
+  "designrift: one color in, a whole world out. A palette shown in light and dark, divided by a slanted cut."
 export const size = OG_SIZE
 export const contentType = "image/png"
 
@@ -20,7 +20,7 @@ async function draw() {
   cacheLife("max")
   const image = await themeImage(
     DEFAULT_THEME,
-    "One color in, a whole theme out"
+    "One color in, a whole world out"
   )
   return image.arrayBuffer()
 }

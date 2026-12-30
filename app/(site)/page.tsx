@@ -79,13 +79,15 @@ export default function HomePage() {
       <section className="pt-12 sm:pt-12">
         <div className="flex flex-col items-center px-5 text-center">
           <h1 className="headline text-hero">
-            <span className="block">Give your agent a vibe.</span>{" "}
-            <span className="block">Get a whole theme.</span>
+            <span className="block">One color in.</span>{" "}
+            <span className="block">A whole world out.</span>
           </h1>
           <p className="mt-7 max-w-[58rem] text-lg text-balance text-muted-foreground sm:mt-8 sm:text-xl">
-            DesignRift turns one color into a complete light and dark theme for
-            shadcn/ui. Your buttons and charts wear it, your illustrations and
-            animations can too, and every text color passes contrast.
+            designrift is a coloring engine. It grows one color into a full set
+            of design tokens: colors with a name and a job, tuned for light and
+            dark. A token doesn&rsquo;t care what it paints. Give the same set
+            to an app, a poster, a film or the game below, then change your one
+            color and watch all of them follow.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <KeyButton href="/editor">Open the editor</KeyButton>
@@ -131,9 +133,29 @@ export default function HomePage() {
         id="one-color"
         className="below-fold-[58rem] lg:below-fold-[63.5rem]"
         title="One color does every job"
-        text="DesignRift grows your color into 12 steps, and each one has a job. Point at a step to see where it works, or at anything in the order to see which steps it uses."
+        text="Your color grows into 12 steps, and each step gets a job: page, card, border, button, text. A color with a job is a design token. Point at a step to see where it works, or at anything in the order to see which steps it uses."
       >
         <Scale />
+      </Section>
+
+      <section
+        id="graphics"
+        className="py-28 below-fold-[66.5rem] sm:py-40 lg:below-fold-[69rem]"
+      >
+        <Heading
+          title="If you can see it, you can color it"
+          text="An app asks for primary. So can a brush, a thread of wool or a lamp. Nine techniques share one set of tokens here, and all of them change color while they play. Press a small screen to make it large, or put on another theme below."
+        />
+        <FilmWall themes={looks} />
+      </section>
+
+      <Section
+        id="interfaces"
+        className="below-fold-[164rem] lg:below-fold-[123.5rem]"
+        title="Color the app, not just the buttons"
+        text="Agents, forms, charts and timelines all draw from the same few tokens. Let the agent build a shop page, move a bar in the plan, then pick another preset and watch everything follow."
+      >
+        <Interfaces />
       </Section>
 
       <section
@@ -141,8 +163,8 @@ export default function HomePage() {
         className="py-28 below-fold-[117rem] sm:py-40 lg:below-fold-[96rem]"
       >
         <Heading
-          title="Same app, one sentence later"
-          text="Tell an agent how your app should feel. It reads our guide, picks a few colors and installs the theme. The code of the app stays the same."
+          title="Give your agent a vibe"
+          text="Say how your app should feel. Your agent reads our guide, picks a few colors and installs the theme. Same app, same code, one sentence later."
         />
         <AgentStage />
         <div className="mx-auto mt-16 grid max-w-7xl gap-x-16 gap-y-6 px-5 sm:mt-20 sm:px-8 lg:grid-cols-[2fr_3fr]">
@@ -160,26 +182,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Section
-        id="interfaces"
-        className="below-fold-[164rem] lg:below-fold-[123.5rem]"
-        title="Color the app, not just the buttons"
-        text="Agents, forms, charts and timelines all draw from the same few variables. Let the agent build a shop page, move a bar in the plan, then pick another preset and watch everything follow."
-      >
-        <Interfaces />
-      </Section>
-
-      <section
-        id="graphics"
-        className="py-28 below-fold-[66.5rem] sm:py-40 lg:below-fold-[69rem]"
-      >
-        <Heading
-          title="If you can see it, you can theme it"
-          text="Oil paint, wool, real footage, 3D. Nine techniques in one theme, and all of them change color while they play. Press a small screen to make it large, or put on another theme below."
-        />
-        <FilmWall themes={looks} />
-      </section>
-
       <section className="py-28 below-fold-[44rem] sm:py-40 lg:below-fold-[54rem]">
         <Heading
           title="Say what it should feel like"
@@ -190,7 +192,7 @@ export default function HomePage() {
 
       <section
         id="questions"
-        className="mx-auto max-w-7xl space-y-12 px-5 py-28 below-fold-[59.5rem] sm:space-y-16 sm:px-8 sm:py-40 lg:below-fold-[56.5rem]"
+        className="mx-auto max-w-7xl space-y-12 px-5 py-28 below-fold-[68rem] sm:space-y-16 sm:px-8 sm:py-40 lg:below-fold-[65rem]"
       >
         <h2 className="headline text-poster">Questions</h2>
         <div className="lg:ml-[25%]">

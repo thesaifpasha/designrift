@@ -10,11 +10,35 @@ import { REPO } from "@/lib/site"
 
 const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
   {
+    question: "What is a design token?",
+    answer: (
+      <>
+        A color with a name and a job. <code>#db0761</code> says how something
+        looks. <code>primary</code> says what it does, and so do{" "}
+        <code>highlight</code>, <code>border</code> and <code>destructive</code>
+        . You use the name, and designrift fills in the color, for light and for
+        dark. That is why one set works in CSS, in an SVG, in a shader and in a
+        game.
+      </>
+    ),
+  },
+  {
+    question: "Is this a theme generator?",
+    answer: (
+      <>
+        That is where it starts. A generator hands you a palette. designrift
+        gives every color a job, for each surface, state and chart, and measures
+        the text on them in light and dark. Install them as a theme, or take
+        them as JSON, a palette file or a LUT for footage.
+      </>
+    ),
+  },
+  {
     question: "Why not just use shadcn/ui and Tailwind colors?",
     answer: (
       <>
         Keep using them. Tailwind gives you colors and shadcn/ui gives you
-        places to put them. DesignRift works out which color goes where, 62
+        places to put them. designrift works out which color goes where, 62
         times for light and dark, and checks that people can read the result.{" "}
         <Link prefetch href="/docs/why">
           See what happens without it
@@ -54,9 +78,9 @@ const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
     answer: (
       <>
         No. A theme is a set of CSS variables, and anything that draws can use
-        them: illustrations, charts, maps, Lottie animations, 3D scenes. Photos
-        and film can wear them as well, with a mask for each color or a small
-        shader.{" "}
+        them: illustrations, charts, maps, Lottie animations. Photos and film
+        wear them with a mask for each color or a small shader. In the two games
+        on this site, every light in the scene takes its color from the theme.{" "}
         <Link prefetch href="/docs/graphics">
           See how it works
         </Link>

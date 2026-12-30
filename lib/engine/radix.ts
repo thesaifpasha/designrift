@@ -3,7 +3,7 @@
  * Source: https://github.com/radix-ui/website/blob/main/components/generate-radix-colors.tsx
  * Copyright (c) 2024 WorkOS, MIT License. See THIRD_PARTY_NOTICES.md.
  *
- * Only the parts DesignRift needs are kept (opaque sRGB scales). The math is
+ * Only the parts designrift needs are kept (opaque sRGB scales). The math is
  * unchanged and radix.test.ts compares it with output from the original.
  *
  * colorjs.io is pinned to the version Radix uses. From 0.6 on, an input that

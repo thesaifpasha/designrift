@@ -1,6 +1,6 @@
 # Third-party notices
 
-DesignRift is MIT licensed. It includes source code from the projects below,
+designrift is MIT licensed. It includes source code from the projects below,
 each under the MIT License. At the end follow pictures, footage and 3D models in
 the public domain, and two fonts under the SIL Open Font License.
 
@@ -72,7 +72,7 @@ https://vroid.pixiv.help/hc/en-us/articles/360014900113
 
 All of them are in the public domain. We took them apart into gray masks, or
 graded them, so the theme can color them. The museums and agencies below have
-nothing to do with DesignRift and don't endorse it.
+nothing to do with designrift and don't endorse it.
 
 | Where                                     | What                                                                                                                                                                                                                 |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -89,7 +89,7 @@ nothing to do with DesignRift and don't endorse it.
 
 We built and lit the two places of the games in Blender and rendered them into
 gray pictures. These parts came from others, in the public domain. Their makers
-have nothing to do with DesignRift and don't endorse it.
+have nothing to do with designrift and don't endorse it.
 
 | Where                               | What                                                                                                                                                                                                                                                                                                                           |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

@@ -9,4 +9,4 @@ export const SITE_URL = (
 export const REPO = "thesaifpasha/designrift"
 
 export const SITE_DESCRIPTION =
-  "One color in, a complete light and dark shadcn/ui theme out. Free, open source, and made for coding agents: no account, no SDK, just a URL."
+  "One color in, a whole world out. designrift grows one color into design tokens for apps, graphics, film and games, in light and dark. Free, open source and made for coding agents."

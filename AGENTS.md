@@ -1,6 +1,6 @@
-# DesignRift
+# designrift
 
-DesignRift turns one color into a complete light and dark shadcn/ui theme. Coding agents are the main users: they fetch a URL and get a theme back. The site has no accounts, no database and no AI. A theme is a pure function of the parameters in its URL.
+designrift is a coloring engine. It grows one color into design tokens, which are colors with a name and a job, in light and dark, for apps, graphics, film and games. Coding agents are the main users: they fetch a URL and get a theme back. The site has no accounts, no database and no AI. A theme is a pure function of the parameters in its URL.
 
 ## Commands
 
@@ -19,7 +19,7 @@ Run lint, typecheck and tests before you finish. For one test file: `pnpm exec v
 
 | Path | What it holds |
 | --- | --- |
-| `lib/engine` | The color math. `spec.ts` parameters, `theme.ts` tokens and contrast, `radix.ts` the Radix port, `presets.ts` the ready-made themes, `format.ts` CSS and registry output |
+| `lib/engine` | The color math. `spec.ts` parameters, `theme.ts` tokens and contrast, `radix.ts` the Radix port, `presets.ts` the ready-made themes, `format.ts` CSS and registry output, `palette.ts` files for drawing programs and video editors |
 | `lib/api.ts` | Limits, parameter checks and caching shared by all public endpoints |
 | `lib/commands.ts` | The shadcn commands we show. Spell them only here |
 | `lib/theme-store.ts` | Repaints the site when a visitor changes the theme |
@@ -77,7 +77,7 @@ Look at your work in light and dark, at 1440 and 390 pixels wide, and in at leas
 
 ## Rules for text
 
-American English, short and concrete sentences. No hype words, exclamation marks, em dashes or emoji. Claim only what the code does. There is no npm package.
+American English, short and concrete sentences. The name is always written `designrift`, also at the start of a sentence. Say "tokens" for the idea, "colors" on buttons, and "theme" only for what an app installs. No hype words, exclamation marks, em dashes or emoji. Claim only what the code does. There is no npm package.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

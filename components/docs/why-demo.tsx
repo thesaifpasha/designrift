@@ -71,7 +71,7 @@ const SAMPLES = [
     note: `White on the button has a contrast of ${ratio(SHADCN.light["primary-foreground"], YELLOW)}. Text needs 4.5.`,
   },
   {
-    title: "DesignRift, the same yellow",
+    title: "designrift, the same yellow",
     mode: "light",
     tokens: yellow,
     note: `Dark text on it has ${ratio(yellow["primary-foreground"], yellow.primary)}. Links get a shade you can read.`,
@@ -83,7 +83,7 @@ const SAMPLES = [
     note: `The button has a contrast of ${ratio(NAVY, SHADCN.dark.card)} to the card, and its text ${ratio(SHADCN.dark["primary-foreground"], NAVY)}.`,
   },
   {
-    title: "DesignRift, the same navy",
+    title: "designrift, the same navy",
     mode: "dark",
     tokens: navy,
     note: `Lightened until it stands out. The text on it has ${ratio(navy["primary-foreground"], navy.primary)}.`,

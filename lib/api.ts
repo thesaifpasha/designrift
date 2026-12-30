@@ -18,7 +18,7 @@ const COMMON_HEADERS = {
 
 export interface ThemeRequest {
   spec: ThemeSpec
-  /** Shortest query for this theme, ready to append to any DesignRift URL. */
+  /** Shortest query for this theme, ready to append to any designrift URL. */
   query: string
   /** Registry and file name, such as "stripe" or "designrift-d4a017". */
   name: string

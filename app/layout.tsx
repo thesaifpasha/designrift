@@ -22,17 +22,17 @@ const fontMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "DesignRift: one color in, a whole shadcn theme out",
-    template: "%s | DesignRift",
+    default: "designrift: a coloring engine for apps, graphics, film and games",
+    template: "%s | designrift",
   },
   description: SITE_DESCRIPTION,
-  applicationName: "DesignRift",
+  applicationName: "designrift",
   manifest: "/favicon/site.webmanifest",
   icons: {
     icon: "/favicon/icon-192.png",
     apple: "/favicon/apple-touch-icon.png",
   },
-  openGraph: { type: "website", siteName: "DesignRift", url: "/" },
+  openGraph: { type: "website", siteName: "designrift", url: "/" },
   twitter: { card: "summary_large_image" },
 }
 
