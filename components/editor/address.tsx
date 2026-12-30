@@ -62,7 +62,7 @@ export function Address({
   useEffect(() => {
     if (query === null || window.location.search.slice(1) === query) return
     const timer = setTimeout(() => {
-      window.history.replaceState(null, "", `?${query}`)
+      window.history.replaceState(null, "", `?${query}${window.location.hash}`)
     }, URL_DELAY_MS)
     return () => clearTimeout(timer)
   }, [query])
