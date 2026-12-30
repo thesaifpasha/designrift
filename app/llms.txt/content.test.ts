@@ -20,6 +20,26 @@ const DOCS = ["content/docs", "skills/designrift/references"].flatMap(
 const THEME_URL =
   /designrift\.vercel\.app\/(?:api\/theme(?:\.css)?|r\/theme\.json|init|editor)\?([^\s"`]+)/g
 
+describe("translations of the README", () => {
+  const folder = ".github/readme"
+  const translations = readdirSync(folder).filter((file) =>
+    file.endsWith(".md")
+  )
+  /** Up to where contributors read on, which stays in English. */
+  const codeOf = (text: string) =>
+    [
+      ...text.split("## Run it yourself")[0].matchAll(/```bash\n([^`]*)```/g),
+    ].map(([, code]) => code)
+
+  it.each(translations)("%s shows the same commands", async (file) => {
+    const [original, translation] = await Promise.all(
+      ["README.md", `${folder}/${file}`].map(readSource)
+    )
+    expect(codeOf(translation)).toEqual(codeOf(original))
+    expect(original).toContain(`${folder}/${file}`)
+  })
+})
+
 describe("texts for agents", () => {
   it("documents every parameter, token and preset", async () => {
     const text = await buildLlmsTxt()
