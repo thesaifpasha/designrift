@@ -28,7 +28,8 @@ Run lint, typecheck and tests before you finish. For one test file: `pnpm exec v
 | `app/(site)` | The website |
 | `app/docs`, `components/docs` | The docs, built with [Fumadocs](https://www.fumadocs.dev). `lib/source.ts` loads the texts, `source.config.ts` sets up Markdown and code colors |
 | `components/demos` | The screens in the editor and on the homepage, listed in `index.ts`. They all show Fernhill, a made-up shop, and share `data.json` |
-| `skills/designrift` | The agent skill. `/llms.txt`, `/docs/setup`, `/docs/api` and `/docs/tokens` are built from the same files |
+| `components/graphics` | Pictures in theme colors. `film/reels.ts` lists the films, one folder for each technique, and a film draws any moment of itself from a time and a palette. `plates.tsx` prints artworks through CSS masks. `film/girl.json` was traced from a 3D figure, and nobody edits it by hand. `lib/artwork.ts` and `lib/recolor.ts` put files of visitors into a theme |
+| `skills/designrift` | The agent skill. `/llms.txt`, `/docs/setup`, `/docs/api`, `/docs/tokens` and `/docs/graphics` are built from the same files |
 | `content` | Docs and legal pages as Markdown. Each file in `content/docs` is a page, and `meta.json` puts them in order |
 
 ## Rules for code
@@ -48,6 +49,7 @@ Run lint, typecheck and tests before you finish. For one test file: `pnpm exec v
 - While a page loads, never change `<html>` or `<body>` and never add a stylesheet. Each time, the browser styles every element again. The scripts in `components/site/theme-runtime.tsx` do it before the first paint.
 - Don't measure while mounting (`offsetWidth`, `getBoundingClientRect`, `scrollY`). It makes the browser lay out the whole page on the spot. Use an observer, or measure once the element is on screen.
 - On the homepage, everything below the board loads and sleeps through `components/home/below-fold.tsx`. What needs no code of its own goes into `WakeWhenNear` directly.
+- Graphics and film load once somebody comes near or is about to choose them, and they move only while they are on screen.
 - Pages stay mounted while others are open. Effects run again on every visit, so they have to clean up after themselves.
 - Judge speed by a production build with a slowed-down CPU and network, never by `pnpm dev`.
 
@@ -60,6 +62,7 @@ The page is the palette: one click changes every color on it. Something that kee
 - Solid fills and 1px borders. No gradients, glows, blurs or added shadows. Exceptions: the floating header and theme bar are `Glass`, the closing section has one moving gradient, because the logo has one, and the sale tile on the overview may shine. The docs look the way Fumadocs ships them, in the colors of the theme.
 - Everything slanted is the cut of the logo: 40 degrees from the vertical, falling to the right, with a thin gap (`cut-left` and `cut-right` in `app/globals.css`). Never let two slanted shapes share an edge. Each edge is smoothed on its own, so light specks shine through.
 - A theme is shown as the logo in its colors, with `ThemeMark`.
+- Pictures are drawn, in theme colors only. Without a second color, `highlight` equals `primary`, so never put a shape in one of them on a ground in the other without something between them.
 - Corners use `rounded-sm` to `rounded-2xl`, so radius 0 is truly square. `rounded-full` is for dots, avatars and switches.
 - Only things with a single line, such as buttons, fields and tags, may turn into a pill. They use `rounded-md`. Choice cards, bubbles and panels use `rounded-lg` and up, which stop early.
 - Large headlines use the `headline` class (Clash Grotesk) with `text-hero`, `text-poster` or `text-shout`. Everything else is Geist and stays calm.

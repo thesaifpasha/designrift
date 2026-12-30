@@ -4,6 +4,7 @@ import type { MDXComponents } from "mdx/types"
 import { EXTRA_TOKENS, SHADCN_TOKENS } from "@/lib/engine/tokens"
 
 import {
+  FilmDemo,
   ScalesDemo,
   StatesDemo,
   StepsDemo,
@@ -22,6 +23,7 @@ export const mdxComponents: MDXComponents = {
       <table {...props} />
     </div>
   ),
+  FilmDemo,
   OnlyPrimaryDemo,
   ScalesDemo,
   StatesDemo,

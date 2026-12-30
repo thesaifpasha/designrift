@@ -9,7 +9,7 @@ DesignRift turns one color into a complete shadcn/ui theme: every surface, borde
 
 Your part is taste: work out the feel, choose the parameters, install the theme, then make sure the app uses it.
 
-DesignRift does color and corners. When someone says "it looks generic", that is only part of the answer. Also choose a heading font that fits (shadcn's `font-heading` class reads `--font-heading`) and give the app one distinctive element, such as an unusual hero or a pattern, colored with the theme's tokens.
+DesignRift does color and corners. When someone says "it looks generic", that is only part of the answer. Also choose a heading font that fits (shadcn's `font-heading` class reads `--font-heading`) and give the app one distinctive element, such as an unusual hero, an illustration or a pattern, colored with the theme's tokens: see [Graphics](references/graphics.md).
 
 ## 1. Choose the theme
 
@@ -109,7 +109,8 @@ A theme only shows where the app uses it.
 6. **States.** Leave shadcn's `button.tsx` alone. It still says `hover:bg-primary/80`, but a rule in the stylesheet gives that class a solid hover and pressed color. On elements you style yourself, write `bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active`. For rows and menu items, write `hover:bg-accent hover:text-accent-foreground active:bg-accent-active`.
 7. **Statuses.** Badges: `bg-success text-success-foreground`, or `bg-success/10 text-success` for a quieter one that keeps its color. Same for `warning` and `info`. Errors: `bg-destructive/10 text-destructive`. Don't put white text on `bg-destructive`.
 8. **Big colored areas.** `primary` is tuned for buttons and can glare across a whole hero in dark mode. There, use `dark:bg-accent dark:text-accent-foreground`, and `bg-highlight` for the button on it.
-9. **Look at it.** Open the main screens in light and in dark. Check buttons, forms, charts, empty states and anything that still has an old color.
+9. **Pictures.** Illustrations, icons with colors of their own and Lottie animations keep their old look until they use the tokens too. [Graphics](references/graphics.md) shows how. Leave product photos and other brands' logos alone.
+10. **Look at it.** Open the main screens in light and in dark. Check buttons, forms, charts, empty states and anything that still has an old color.
 
 ## Let users switch themes
 
@@ -133,4 +134,4 @@ Light and dark work in every theme, so keep the mode toggle.
 - Unknown parameters are refused. Errors are JSON, and `error` says what to fix.
 - The same URL always gives the same theme. Nothing is stored, so keep the URL.
 
-Every endpoint and parameter: [API](references/api.md). Every variable and its use: [Tokens](references/tokens.md).
+Every endpoint and parameter: [API](references/api.md). Every variable and its use: [Tokens](references/tokens.md). Illustrations, photos, animations, 3D and film: [Graphics](references/graphics.md).

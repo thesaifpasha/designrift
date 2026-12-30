@@ -6,11 +6,12 @@ import { PUBLIC_URL, SITE_URL } from "@/lib/site"
 
 /** The skill and its references as one file, so both always say the same. */
 export async function buildLlmsTxt(): Promise<string> {
-  const [skill, setup, api, tokens] = await Promise.all([
+  const [skill, setup, api, tokens, graphics] = await Promise.all([
     readSource("skills/designrift/SKILL.md"),
     readSource("skills/designrift/references/setup.md"),
     readSource("skills/designrift/references/api.md"),
     readSource("skills/designrift/references/tokens.md"),
+    readSource("skills/designrift/references/graphics.md"),
   ])
   const presets = PRESETS.map(({ slug }) => slug).join(", ")
 
@@ -23,6 +24,7 @@ export async function buildLlmsTxt(): Promise<string> {
     `# Setup\n\n${setup.trim()}`,
     `# API\n\n${api.trim()}`,
     `# Tokens\n\n${tokens.trim()}`,
+    `# Graphics\n\n${graphics.trim()}`,
     `# Presets\n\nUse one with \`preset=<name>\` on any theme URL. \`/api/presets\` describes them.\n\n${presets}`,
   ].join("\n\n")
 }
