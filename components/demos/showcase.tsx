@@ -40,9 +40,12 @@ export function ShowcaseDemo({
     >
       <div className="h-full overflow-y-auto">
         <h2 className="sr-only">Fernhill at a glance</h2>
-        <div className="flex min-h-full flex-col gap-3 p-3 @2xl:grid @2xl:grid-cols-2 @6xl:grid-cols-4 @6xl:p-4 @min-[85rem]:grid-cols-5">
+        {/* While the page is still arriving, a phone would show the calendar, and
+            then push it down for the agent. So everything but the first tile waits
+            for the last one. */}
+        <div className="flex min-h-full flex-col gap-3 p-3 @max-2xl:not-has-data-end:*:invisible @2xl:grid @2xl:grid-cols-2 @6xl:grid-cols-4 @6xl:p-4 @min-[85rem]:grid-cols-5">
           <div className="contents @2xl:col-span-2 @2xl:grid @2xl:grid-cols-2 @2xl:grid-rows-[1fr_auto] @2xl:gap-3">
-            <RevenueTile className="-order-3 min-h-46 @2xl:order-0 @2xl:col-span-2" />
+            <RevenueTile className="visible -order-3 min-h-46 @2xl:order-0 @2xl:col-span-2" />
             <div className={column}>
               <CalendarTile range={sale} onRangeChange={setSale} />
               <ChannelTile />
@@ -70,6 +73,7 @@ export function ShowcaseDemo({
             <HeatTile />
             <ChatTile still={still} />
           </div>
+          <span data-end hidden />
         </div>
       </div>
     </div>
