@@ -6,6 +6,7 @@ import { CopyButton } from "@/components/copy-button"
 import { AgentStage } from "@/components/home/agent-stage"
 import {
   Closing,
+  FilmWall,
   InstallTabs,
   Interfaces,
   PromptWall,
@@ -30,6 +31,18 @@ import { PROMPTS } from "@/lib/prompts"
 import { createSwatch } from "@/lib/swatch"
 import { cn } from "@/lib/utils"
 
+/** As different from each other as themes get, to put on below the films. */
+const LOOKS = [
+  "designrift",
+  "claude",
+  "ikea",
+  "spotify",
+  "vercel",
+  "stripe",
+  "clickhouse",
+  "game-boy",
+]
+
 /** How many of the most popular presets move past. The editor has the rest. */
 const ON_THE_BELT = 64
 
@@ -41,6 +54,9 @@ function deal<T>(items: T[], rows: number): T[][] {
 }
 
 export default function HomePage() {
+  const looks = LOOKS.flatMap((slug) =>
+    PRESETS.filter((preset) => preset.slug === slug)
+  ).map(({ name, spec }) => createSwatch(name, spec))
   const popular = PRESETS.slice(0, ON_THE_BELT).map(({ name, spec }) =>
     createSwatch(name, spec)
   )
@@ -156,6 +172,17 @@ export default function HomePage() {
       >
         <Interfaces />
       </Section>
+
+      <section
+        id="graphics"
+        className="py-28 below-fold-[66.5rem] sm:py-40 lg:below-fold-[69rem]"
+      >
+        <Heading
+          title="If you can see it, you can theme it"
+          text="Oil paint, wool, real footage, 3D. Nine techniques in one theme, and all of them change color while they play. Press a small screen to make it large, or put on another theme below."
+        />
+        <FilmWall themes={looks} />
+      </section>
 
       <section className="py-28 below-fold-[44rem] sm:py-40 lg:below-fold-[54rem]">
         <Heading
