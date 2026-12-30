@@ -11,6 +11,7 @@ const GROUPS = [
     links: [
       { href: "/editor", label: "Editor" },
       { href: "/editor#presets", label: "Presets" },
+      { href: "/themes", label: "Editor color schemes" },
       { href: "/docs", label: "Quick start" },
     ],
   },
