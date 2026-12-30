@@ -11,7 +11,7 @@ const PAGES: Record<string, string> = {
   "/": "2026-12-30",
   "/editor": "2026-12-30",
   "/themes": "2026-12-30",
-  "/story": "2026-12-30",
+  "/about": "2026-12-30",
 }
 
 /** The same day for all of them, because they were written together. */

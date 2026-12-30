@@ -104,10 +104,10 @@ export function Rebrand({
             >
               {/* Drawn once, in the first screens, and repeated from there. */}
               {index < SCREENS.length ? (
-                <g id={`story-screen-${index}`}>{SCREENS[index]}</g>
+                <g id={`small-screen-${index}`}>{SCREENS[index]}</g>
               ) : (
                 <use
-                  href={`#story-screen-${(index * 7 + (index >> 3)) % SCREENS.length}`}
+                  href={`#small-screen-${(index * 7 + (index >> 3)) % SCREENS.length}`}
                 />
               )}
             </svg>

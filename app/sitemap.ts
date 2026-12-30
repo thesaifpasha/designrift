@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/editor",
     "/themes",
-    "/story",
+    "/about",
     ...SCHEMES.map(({ slug }) => `/themes/${slug}`),
     ...source.getPages().map(({ url }) => url),
     ...legal.getPages().map(({ url }) => url),

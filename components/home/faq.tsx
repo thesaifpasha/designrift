@@ -55,7 +55,7 @@ const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
         Saif Pasha, a product designer. It began as a small file of design
         tokens for his own work in Figma. The same way of working once let him
         rebrand two hundred screens in about two hours.{" "}
-        <Link href="/story">Read the story</Link>.
+        <Link href="/about">Read the story</Link>.
       </>
     ),
   },
