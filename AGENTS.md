@@ -56,7 +56,7 @@ The page is the palette: one click changes every color on it. Something that kee
 
 - Use theme classes only. No hex values, `white`, `black` or Tailwind palette colors. The exception is a swatch that shows one specific color.
 - Put text only on the pairs in `lib/engine/tokens.ts`.
-- Solid fills and 1px borders. No gradients, glows, blurs or added shadows. Exceptions: the floating header and theme bar are `Glass`, the closing section has one moving gradient, because the logo has one, and in the demo apps the sale tile and the dashboard charts may shine. The docs look the way Fumadocs ships them, in the colors of the theme.
+- Solid fills and 1px borders. No gradients, glows, blurs or added shadows. Exceptions: the floating header and theme bar are `Glass`, the closing section has one moving gradient, because the logo has one, and the sale tile on the overview may shine. The docs look the way Fumadocs ships them, in the colors of the theme.
 - Everything slanted is the cut of the logo: 40 degrees from the vertical, falling to the right, with a thin gap (`cut-left` and `cut-right` in `app/globals.css`). Never let two slanted shapes share an edge. Each edge is smoothed on its own, so light specks shine through.
 - A theme is shown as the logo in its colors, with `ThemeMark`.
 - Corners use `rounded-sm` to `rounded-2xl`, so radius 0 is truly square. `rounded-full` is for dots, avatars and switches.

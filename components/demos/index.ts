@@ -34,20 +34,6 @@ export const DEMOS = [
     ),
   },
   {
-    id: "orders",
-    label: "Orders",
-    Component: dynamic(() =>
-      import("./orders").then((demo) => demo.OrdersDemo)
-    ),
-  },
-  {
-    id: "charts",
-    label: "Charts",
-    Component: dynamic(() =>
-      import("./charts").then((demo) => demo.ChartsDemo)
-    ),
-  },
-  {
     id: "calendar",
     label: "Calendar",
     Component: dynamic(() =>
