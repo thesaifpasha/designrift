@@ -22,9 +22,11 @@ import {
   type View,
 } from "./hero-switches"
 
+const loadGame = () => import("./hero-game")
 const loadFilm = () => import("./hero-film")
 const loadGraphics = () => import("./hero-graphics")
 const loadShowcase = () => import("@/components/demos/showcase")
+const HeroGame = lazy(loadGame)
 const HeroFilm = lazy(loadFilm)
 const HeroGraphics = lazy(loadGraphics)
 type Showcase = Awaited<ReturnType<typeof loadShowcase>>["ShowcaseDemo"]
@@ -36,11 +38,11 @@ const CUT = {
 }
 
 /**
- * The board of the hero: films, graphics or an app, in light, dark, or both at
- * once. A slanted cut sweeps across to change the mode, and stops halfway to
+ * The board of the hero: games, films, graphics or an app, in light, dark, or both
+ * at once. A slanted cut sweeps across to change the mode, and stops halfway to
  * compare.
  *
- * Films and graphics are alive on both sides, and follow the same clock. Only one
+ * Games, films and graphics are alive on both sides, and follow the same clock. Only one
  * app is alive, so whatever a visitor changed on it survives. The other side of
  * the cut is a still picture of it, taken when the cut sets off.
  */
@@ -53,7 +55,7 @@ export function HeroBoard({
   end: React.ReactNode
 }) {
   const site = useMode()
-  const [subject, setSubject] = useState<Subject>("video")
+  const [subject, setSubject] = useState<Subject>("game")
   const [choice, setChoice] = useState<{ view: View; mode: Mode; site: Mode }>()
   const [split, setSplit] = useState(50)
   /** While the cut is on screen, there are two sides, and they have to match. */
@@ -83,7 +85,7 @@ export function HeroBoard({
     else takePicture(board.current!, picture.current!)
   }, [cutting, away, Showcase])
 
-  // Films start once the page is ready and somebody can see them.
+  // Games and films start once the page is ready and somebody can see them.
   const [awake, setAwake] = useState(false)
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -174,7 +176,7 @@ export function HeroBoard({
           />
           <div className="flex items-center justify-end gap-1 sm:px-1">
             <ViewSwitch view={view} onChange={show} />
-            <div className="max-lg:hidden">{end}</div>
+            <div className="max-xl:hidden">{end}</div>
           </div>
         </div>
         <div
@@ -190,6 +192,7 @@ export function HeroBoard({
           </CutSide>
           <CutSide side={other} ref={picture} hidden={away} />
           <Suspense>
+            {subject === "game" && awake && <HeroGame sides={sides} />}
             {subject === "video" && awake && <HeroFilm sides={sides} />}
             {subject === "graphics" && <HeroGraphics sides={sides} />}
           </Suspense>
