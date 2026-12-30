@@ -26,6 +26,11 @@ export const REELS: Entry[] = [
     credit: "Vincent van Gogh, 1889",
     open: () => import("./oil/reel").then(({ open }) => open()),
   },
+  {
+    slug: "pixel",
+    name: "Pixel art",
+    open: () => import("./pixel/reel").then(({ open }) => open()),
+  },
 ]
 
 let last: Promise<unknown> = Promise.resolve()
