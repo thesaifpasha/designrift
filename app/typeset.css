@@ -12,6 +12,14 @@
       @apply mt-12 headline text-xl first:mt-0;
     }
 
+    > h3 {
+      @apply mt-8 text-base font-semibold;
+    }
+
+    > h3 + * {
+      @apply mt-1.5;
+    }
+
     /* Together with the padding in globals.css, clear of both bars on phones. */
     > :is(h2, h3) {
       @apply scroll-mt-6!;
@@ -28,6 +36,15 @@
 
     > ul {
       @apply list-disc space-y-2 pl-5 marker:text-muted-foreground;
+    }
+
+    /* Someone else's words. */
+    blockquote {
+      @apply max-w-[65ch] space-y-3 border-l-2 border-primary pl-5;
+
+      ul {
+        @apply list-disc space-y-1 pl-5 marker:text-muted-foreground;
+      }
     }
 
     strong {

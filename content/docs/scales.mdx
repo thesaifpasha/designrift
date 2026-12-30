@@ -1,0 +1,105 @@
+---
+title: The 12 steps
+description: What each step of a color is for, and where your theme uses it.
+---
+
+A theme grows every color into a scale of 12 steps, and each step has a job. The idea comes from [Radix Colors](https://www.radix-ui.com/colors), and nobody explains it better than its makers. So the quotes on this page are theirs, word for word. Below each one is what DesignRift does with these steps.
+
+<ScalesDemo />
+
+> There are 12 steps in each scale. Each step was designed for at least one specific use case.
+
+With a palette, you ask "which gray looks right here?". With a scale, you ask "is this a border?", and the answer is the same in light and dark mode.
+
+## Steps 1 and 2: backgrounds
+
+<StepsDemo steps="1-2" />
+
+> Steps `1` and `2` are designed for app backgrounds and subtle component backgrounds. You can use them interchangeably, depending on the vibe you're going for.
+>
+> Appropriate applications include:
+>
+> - Main app background
+> - Striped table background
+> - Code block background
+> - Card background
+> - Sidebar background
+> - Canvas area background
+
+**In your theme:** `background`, `card`, `popover` and `sidebar` live here. We calculate them from your [tint](/docs/colors#tint-colors-the-page), so the page can be nearly white or clearly colored. Whatever floats higher is lighter, also in the dark.
+
+## Steps 3 to 5: component backgrounds
+
+<StepsDemo steps="3-5" />
+
+> Steps `3`, `4`, and `5` are designed for UI component backgrounds.
+>
+> - Step `3` is for normal states.
+> - Step `4` is for hover states.
+> - Step `5` is for pressed or selected states.
+>
+> If your component has a transparent background in its default state, you can use Step `3` for its hover state.
+
+**In your theme:**
+
+| Token                                              | Step                                  |
+| -------------------------------------------------- | ------------------------------------- |
+| `muted`                                            | Gray 3                                |
+| `accent`, `accent-hover`, `accent-active`          | Brand 3, 4 and 5                      |
+| `secondary`, `secondary-hover`, `secondary-active` | Gray 3, 4 and 5, or your second color |
+
+In dark mode they all start one step higher, because cards there already look like step 3. With `tint=none`, `accent` stays gray.
+
+## Steps 6 to 8: borders
+
+<StepsDemo steps="6-8" />
+
+> Steps `6`, `7`, and `8` are designed for borders.
+>
+> - Step `6` is designed for subtle borders on components which are not interactive. For example sidebars, headers, cards, alerts, and separators.
+> - Step `7` is designed for subtle borders on interactive components.
+> - Step `8` is designed for stronger borders on interactive components and focus rings.
+
+**In your theme:** `border` is one step quieter than Radix suggests, gray 5, because shadcn/ui draws a lot of borders. `input` is gray 7, or 6 in the dark. `border-hover` is gray 8. `ring` is brand 8, moved until it has a contrast of 3:1 to the page and cards.
+
+## Steps 9 and 10: solid color
+
+<StepsDemo steps="9-10" />
+
+> Step `9` has the highest chroma of all steps in the scale. In other words, it's the purest step, the step mixed with the least amount of white or black. Because `9` is the purest step, it has a wide range of applications:
+>
+> - Website/App backgrounds
+> - Website section backgrounds
+> - Header backgrounds
+> - Component backgrounds
+> - Graphics/Logos
+> - Overlays
+> - Coloured shadows
+> - Accent borders
+>
+> Step `10` is designed for component hover states, where step `9` is the component's normal state background.
+
+**In your theme:** `primary` is step 9, and step 9 is your own color [whenever that works](/docs/contrast#when-your-color-has-to-change). `primary-hover` is step 10, and `primary-active` goes one step further. `highlight` is the same for your second color. The text on them is white if it can be read, and dark if it can't.
+
+## Steps 11 and 12: text
+
+<StepsDemo steps="11-12" />
+
+> Steps `11` and `12` are designed for text.
+>
+> - Step `11` is designed for low-contrast text.
+> - Step `12` is designed for high-contrast text.
+
+**In your theme:** `muted-foreground` starts from gray 11 and `primary-text` from brand 11. `foreground` is gray 12, and `accent-foreground` is brand 12. Then each one is moved until it reaches 4.5:1 on every surface it appears on, and `foreground` even 7:1. [States and contrast](/docs/contrast) lists them.
+
+## From steps to names
+
+> Referencing color scales by their actual scale name can work well, like `blue` and `red`. But often, creating semantic aliases like `accent`, `primary`, `neutral`, or `brand` can be helpful, especially when it comes to theming.
+
+That's what shadcn's tokens are: names for jobs. `primary` isn't a color. It means "the main action". Components ask for the job, the theme answers with a color, and you can change all of them without touching a component.
+
+So write the names in your code. [Tokens](/docs/tokens) has them all, and only they are checked for contrast. For things without a name, such as illustrations and maps, add `scales=1` to any theme URL and use the steps themselves: `primary-1` to `primary-12` and `gray-1` to `gray-12`.
+
+## Credit
+
+The quotes are from two pages of the Radix Colors documentation, [Understanding the scale](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale) and [Aliasing](https://www.radix-ui.com/colors/docs/overview/aliasing), copyright (c) 2024 WorkOS, used under the [MIT license](https://github.com/thesaifpasha/designrift/blob/master/THIRD_PARTY_NOTICES.md). Everything outside of them is ours, and so are the mistakes.

@@ -7,17 +7,11 @@ There is no AI and no randomness in DesignRift. A theme is calculated from your 
 
 ## It starts with Radix
 
-The heart of it is the [custom palette generator by Radix](https://www.radix-ui.com/colors/custom), which we ported from its open source code. It takes your color and blends the closest of the hand-tuned Radix scales into a new one with 12 steps. Each step has a job.
+The heart of it is the [custom palette generator by Radix](https://www.radix-ui.com/colors/custom), which we ported from its open source code. It takes your color and blends the closest of the hand-tuned Radix scales into a new one with 12 steps.
 
 <ScalesDemo />
 
-| Steps     | Made for                                    |
-| --------- | ------------------------------------------- |
-| 1 and 2   | Backgrounds                                 |
-| 3 to 5    | Fills: at rest, hovered, pressed            |
-| 6 to 8    | Borders, from quiet to strong               |
-| 9 and 10  | Solid color, such as buttons, and its hover |
-| 11 and 12 | Text                                        |
+[The 12 steps](/docs/scales) explains each job, in Radix's own words.
 
 One scale comes from your brand color and one is gray. A `secondary` color adds a third. Most of the theme's tokens are picked from these steps.
 
