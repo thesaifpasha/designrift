@@ -20,6 +20,7 @@ import {
   SiteMark,
   type PresetIndex,
 } from "@/components/home/now-wearing"
+import { KeyButton } from "@/components/home/key-button"
 import { LateThemeBar } from "@/components/home/late-theme-bar"
 import { WakeWhenNear } from "@/components/home/wake-when-near"
 import { PresetRows } from "@/components/home/preset-rows"
@@ -86,13 +87,8 @@ export default function HomePage() {
             shadcn/ui. Every hover, border and chart is worked out for you, and
             every text color passes contrast.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button
-              className="h-13 px-6 text-base"
-              render={<Link href="/editor" />}
-            >
-              Open the editor
-            </Button>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <KeyButton href="/editor">Open the editor</KeyButton>
             <CopyButton
               variant="outline"
               className="h-13 px-6 text-base has-data-[icon=inline-start]:pl-5"
