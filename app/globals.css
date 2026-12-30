@@ -535,6 +535,18 @@
   }
 }
 
+/* Points down, then rests for a moment. */
+@keyframes nudge {
+  0%,
+  60%,
+  100% {
+    translate: 0 -1px;
+  }
+  30% {
+    translate: 0 4px;
+  }
+}
+
 @keyframes marquee {
   from {
     translate: var(--marquee-from) 0;
