@@ -27,6 +27,7 @@ Run lint, typecheck and tests before you finish. For one test file: `pnpm exec v
 | `app/api`, `app/r`, `app/init`, `app/og` | The public endpoints |
 | `app/(site)` | The website |
 | `app/docs`, `components/docs` | The docs, built with [Fumadocs](https://www.fumadocs.dev). `lib/source.ts` loads the texts, `source.config.ts` sets up Markdown and code colors |
+| `components/demos` | The screens in the editor and on the homepage, listed in `index.ts`. They all show Fernhill, a made-up shop, and share `data.json` |
 | `skills/designrift` | The agent skill. `/llms.txt`, `/docs/setup`, `/docs/api` and `/docs/tokens` are built from the same files |
 | `content` | Docs and legal pages as Markdown. Each file in `content/docs` is a page, and `meta.json` puts them in order |
 

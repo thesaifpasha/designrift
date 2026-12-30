@@ -150,9 +150,9 @@ export default function HomePage() {
 
       <Section
         id="interfaces"
-        className="below-fold-[254rem] lg:below-fold-[187rem]"
+        className="below-fold-[164rem] lg:below-fold-[123.5rem]"
         title="Color the app, not just the buttons"
-        text="Agents, boards, charts and calendars all draw from the same few variables. Approve a refund, drag a card, then pick another preset and watch everything follow."
+        text="Agents, forms, charts and timelines all draw from the same few variables. Let the agent build a shop page, move a bar in the plan, then pick another preset and watch everything follow."
       >
         <Interfaces />
       </Section>
