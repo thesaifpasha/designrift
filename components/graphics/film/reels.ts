@@ -53,6 +53,12 @@ export const REELS: Entry[] = [
     name: "Knitting",
     open: () => import("./knit/reel").then(({ open }) => open()),
   },
+  {
+    slug: "photo",
+    name: "Pop art",
+    credit: "Eadweard Muybridge, 1887",
+    open: () => import("./photo/reel").then(({ open }) => open()),
+  },
 ]
 
 let last: Promise<unknown> = Promise.resolve()
