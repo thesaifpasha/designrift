@@ -27,6 +27,7 @@ const GROUPS = [
     title: "Project",
     links: [
       { href: "/docs/why", label: "Why designrift" },
+      { href: "/story", label: "The story" },
       { href: `https://github.com/${REPO}`, label: "GitHub" },
       { href: "/terms", label: "Terms" },
       { href: "/policy", label: "Privacy" },

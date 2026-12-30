@@ -173,6 +173,32 @@ export const homeSchema = (questions: { question: string; answer: string }[]) =>
 export const editorSchema = (name: string, description: string) =>
   pageSchema({ name, description, path: "/editor", nodes: GAMES })
 
+/** Where the story about the two hundred screens is told in full. */
+export const CASE_STUDY = {
+  name: "Chia Cloud Wallet, a self-custody crypto wallet",
+  url: "https://www.saifpasha.com/work/chia-cloud-wallet",
+}
+
+/** Where designrift comes from, told by the person who made it. */
+export const storySchema = (page: {
+  title: string
+  description: string
+  path: string
+}) =>
+  pageSchema({
+    type: ["AboutPage", "Article"],
+    name: page.title,
+    description: page.description,
+    path: page.path,
+    image: "/opengraph-image.jpg",
+    extra: {
+      headline: page.title,
+      author: PERSON,
+      publisher: PERSON,
+      citation: { "@type": "CreativeWork", ...CASE_STUDY, author: PERSON },
+    },
+  })
+
 /** A page of the docs, written for developers. */
 export const docsSchema = (doc: {
   name: string
