@@ -41,11 +41,6 @@ export const DEMOS = [
     ),
   },
   {
-    id: "chat",
-    label: "Chat",
-    Component: dynamic(() => import("./chat").then((demo) => demo.ChatDemo)),
-  },
-  {
     id: "charts",
     label: "Charts",
     Component: dynamic(() =>

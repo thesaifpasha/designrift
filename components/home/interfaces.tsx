@@ -7,8 +7,7 @@ import { WhenNear } from "./when-near"
 
 const TILES: { id: string; className: string; mode?: "light" | "dark" }[] = [
   { id: "agent", className: "h-[48rem] lg:col-span-12" },
-  { id: "kanban", className: "h-[34rem] lg:col-span-8" },
-  { id: "chat", className: "h-[34rem] lg:col-span-4", mode: "dark" },
+  { id: "kanban", className: "h-[34rem] lg:col-span-12", mode: "dark" },
   { id: "charts", className: "h-[36rem] lg:col-span-4", mode: "light" },
   { id: "orders", className: "h-[36rem] lg:col-span-8" },
   { id: "calendar", className: "h-[40rem] lg:col-span-12", mode: "dark" },
