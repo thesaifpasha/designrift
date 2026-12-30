@@ -177,6 +177,19 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+  /* Quick clicks on something to press must not mark its text. */
+  button,
+  summary,
+  label:has(input),
+  a[class~="press"],
+  [role="button"],
+  [role="checkbox"],
+  [role="option"],
+  [role="radio"],
+  [role="switch"],
+  [role="tab"] {
+    @apply select-none;
+  }
   ::selection {
     @apply bg-primary text-primary-foreground;
   }
