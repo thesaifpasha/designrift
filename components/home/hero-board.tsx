@@ -1,15 +1,33 @@
 "use client"
 
-import { MoonIcon, SunIcon } from "lucide-react"
-import { useRef, useState } from "react"
+import {
+  Suspense,
+  lazy,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react"
 import { flushSync } from "react-dom"
 
 import { CutHandle } from "@/components/cut-handle"
-import { ShowcaseDemo } from "@/components/demos/showcase"
 import { useMode, type Mode } from "@/lib/mode"
-import { cn } from "@/lib/utils"
+import { whenIdle } from "@/lib/when-idle"
 
-type View = Mode | "compare"
+import { CutSide, type Side } from "./cut-side"
+import {
+  SubjectSwitch,
+  ViewSwitch,
+  type Subject,
+  type View,
+} from "./hero-switches"
+
+const loadFilm = () => import("./hero-film")
+const loadGraphics = () => import("./hero-graphics")
+const loadShowcase = () => import("@/components/demos/showcase")
+const HeroFilm = lazy(loadFilm)
+const HeroGraphics = lazy(loadGraphics)
+type Showcase = Awaited<ReturnType<typeof loadShowcase>>["ShowcaseDemo"]
 
 /** Where the cut stands when it is out of sight. Light lies left of it, dark right. */
 const CUT = {
@@ -17,14 +35,14 @@ const CUT = {
   dark: "calc(0% - var(--lean) - var(--half-gap))",
 }
 
-const SIDE = { light: "cut-left", dark: "cut-right" }
-
 /**
- * The board of the hero, in light, dark, or both at once. A slanted cut sweeps
- * across to change it, and stops halfway to compare.
+ * The board of the hero: films, graphics or an app, in light, dark, or both at
+ * once. A slanted cut sweeps across to change the mode, and stops halfway to
+ * compare.
  *
- * Only one board is alive, so whatever a visitor changed on it survives. The
- * other side of the cut is a still picture of it, taken when the cut sets off.
+ * Films and graphics are alive on both sides, and follow the same clock. Only one
+ * app is alive, so whatever a visitor changed on it survives. The other side of
+ * the cut is a still picture of it, taken when the cut sets off.
  */
 export function HeroBoard({
   start,
@@ -35,94 +53,162 @@ export function HeroBoard({
   end: React.ReactNode
 }) {
   const site = useMode()
-  // Switching the whole site to another mode overrules what was chosen here.
-  const [chosen, setChosen] = useState<{ view: View; mode: Mode; site: Mode }>()
-  const choice = chosen?.site === site ? chosen : undefined
-  const view = choice?.view ?? site
+  const [subject, setSubject] = useState<Subject>("video")
+  const [choice, setChoice] = useState<{ view: View; mode: Mode; site: Mode }>()
   const [split, setSplit] = useState(50)
-  const [still, setStill] = useState(false)
+  /** While the cut is on screen, there are two sides, and they have to match. */
+  const [cutting, setCutting] = useState(false)
+  // Switching the whole site to another mode overrules what was chosen here.
+  if (choice && choice.site !== site) {
+    setChoice(undefined)
+    setCutting(false)
+  }
+  const view = choice?.view ?? site
 
-  const live = useRef<HTMLDivElement>(null)
+  const frame = useRef<HTMLDivElement>(null)
+  const board = useRef<HTMLDivElement>(null)
   const picture = useRef<HTMLDivElement>(null)
-  const track = useRef<HTMLDivElement>(null)
+
+  // The app loads with the first wish to see it, and stays from then on.
+  const [Showcase, setShowcase] = useState<Showcase>()
+  const away = subject !== "interface"
+  useEffect(() => {
+    if (away) return
+    void loadShowcase().then(({ ShowcaseDemo }) =>
+      setShowcase(() => ShowcaseDemo)
+    )
+  }, [away])
+  useLayoutEffect(() => {
+    if (!cutting || away || !Showcase) picture.current!.replaceChildren()
+    else takePicture(board.current!, picture.current!)
+  }, [cutting, away, Showcase])
+
+  // Films start once the page is ready and somebody can see them.
+  const [awake, setAwake] = useState(false)
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([{ isIntersecting }]) => {
+        if (!isIntersecting) return
+        observer.disconnect()
+        whenIdle(() => setAwake(true))
+      },
+      { rootMargin: "100px" }
+    )
+    observer.observe(frame.current!)
+    return () => observer.disconnect()
+  }, [])
+
+  /** Once the cut has left the picture, one side is enough again. */
+  const settle = () => {
+    const sweeping = [...frame.current!.children].some((part) =>
+      part
+        .getAnimations()
+        .some(
+          (animation) =>
+            animation instanceof CSSTransition &&
+            animation.transitionProperty === "--cut"
+        )
+    )
+    if (!sweeping) setCutting(false)
+  }
 
   const show = (next: View) => {
     if (!site || next === view) return
     // What moves by itself stops first, so both sides show the same moment.
-    flushSync(() => setStill(true))
-    takePicture(live.current!, picture.current!)
-    // The picture has to be on screen before the cut leaves its old place.
+    flushSync(() => setCutting(true))
+    // The other side has to be there before the cut leaves its old place.
     flushSync(() =>
-      setChosen({
+      setChoice({
         view: next,
         mode: next === "compare" ? (choice?.mode ?? site) : next,
         site,
       })
     )
+    // It may be there already, after a change of mind for example.
+    if (next !== "compare") settle()
   }
 
-  /** Follows the pointer without waiting for React. */
-  const moveTo = (percent: number) => {
-    const at = Math.min(97, Math.max(3, percent))
-    for (const { current } of [live, picture, track]) {
-      current!.style.setProperty("--cut", `${at}%`)
-    }
-    return at
+  const turnTo = (next: Subject) => {
+    setSubject(next)
+    if (view !== "compare") setCutting(false)
   }
 
-  const cut = view && {
-    "--cut": view === "compare" ? `${split}%` : CUT[view],
+  const arrive = ({ propertyName }: React.TransitionEvent) => {
+    if (propertyName === "--cut" && view !== "compare") settle()
   }
+
+  const cut = view && (view === "compare" ? `${split}%` : CUT[view])
+  const one: Side = {
+    id: "chosen",
+    mode: choice?.mode,
+    place: choice?.mode,
+    cut,
+  }
+  const opposite = choice?.mode === "light" ? "dark" : "light"
+  const other: Side = {
+    id: "other",
+    mode: opposite,
+    place: choice && opposite,
+    cut,
+  }
+  const sides = cutting ? [one, other] : [one]
 
   return (
     <section
-      aria-label="Parts of an app in the current theme"
+      aria-label="What a theme can color"
       className="mx-auto max-w-[104rem] sm:px-5"
     >
       <div className="overflow-hidden border-y bg-card text-card-foreground sm:rounded-2xl sm:border">
-        <div className="grid items-center gap-4 border-b p-2 sm:grid-cols-[1fr_auto_1fr]">
+        <div className="grid grid-cols-[1fr_auto] items-center gap-2 border-b p-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-4">
           <div className="flex min-w-0 items-center gap-2.5 px-3 max-sm:hidden">
             {start}
           </div>
-          <ViewButtons view={view} onChange={show} />
-          <div className="flex justify-end px-1 max-sm:hidden">{end}</div>
-        </div>
-        <div className="cut-frame h-[40rem] lg:h-[54rem]">
-          <div
-            ref={live}
-            data-mode={choice?.mode}
-            style={cut as React.CSSProperties}
-            onTransitionEnd={({ target, propertyName }) => {
-              if (target !== live.current || propertyName !== "--cut") return
-              if (view === "compare") return
-              picture.current!.replaceChildren()
-              setStill(false)
+          <SubjectSwitch
+            subject={subject}
+            onChange={turnTo}
+            onApproach={() => {
+              void loadFilm()
+              void loadGraphics()
+              void loadShowcase()
             }}
-            className={cn("cut-side", choice && SIDE[choice.mode])}
-          >
-            <ShowcaseDemo still={still} />
-          </div>
-          <div
-            ref={picture}
-            inert
-            data-mode={choice?.mode === "light" ? "dark" : "light"}
-            style={cut as React.CSSProperties}
-            // Not display: none, which would make it skip its first sweep.
-            className={cn(
-              "cut-side",
-              choice?.mode === "light" ? SIDE.dark : SIDE.light,
-              !choice && "invisible"
-            )}
           />
+          <div className="flex items-center justify-end gap-1 sm:px-1">
+            <ViewSwitch view={view} onChange={show} />
+            <div className="max-lg:hidden">{end}</div>
+          </div>
+        </div>
+        <div
+          ref={frame}
+          onTransitionEnd={arrive}
+          onTransitionCancel={arrive}
+          className="cut-frame h-[40rem] bg-muted lg:h-[54rem]"
+        >
+          {/* Not in an Activity of its own: React would have to wake all of it
+              in one go as soon as the mode is known. */}
+          <CutSide side={one} ref={board} hidden={away}>
+            {Showcase && <Showcase still={cutting || away} />}
+          </CutSide>
+          <CutSide side={other} ref={picture} hidden={away} />
+          <Suspense>
+            {subject === "video" && awake && <HeroFilm sides={sides} />}
+            {subject === "graphics" && <HeroGraphics sides={sides} />}
+          </Suspense>
           <div
-            ref={track}
-            style={cut as React.CSSProperties}
+            style={{ "--cut": cut } as React.CSSProperties}
             className="cut-track pointer-events-none absolute inset-0 z-10"
           >
             <CutHandle
               shown={view === "compare"}
               split={split}
-              onMove={moveTo}
+              onMove={(percent) => {
+                // Follows the pointer without waiting for React.
+                const at = Math.min(97, Math.max(3, percent))
+                for (const part of frame.current!
+                  .children as Iterable<HTMLElement>) {
+                  part.style.setProperty("--cut", `${at}%`)
+                }
+                return at
+              }}
               onSettle={setSplit}
             />
           </div>
@@ -168,84 +254,4 @@ function animationsIn(root: HTMLElement): Map<string, CSSAnimation> {
     found.set(place.join(" "), animation)
   }
   return found
-}
-
-const VIEWS = [
-  { value: "light", label: "Light", Icon: SunIcon },
-  { value: "dark", label: "Dark", Icon: MoonIcon },
-  { value: "compare", label: "Compare", Icon: CompareIcon },
-] as const
-
-/** Three big buttons. The selected look is one painted copy, shown through a window that slides. */
-function ViewButtons({
-  view,
-  onChange,
-}: {
-  view: View | undefined
-  onChange: (view: View) => void
-}) {
-  const index = VIEWS.findIndex(({ value }) => value === view)
-
-  return (
-    <fieldset className="relative grid w-full grid-cols-3 rounded-[calc(var(--radius)*0.8+0.25rem)] bg-muted p-1 sm:w-[27rem]">
-      <legend className="sr-only">How to show the board</legend>
-      {VIEWS.map(({ value, label, Icon }) => (
-        <label
-          key={value}
-          className="group/view flex h-12 press cursor-pointer items-center justify-center gap-2 rounded-md text-base font-medium text-muted-foreground select-none hover:text-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring"
-        >
-          <input
-            type="radio"
-            name="board-view"
-            value={value}
-            checked={value === view}
-            onChange={() => onChange(value)}
-            className="sr-only"
-          />
-          <Icon className="size-5" />
-          {label}
-        </label>
-      ))}
-      <div
-        aria-hidden
-        style={{
-          clipPath: `inset(0 ${(200 - index * 100) / 3}% 0 ${(index * 100) / 3}% round calc(var(--radius) * 0.8))`,
-        }}
-        className={cn(
-          "pointer-events-none absolute inset-1 grid grid-cols-3 bg-primary text-primary-foreground transition-[clip-path,opacity] duration-300 ease-in-out motion-reduce:transition-none",
-          index < 0 && "opacity-0"
-        )}
-      >
-        {VIEWS.map(({ value, label, Icon }) => (
-          <span
-            key={value}
-            className="flex items-center justify-center gap-2 text-base font-medium"
-          >
-            <Icon className="size-5" />
-            {label}
-          </span>
-        ))}
-      </div>
-    </fieldset>
-  )
-}
-
-function CompareIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinejoin="round"
-      aria-hidden
-      className={className}
-    >
-      <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H6l12 16H5.5A2.5 2.5 0 0 1 3 17.5Z" />
-      <path
-        d="M10 4h8.5A2.5 2.5 0 0 1 21 6.5v11q0 .8-.4 1.2Z"
-        fill="currentColor"
-      />
-    </svg>
-  )
 }
