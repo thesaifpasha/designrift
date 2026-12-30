@@ -366,13 +366,13 @@
 }
 
 /*
- * The main button of the homepage, and the one thing here with depth: a key of
- * satin plastic that goes down when pressed. All of it is mixed from the main
- * color, so every theme has its own. Behind the label it is exactly that color,
- * because only this one is measured. See components/home/key-button.tsx.
+ * The main button of the homepage and of the editor, and the one thing here with
+ * depth: a key of satin plastic that goes down when pressed. All of it is mixed
+ * from the main color, so every theme has its own. Behind the label it is exactly
+ * that color, because only this one is measured. See components/key-button.tsx.
  */
 @utility keycap {
-  --travel: 7px;
+  --travel: var(--key-travel, 7px);
   --corner: clamp(10px, calc(var(--radius) * 1.25), 18px);
   --wall: color-mix(in oklab, var(--primary) 60%, #000);
   --floor: color-mix(in oklab, var(--primary) 34%, #000);

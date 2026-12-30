@@ -1,6 +1,6 @@
 "use client"
 
-import { DEMOS } from "@/components/demos"
+import { APPS } from "@/components/demos"
 import { cn } from "@/lib/utils"
 
 import { WhenNear } from "./when-near"
@@ -16,7 +16,7 @@ export function Interfaces() {
   return (
     <div className="grid gap-4 lg:grid-cols-12">
       {TILES.map(({ id, className, mode }) => {
-        const demo = DEMOS.find((entry) => entry.id === id)
+        const demo = APPS.find((entry) => entry.id === id)
         if (!demo) return null
         return (
           <section

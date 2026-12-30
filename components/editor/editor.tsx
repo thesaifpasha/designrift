@@ -2,9 +2,9 @@
 
 import { Tabs } from "@ui-sdk/react/tabs"
 import Link from "next/link"
-import { useLayoutEffect, useState } from "react"
+import { useCallback, useLayoutEffect, useState } from "react"
 
-import { DEMOS } from "@/components/demos"
+import { APPS, TABS } from "@/components/demos"
 import { LogoMark, LogoWord } from "@/components/logo"
 import { LogoButton } from "@/components/site/logo-button"
 import { cn } from "@/lib/utils"
@@ -25,13 +25,18 @@ export function Editor(
 ) {
   const [split, setSplit] = useState(false)
   const [visit, setVisit] = useState(0)
-  const [demo, setDemo] = useState(DEMOS[0].id)
-  // A link such as /editor#video opens that demo.
+  const [tab, setTab] = useState(TABS[0].id)
+  const [app, setApp] = useState(APPS[0].id)
+  // A link such as /editor#video or /editor#kanban opens that demo.
   const hash = useHash()
   const [followed, setFollowed] = useState("")
   if (hash !== followed) {
     setFollowed(hash)
-    if (DEMOS.some(({ id }) => id === hash)) setDemo(hash)
+    if (TABS.some(({ id }) => id === hash)) setTab(hash)
+    if (APPS.some(({ id }) => id === hash)) {
+      setTab("apps")
+      setApp(hash)
+    }
   }
 
   // Next.js only hides the editor when somebody leaves. Starting over then
@@ -40,43 +45,48 @@ export function Editor(
     () => () => {
       setVisit((now) => now + 1)
       setSplit(false)
-      setDemo(DEMOS[0].id)
+      setTab(TABS[0].id)
+      setApp(APPS[0].id)
       setFollowed("")
     },
     []
   )
 
+  const changeApp = useCallback((id: string) => {
+    setApp(id)
+    showInAddress(id)
+  }, [])
+
   return (
     <EditorProvider {...props}>
       <Tabs
         key={visit}
-        value={demo}
+        value={tab}
         onValueChange={(value) => {
-          setDemo(String(value))
-          // The address follows, so it can be shared and survives a reload.
-          const { pathname, search } = window.location
-          const end = value === DEMOS[0].id ? "" : `#${value}`
-          window.history.replaceState(null, "", pathname + search + end)
+          setTab(String(value))
+          showInAddress(value === "apps" ? app : String(value))
         }}
         className="relative flex h-dvh flex-col overflow-hidden"
       >
-        <header className="flex shrink-0 flex-wrap items-center border-b bg-card text-card-foreground lg:h-14 lg:flex-nowrap">
+        <header className="flex shrink-0 flex-wrap items-center border-b bg-card text-card-foreground lg:h-16 lg:flex-nowrap">
           <h1 className="sr-only">shadcn theme generator</h1>
-          <div className="flex h-14 items-center pl-4 lg:w-80 lg:shrink-0 lg:border-r lg:pr-3 lg:pl-5">
+          <div className="flex h-14 items-center pl-4 lg:h-full lg:w-80 lg:shrink-0 lg:border-r lg:pr-3 lg:pl-5">
             <EditorLogo />
-            <HistoryButtons />
+            <div className="flex max-[22rem]:hidden">
+              <HistoryButtons />
+            </div>
             <ShuffleButton className="max-lg:hidden" />
           </div>
           <div className="order-last no-scrollbar h-11 w-full min-w-0 scroll-fade-x overflow-x-auto max-lg:border-t lg:order-none lg:h-full lg:w-auto lg:flex-1">
             <EditorTabs
-              label="Demo"
-              tabs={DEMOS}
-              className="gap-0.5 px-2 lg:px-3"
+              label="What to color"
+              tabs={TABS}
+              className="gap-0.5 px-2 lg:gap-1 lg:px-3 xl:gap-2"
             />
           </div>
           <div className="ml-auto flex h-14 shrink-0 items-center gap-2 pr-3 lg:gap-3 lg:pr-4">
             <ViewSwitch split={split} onSplitChange={setSplit} />
-            <UseThemeDialog demo={demo} />
+            <UseThemeDialog tab={tab} />
           </div>
         </header>
         <div className="flex min-h-0 flex-1">
@@ -89,7 +99,7 @@ export function Editor(
             </WakeOnWidth>
           </aside>
           <main className="flex min-w-0 flex-1 flex-col">
-            <Preview split={split} />
+            <Preview split={split} app={app} onAppChange={changeApp} />
           </main>
         </div>
         <WakeOnWidth media={NARROW}>
@@ -98,6 +108,13 @@ export function Editor(
       </Tabs>
     </EditorProvider>
   )
+}
+
+/** The address follows, so it can be shared and survives a reload. */
+function showInAddress(demo: string) {
+  const { pathname, search } = window.location
+  const end = demo === TABS[0].id ? "" : `#${demo}`
+  window.history.replaceState(null, "", pathname + search + end)
 }
 
 /**
