@@ -467,11 +467,11 @@ export function TrackerTile({ className }: { className?: string }) {
 }
 
 const PEOPLE = [
-  "bg-chart-1/40",
-  "bg-chart-2/40",
-  "bg-chart-3/40",
-  "bg-chart-4/40",
-  "bg-chart-5/40",
+  "bg-chart-1/30",
+  "bg-chart-2/30",
+  "bg-chart-3/30",
+  "bg-chart-4/30",
+  "bg-chart-5/30",
 ].map((tint, index) => ({ ...data.team[index], tint }))
 const TAGS = ["Handmade", "Glazed", "Gift"]
 
