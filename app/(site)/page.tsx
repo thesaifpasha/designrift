@@ -20,10 +20,10 @@ import {
   SiteMark,
   type PresetIndex,
 } from "@/components/home/now-wearing"
-import { KeyButton } from "@/components/home/key-button"
 import { LateThemeBar } from "@/components/home/late-theme-bar"
 import { WakeWhenNear } from "@/components/home/wake-when-near"
 import { PresetRows } from "@/components/home/preset-rows"
+import { KeyLink } from "@/components/key-button"
 import { JsonLd } from "@/components/site/json-ld"
 import { Button } from "@/components/ui/button"
 import { agentPrompt } from "@/lib/commands"
@@ -101,7 +101,7 @@ export default function HomePage() {
             color and watch all of them follow.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <KeyButton href="/editor">Open the editor</KeyButton>
+            <KeyLink href="/editor">Open the editor</KeyLink>
             <CopyButton
               variant="outline"
               className="h-13 px-6 text-base has-data-[icon=inline-start]:pl-5"

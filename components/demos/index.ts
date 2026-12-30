@@ -1,36 +1,21 @@
+import {
+  AppWindowIcon,
+  ClapperboardIcon,
+  Gamepad2Icon,
+  LayoutGridIcon,
+  ShapesIcon,
+} from "lucide-react"
 import dynamic from "next/dynamic"
 
 import { ShowcaseDemo } from "./showcase"
 
-/** Every demo, in tab order. All but the first download when they are shown. */
-export const DEMOS = [
-  {
-    id: "showcase",
-    label: "Overview",
-    Component: ShowcaseDemo,
-  },
-  {
-    id: "graphics",
-    label: "Graphics",
-    Component: dynamic(() =>
-      import("./graphics").then((demo) => demo.GraphicsDemo)
-    ),
-  },
-  {
-    id: "video",
-    label: "Video",
-    Component: dynamic(() => import("./video").then((demo) => demo.VideoDemo)),
-  },
-  {
-    id: "game",
-    label: "Game",
-    Component: dynamic(() => import("./game").then((demo) => demo.GameDemo)),
-  },
-  {
-    id: "agent",
-    label: "Agent",
-    Component: dynamic(() => import("./agent").then((demo) => demo.AgentDemo)),
-  },
+/*
+ * What the editor shows. All but the overview download when they are shown.
+ * Every id is also an address, such as /editor#kanban, so never rename one.
+ */
+
+/** The screens behind the tab Apps, whole ones first and their parts last. */
+export const APPS = [
   {
     id: "dashboard",
     label: "Dashboard",
@@ -39,9 +24,9 @@ export const DEMOS = [
     ),
   },
   {
-    id: "kit",
-    label: "Components",
-    Component: dynamic(() => import("./kit").then((demo) => demo.KitDemo)),
+    id: "agent",
+    label: "Agent",
+    Component: dynamic(() => import("./agent").then((demo) => demo.AgentDemo)),
   },
   {
     id: "kanban",
@@ -63,5 +48,42 @@ export const DEMOS = [
     Component: dynamic(() =>
       import("./settings").then((demo) => demo.SettingsDemo)
     ),
+  },
+  {
+    id: "kit",
+    label: "Components",
+    Component: dynamic(() => import("./kit").then((demo) => demo.KitDemo)),
+  },
+]
+
+/** The tabs, in the order we always name them: apps, graphics, film and games. */
+export const TABS = [
+  {
+    id: "showcase",
+    label: "Overview",
+    Icon: LayoutGridIcon,
+    Component: ShowcaseDemo,
+  },
+  // Shows one of APPS.
+  { id: "apps", label: "Apps", Icon: AppWindowIcon },
+  {
+    id: "graphics",
+    label: "Graphics",
+    Icon: ShapesIcon,
+    Component: dynamic(() =>
+      import("./graphics").then((demo) => demo.GraphicsDemo)
+    ),
+  },
+  {
+    id: "video",
+    label: "Video",
+    Icon: ClapperboardIcon,
+    Component: dynamic(() => import("./video").then((demo) => demo.VideoDemo)),
+  },
+  {
+    id: "game",
+    label: "Games",
+    Icon: Gamepad2Icon,
+    Component: dynamic(() => import("./game").then((demo) => demo.GameDemo)),
   },
 ]

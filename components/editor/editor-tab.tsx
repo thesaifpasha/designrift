@@ -1,4 +1,5 @@
 import { TabsIndicator, TabsList, TabsTab } from "@ui-sdk/react/tabs"
+import type { LucideIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { sliding } from "@/lib/feel"
@@ -10,7 +11,7 @@ export function EditorTabs({
   className,
 }: {
   label: string
-  tabs: { id: string; label: string }[]
+  tabs: { id: string; label: string; Icon?: LucideIcon }[]
   className?: string
 }) {
   return (
@@ -21,13 +22,15 @@ export function EditorTabs({
         className
       )}
     >
-      {tabs.map((tab) => (
+      {tabs.map(({ id, label, Icon }) => (
         <TabsTab
-          key={tab.id}
-          value={tab.id}
-          className="shrink-0 px-2 text-sm font-medium text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset active:text-foreground aria-selected:text-foreground"
+          key={id}
+          value={id}
+          className="flex shrink-0 items-center gap-2 px-2 text-sm font-medium text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset active:text-foreground aria-selected:text-foreground"
         >
-          {tab.label}
+          {/* Only where there is room for them. */}
+          {Icon && <Icon aria-hidden className="size-4 max-xl:hidden" />}
+          {label}
         </TabsTab>
       ))}
       <TabsIndicator

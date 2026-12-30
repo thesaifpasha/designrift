@@ -7,6 +7,7 @@ import { useId, useState } from "react"
 
 import { CommandLine } from "@/components/command-line"
 import { CopyButton } from "@/components/copy-button"
+import { KeyButton } from "@/components/key-button"
 import { SlidingTabs } from "@/components/sliding-tabs"
 import { Button } from "@/components/ui/button"
 import {
@@ -82,7 +83,7 @@ const ARTWORK: Record<Artwork, { about: string; file: keyof typeof FILES }> = {
   game: { about: "scenes, sprites and the HUD", file: "palette" },
 }
 
-/** What somebody most likely colors, by the demo they are looking at. */
+/** What somebody most likely colors, by the tab they are looking at. */
 const USE_OF: Record<string, Use> = {
   graphics: "graphics",
   video: "film",
@@ -93,10 +94,19 @@ const USE_OF: Record<string, Use> = {
  * The way out: these colors, ready for a project, a tool or an agent. It hangs
  * from a fixed height, so everything stays put while the panels differ in size.
  */
-export function UseThemeDialog({ demo }: { demo: string }) {
+export function UseThemeDialog({ tab }: { tab: string }) {
   return (
     <Dialog>
-      <DialogTrigger render={<Button />}>Use these colors</DialogTrigger>
+      <DialogTrigger render={<KeyButton />}>
+        <DownloadIcon
+          aria-hidden
+          strokeWidth={2.25}
+          className="size-4.5 max-lg:hidden"
+        />
+        <span>
+          Use <span className="max-[24rem]:hidden">these </span>colors
+        </span>
+      </DialogTrigger>
       <DialogOverlay className="animate-none! bg-foreground/20 backdrop-blur-none! transition-opacity duration-200 ease-out data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:opacity-0 dark:bg-background/70" />
       <DialogContent className={dialog}>
         <DialogHeader>
@@ -107,7 +117,7 @@ export function UseThemeDialog({ demo }: { demo: string }) {
             One set of design tokens in light and dark, for anything that draws.
           </DialogDescription>
         </DialogHeader>
-        <Ways first={USE_OF[demo] ?? "app"} />
+        <Ways first={USE_OF[tab] ?? "app"} />
         <DialogClose
           render={
             <Button
