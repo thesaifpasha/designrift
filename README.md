@@ -2,13 +2,13 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.svg">
-  <img src=".github/logo-light.svg" alt="DesignRift" height="52">
+  <img src=".github/logo-light.svg" alt="designrift" height="52">
 </picture>
 
-### Give your agent a vibe. Get a whole theme.
+### One color in. A whole world out.
 
-DesignRift turns one color into a complete light and dark theme for [shadcn/ui](https://ui.shadcn.com).
-Your buttons and charts wear it, your illustrations and animations can too, and every text color passes contrast.
+designrift is a coloring engine. It grows one color into a full set of design tokens: colors with a name and a job,
+tuned for light and dark. A token doesn't care what it paints. Give the same set to an app, a poster, a film or a game.
 Free, with no account and no key.
 
 [Website](https://designrift.vercel.app) · [Editor](https://designrift.vercel.app/editor) · [Docs](https://designrift.vercel.app/docs) · [Presets](https://designrift.vercel.app/editor#presets)
@@ -65,11 +65,21 @@ Only the theme in your global stylesheet changes. If you would rather not have i
 <a href="https://designrift.vercel.app/editor#presets">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/presets-dark.svg">
-    <img src=".github/presets-light.svg" alt="The DesignRift symbol painted in the colors of every preset">
+    <img src=".github/presets-light.svg" alt="The designrift symbol painted in the colors of every preset">
   </picture>
 </a>
 
 From Stripe, Linear and Spotify to Dracula, Nord and Game Boy. The names say whose public style inspired a preset. We are not affiliated with any of them.
+
+## Color is bigger than buttons
+
+<a href="https://designrift.vercel.app/editor#game">
+  <img src=".github/games.jpg" alt="A shooter in a moon hangar and a boss fight on a frozen pass, each in four themes">
+</a>
+
+Tokens are names, and anything that draws can use them. The editor shows one theme as oil paint, wool, real footage and [two games you can play](https://designrift.vercel.app/editor#game), where every light in the scene follows your color. [The guide](https://designrift.vercel.app/docs/graphics) shows how to do it with your own work.
+
+The editor hands the colors over in the form you need: a theme for [shadcn/ui](https://ui.shadcn.com), a palette file for Aseprite, Krita, GIMP and Inkscape, a LUT for footage, or JSON for everything else.
 
 ## What you get
 
@@ -77,6 +87,7 @@ From Stripe, Linear and Spotify to Dracula, Nord and Game Boy. The names say who
 - **Text you can read.** Every pair of text and background meets WCAG AA. The tests check it across the whole range of colors.
 - **All the small states:** hover, pressed, focus and selected, plus colors for success, warning, info and errors.
 - **Charts that match**, in up to two colors.
+- **Every tool:** a theme for shadcn/ui, a palette file, a LUT for video editors, or JSON.
 - **Every base of shadcn/ui:** UI SDK, Base UI, Radix and React Aria.
 - **Nothing to depend on.** You get plain CSS variables. Delete us and your theme stays.
 
@@ -117,7 +128,7 @@ The first start downloads Clash Grotesk, the font of the headlines, from [Fontsh
 | `app/(site)`                             | The website                                                            |
 | `app/docs`                               | The docs, built with [Fumadocs](https://www.fumadocs.dev)              |
 | `components/demos`                       | The demo screens of the editor and the homepage                        |
-| `components/graphics`                    | Drawings, artworks, 3D and film in the colors of a theme               |
+| `components/graphics`                    | Drawings, artworks, film and the places of the games, in theme colors  |
 | `skills/designrift`                      | The agent skill, also the source of `/llms.txt`                        |
 | `content`                                | Docs and legal pages                                                   |
 

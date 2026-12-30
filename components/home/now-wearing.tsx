@@ -32,7 +32,7 @@ export function ResetTheme() {
     <Button
       variant="ghost"
       size="sm"
-      aria-label="Go back to the DesignRift theme"
+      aria-label="Go back to the designrift theme"
       className="text-muted-foreground"
       onClick={({ currentTarget }) =>
         applyTheme(DEFAULT_THEME, originOf(currentTarget))

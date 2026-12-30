@@ -70,7 +70,7 @@ function registryIndex() {
         type: "registry:component",
         title: "Theme switcher",
         description:
-          "Several DesignRift themes in one app, with a picker that swaps them instantly.",
+          "Several designrift themes in one app, with a picker that swaps them instantly.",
       },
     ],
   }

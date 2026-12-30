@@ -2,7 +2,7 @@ import { THEME_PARAMS, fail, ok, publicGet, readTheme } from "@/lib/api"
 import { toRegistryTheme, type CssRule } from "@/lib/engine/format"
 import { createTheme } from "@/lib/engine/theme"
 
-/** shadcn's own choices, with the defaults DesignRift starts from. */
+/** shadcn's own choices, with the defaults designrift starts from. */
 const SHADCN_DEFAULTS: Record<string, string> = {
   base: "ui-sdk",
   style: "vega",

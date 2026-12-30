@@ -5,7 +5,7 @@ description: No accounts, no analytics, no cookies. What stays in your browser a
 
 Last updated: December 28, 2026
 
-DesignRift has no accounts, no analytics, no ads and no tracking. We don't set cookies. This page explains the little that is left.
+designrift has no accounts, no analytics, no ads and no tracking. We don't set cookies. This page explains the little that is left.
 
 ## What stays in your browser
 

@@ -1,15 +1,15 @@
 ---
 name: designrift
-description: Creates and installs a complete light and dark color theme for shadcn/ui from one color. Use this skill whenever someone wants to choose, change or improve the colors, theme, palette, branding, dark mode, corner radius or overall look of a web app that uses shadcn/ui or Tailwind CSS, or could use them. Also use it for a new app that needs a look, for requests like "make it feel warmer", "match our brand color" or "it looks generic", and for letting users switch between color themes.
+description: Creates and installs a complete light and dark color theme for shadcn/ui from one color. Use this skill whenever someone wants to choose, change or improve the colors, theme, palette, branding, dark mode, corner radius or overall look of a web app that uses shadcn/ui or Tailwind CSS, or could use them. Also use it for a new app that needs a look, for requests like "make it feel warmer", "match our brand color" or "it looks generic", for letting users switch between color themes, and for putting illustrations, photos, animations, film, 3D scenes or games into the colors of an app.
 ---
 
-# DesignRift
+# designrift
 
-DesignRift turns one color into a complete shadcn/ui theme: every surface, border, hover and pressed state, chart and status color, in light and dark. You fetch a URL and run one command. There is no account and no key. Every listed text pair passes WCAG AA.
+designrift is a coloring engine. It turns one color into design tokens, which are colors with a name and a job: every surface, border, hover and pressed state, chart and status color, in light and dark. An app gets them as a shadcn/ui theme with one command. Illustrations, film and games read them as JSON. There is no account and no key. Every listed text pair passes WCAG AA.
 
 Your part is taste: work out the feel, choose the parameters, install the theme, then make sure the app uses it.
 
-DesignRift does color and corners. When someone says "it looks generic", that is only part of the answer. Also choose a heading font that fits (shadcn's `font-heading` class reads `--font-heading`) and give the app one distinctive element, such as an unusual hero, an illustration or a pattern, colored with the theme's tokens: see [Graphics](references/graphics.md).
+designrift does color and corners. When someone says "it looks generic", that is only part of the answer. Also choose a heading font that fits (shadcn's `font-heading` class reads `--font-heading`) and give the app one distinctive element, such as an unusual hero, an illustration or a pattern, colored with the theme's tokens: see [Graphics](references/graphics.md).
 
 ## 1. Choose the theme
 
@@ -96,6 +96,12 @@ npx shadcn@latest init --name my-app --template next --preset "https://designrif
 Templates: `next`, `vite`, `start`, `react-router`, `astro`. Bases: `--base ui-sdk`, `radix`, `aria` or `base`. Without `--base` you get Base UI. Here `--preset` is shadcn's own word for a project setup. One of our presets goes inside the URL: `/init?preset=stripe`.
 
 Tailwind v3, Tailwind without shadcn/ui, no Tailwind, or Laravel: see [Setup](references/setup.md).
+
+For graphics, film or a game there is nothing to install. Fetch the tokens as JSON instead, with `format=hex` and `scales=1`, and give each part of the picture the token with the same job: see [Graphics](references/graphics.md).
+
+```bash
+curl "https://designrift.vercel.app/api/theme?color=3b82f6&format=hex&scales=1"
+```
 
 ## 4. Finish the job
 

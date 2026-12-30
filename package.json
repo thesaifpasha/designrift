@@ -1,7 +1,7 @@
 {
   "name": "designrift",
   "version": "2.0.0",
-  "description": "A free color engine for shadcn/ui. One color in, a complete light and dark theme out, over a plain URL any coding agent can use.",
+  "description": "A free coloring engine. One color in, design tokens for apps, graphics, film and games out, in light and dark.",
   "keywords": [
     "shadcn",
     "shadcn-ui",

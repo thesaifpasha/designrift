@@ -12,7 +12,7 @@ import { DEFAULT_THEME, THEME_STYLE_ID } from "@/lib/site-theme"
 export const metadata: Metadata = {
   title: "Editor",
   description:
-    "Shape a light and dark shadcn/ui theme from one color, see it on working apps, and install it with one command.",
+    "Grow one color into design tokens, see them on working apps, films and games, and take them home as a shadcn/ui theme, a palette, a LUT or JSON.",
 }
 
 /** The same for everyone, so it is ready in advance. The theme comes on top. */

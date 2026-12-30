@@ -33,7 +33,7 @@ export const SHADCN_TOKENS = [
   "sidebar-ring",
 ] as const
 
-/** What DesignRift adds: real hover and pressed colors, readable text shades, statuses. */
+/** What designrift adds: real hover and pressed colors, readable text shades, statuses. */
 export const EXTRA_TOKENS = [
   "primary-hover",
   "primary-active",

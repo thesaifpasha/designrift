@@ -14,7 +14,7 @@ import {
 
 interface SiteTheme {
   spec: ThemeSpec
-  /** The spec as a query string, ready to append to any DesignRift URL. */
+  /** The spec as a query string, ready to append to any designrift URL. */
   query: string
 }
 

@@ -40,7 +40,7 @@ describe("texts for agents", () => {
 
   it("leaves out what only makes sense inside the skill folder", async () => {
     const text = await buildLlmsTxt()
-    expect(text).toMatch(/^# DesignRift\n/)
+    expect(text).toMatch(/^# designrift\n/)
     expect(text).not.toContain("references/")
   })
 

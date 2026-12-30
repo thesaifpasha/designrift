@@ -597,7 +597,7 @@
   animation: none;
 }
 
-/* What every DesignRift theme installs: real hover and pressed colors for stock buttons. */
+/* What every designrift theme installs: real hover and pressed colors for stock buttons. */
 @layer utilities {
   @media (hover: hover) {
     [class~="hover:bg-primary/80"]:hover {

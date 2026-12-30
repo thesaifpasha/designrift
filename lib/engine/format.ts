@@ -90,7 +90,7 @@ export function toCss(theme: Theme, options: FormatOptions = {}): string {
   const { light, dark, theme: tailwind } = themeVars(theme, options)
   const source = `${SITE_URL}/editor?${specToParams(theme.spec)}`
   const blocks = [
-    `/*\n * DesignRift theme. Save it as ${THEME_FILE} next to your global stylesheet and\n * add this line below the other imports there: ${THEME_FILE_IMPORT}\n * Edit the theme at ${source}\n */`,
+    `/*\n * designrift theme. Save it as ${THEME_FILE} next to your global stylesheet and\n * add this line below the other imports there: ${THEME_FILE_IMPORT}\n * Edit the theme at ${source}\n */`,
     // Doubled selectors beat the colors a project already has, so the file
     // works wherever it is imported or pasted.
     block(":root:root", { ...COLOR_SCHEME[":root"], ...prefixed(light) }),
@@ -118,7 +118,7 @@ export function toRegistryTheme(
     name,
     type: "registry:theme",
     title: name,
-    description: `Light and dark shadcn/ui theme built from ${theme.spec.color} by DesignRift.`,
+    description: `Light and dark shadcn/ui theme built from ${theme.spec.color} by designrift.`,
     cssVars: themeVars(theme, options),
     css: { ...COLOR_SCHEME, ...themeRules() },
   }

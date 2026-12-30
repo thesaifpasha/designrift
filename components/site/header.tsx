@@ -30,7 +30,7 @@ export function SiteHeader() {
         <LogoButton onPress={applyRandomPreset} className="size-7" />
         <Link
           href="/"
-          aria-label="DesignRift home"
+          aria-label="designrift home"
           className="mr-auto rounded-sm px-1 transition-opacity duration-150 outline-none hover:opacity-65 focus-visible:ring-3 focus-visible:ring-ring"
         >
           <LogoWord className="h-7" />
@@ -45,7 +45,7 @@ export function SiteHeader() {
           <Button
             variant="ghost"
             size="icon"
-            aria-label="DesignRift on GitHub"
+            aria-label="designrift on GitHub"
             // Phones have no room for it. The footer has it as well.
             className="max-sm:hidden"
             render={<a href={`https://github.com/${REPO}`} />}

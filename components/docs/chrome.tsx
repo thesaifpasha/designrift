@@ -15,7 +15,7 @@ export function DocsLogo({ className }: { className?: string }) {
       <LogoButton onPress={applyRandomPreset} className="size-7" />
       <Link
         href="/"
-        aria-label="DesignRift home"
+        aria-label="designrift home"
         className="rounded-sm px-1 transition-opacity duration-150 outline-none hover:opacity-65 focus-visible:ring-3 focus-visible:ring-ring"
       >
         <LogoWord className="h-7" />

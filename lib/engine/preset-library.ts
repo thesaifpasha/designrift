@@ -17,7 +17,7 @@ export const LIBRARY: [
 ][] = [
   [
     "designrift",
-    "DesignRift",
+    "designrift",
     "Hot pink and sky blue with razor-sharp corners.",
     "brand bold loud vivid sharp square modern creative tool pink magenta blue",
     { color: "#db0761", secondary: "#4fabf2", tint: "none", radius: 0 },
