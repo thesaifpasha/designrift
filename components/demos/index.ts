@@ -23,7 +23,7 @@ export const DEMOS = [
   },
   {
     id: "kit",
-    label: "Controls",
+    label: "Components",
     Component: dynamic(() => import("./kit").then((demo) => demo.KitDemo)),
   },
   {
