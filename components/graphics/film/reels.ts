@@ -31,6 +31,11 @@ export const REELS: Entry[] = [
     name: "Pixel art",
     open: () => import("./pixel/reel").then(({ open }) => open()),
   },
+  {
+    slug: "clay",
+    name: "3D",
+    open: () => import("./clay/reel").then(({ open }) => open()),
+  },
 ]
 
 let last: Promise<unknown> = Promise.resolve()
