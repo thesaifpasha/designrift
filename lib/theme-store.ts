@@ -43,6 +43,9 @@ export function useSiteTheme(): ThemeSpec {
   )
 }
 
+/** The same theme, but right now. While React starts, the hook has the default. */
+export const wornTheme = () => readCurrent().spec
+
 /** The same theme as a query string, for links and commands. */
 export function useSiteQuery(): string {
   return useSyncExternalStore(
