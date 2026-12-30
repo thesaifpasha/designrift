@@ -386,7 +386,7 @@
   --half-gap: clamp(2px, 0.36cqw, 5px);
   transition: --cut 900ms var(--ease-in-out);
 
-  .cut-frame:has(:active[role="slider"]) & {
+  .cut-frame[data-dragging] & {
     transition: none;
   }
 
@@ -479,7 +479,7 @@
 /* While the theme changes, colors switch at once and only movement goes on. */
 [data-repainting] * {
   transition-property:
-    scale, translate, rotate, transform, opacity, clip-path !important;
+    scale, translate, rotate, transform, opacity, clip-path, --cut !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
