@@ -38,7 +38,7 @@ import { useThemeFacts } from "./use-theme-facts"
 
 /** Everything where Space already means something. */
 const USES_SPACE =
-  'a, button, select, textarea, summary, input:not([type="range"]), [contenteditable], [role="button"], [role="menu"], [role="listbox"], [role="dialog"]'
+  '[data-uses-space], a, button, select, textarea, summary, input:not([type="range"]), [contenteditable], [role="button"], [role="menu"], [role="listbox"], [role="dialog"]'
 
 interface Editor {
   spec: ThemeSpec

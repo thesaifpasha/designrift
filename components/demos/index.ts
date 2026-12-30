@@ -10,6 +10,11 @@ export const DEMOS = [
     Component: ShowcaseDemo,
   },
   {
+    id: "video",
+    label: "Video",
+    Component: dynamic(() => import("./video").then((demo) => demo.VideoDemo)),
+  },
+  {
     id: "agent",
     label: "Agent",
     Component: dynamic(() => import("./agent").then((demo) => demo.AgentDemo)),
