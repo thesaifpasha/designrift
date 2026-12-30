@@ -36,6 +36,12 @@ export const REELS: Entry[] = [
     name: "3D",
     open: () => import("./clay/reel").then(({ open }) => open()),
   },
+  {
+    slug: "print",
+    name: "Woodblock",
+    credit: "Katsushika Hokusai, 1831",
+    open: () => import("./print/reel").then(({ open }) => open()),
+  },
 ]
 
 let last: Promise<unknown> = Promise.resolve()
