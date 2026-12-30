@@ -12,7 +12,7 @@ import {
   PromptWall,
   Scale,
 } from "@/components/home/below-fold"
-import { Faq } from "@/components/home/faq"
+import { Faq, FAQ_FACTS } from "@/components/home/faq"
 import { HeroBoard } from "@/components/home/hero-board"
 import {
   NowWearing,
@@ -24,11 +24,15 @@ import { KeyButton } from "@/components/home/key-button"
 import { LateThemeBar } from "@/components/home/late-theme-bar"
 import { WakeWhenNear } from "@/components/home/wake-when-near"
 import { PresetRows } from "@/components/home/preset-rows"
+import { JsonLd } from "@/components/site/json-ld"
 import { Button } from "@/components/ui/button"
 import { agentPrompt } from "@/lib/commands"
 import { specToParams } from "@/lib/engine/spec"
 import { PRESETS, findPreset } from "@/lib/engine/presets"
 import { PROMPTS } from "@/lib/prompts"
+import { pageMetadata } from "@/lib/seo/metadata"
+import { homeSchema } from "@/lib/seo/schema"
+import { SITE_DESCRIPTION } from "@/lib/site"
 import { createSwatch } from "@/lib/swatch"
 import { cn } from "@/lib/utils"
 
@@ -54,6 +58,12 @@ function deal<T>(items: T[], rows: number): T[][] {
   )
 }
 
+export const metadata = pageMetadata({
+  title: "designrift: Turn One Color into a Full Set of Design Tokens",
+  description: SITE_DESCRIPTION,
+  path: "/",
+})
+
 export default function HomePage() {
   const looks = LOOKS.flatMap((slug) =>
     PRESETS.filter((preset) => preset.slug === slug)
@@ -76,6 +86,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={homeSchema(FAQ_FACTS)} />
       <section className="pt-12 sm:pt-12">
         <div className="flex flex-col items-center px-5 text-center">
           <h1 className="headline text-hero">
