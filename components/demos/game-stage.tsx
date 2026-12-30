@@ -44,6 +44,14 @@ export function GameStage<State, Kind extends string, Name extends string>({
         )
         events.onPointerMove?.(event)
       }}
+      // A finger may be about to scroll, so it counts once it is lifted.
+      onPointerDown={(event) => {
+        if (event.pointerType !== "touch") events.onPointerDown?.(event)
+      }}
+      onPointerUp={(event) => {
+        if (event.pointerType === "touch") events.onPointerDown?.(event)
+        events.onPointerUp?.(event)
+      }}
       onKeyDown={(event) => {
         if (event.ctrlKey || event.metaKey || event.altKey) return
         const press = keys[event.key.toLowerCase()]
@@ -54,7 +62,7 @@ export function GameStage<State, Kind extends string, Name extends string>({
         if (!event.repeat) press()
       }}
       className={cn(
-        "@container/stage relative isolate overflow-hidden bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset",
+        "@container/stage relative isolate touch-pan-y overflow-hidden bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset",
         className
       )}
     >
