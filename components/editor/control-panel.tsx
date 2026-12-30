@@ -13,7 +13,7 @@ import { EditorTabs } from "./editor-tab"
 import { PresetSearch, PresetTiles } from "./presets"
 import { SecondColorSection } from "./second-color-section"
 import { StatusSection } from "./status-section"
-import { usePresetsLink } from "./use-presets-link"
+import { useAskedFor } from "./use-hash-link"
 
 const TABS = [
   { id: "customize", label: "Customize" },
@@ -27,7 +27,7 @@ export function ControlPanel({
   /** Sits at the end of the tab bar. */
   action?: React.ReactNode
 }) {
-  const linked = usePresetsLink()
+  const linked = useAskedFor("presets")
   const [chosen, setChosen] = useState<string | null>(null)
   const tab = chosen ?? (linked ? "presets" : "customize")
   const [search, setSearch] = useState("")

@@ -15,6 +15,7 @@ import { EditorTabs } from "./editor-tab"
 import { HistoryButtons, ShuffleButton } from "./history-buttons"
 import { PhoneBar } from "./phone-bar"
 import { Preview } from "./preview"
+import { useHash } from "./use-hash-link"
 import { UseThemeDialog } from "./use-theme-dialog"
 import { ViewSwitch } from "./view-switch"
 import { NARROW, WakeOnWidth, WIDE } from "./wake-on-width"
@@ -24,6 +25,14 @@ export function Editor(
 ) {
   const [split, setSplit] = useState(false)
   const [visit, setVisit] = useState(0)
+  const [demo, setDemo] = useState(DEMOS[0].id)
+  // A link such as /editor#video opens that demo.
+  const hash = useHash()
+  const [followed, setFollowed] = useState("")
+  if (hash !== followed) {
+    setFollowed(hash)
+    if (DEMOS.some(({ id }) => id === hash)) setDemo(hash)
+  }
 
   // Next.js only hides the editor when somebody leaves. Starting over then
   // closes every menu and dialog. The theme and its history live further up.
@@ -31,6 +40,8 @@ export function Editor(
     () => () => {
       setVisit((now) => now + 1)
       setSplit(false)
+      setDemo(DEMOS[0].id)
+      setFollowed("")
     },
     []
   )
@@ -39,7 +50,14 @@ export function Editor(
     <EditorProvider {...props}>
       <Tabs
         key={visit}
-        defaultValue={DEMOS[0].id}
+        value={demo}
+        onValueChange={(value) => {
+          setDemo(String(value))
+          // The address follows, so it can be shared and survives a reload.
+          const { pathname, search } = window.location
+          const end = value === DEMOS[0].id ? "" : `#${value}`
+          window.history.replaceState(null, "", pathname + search + end)
+        }}
         className="relative flex h-dvh flex-col overflow-hidden"
       >
         <header className="flex shrink-0 flex-wrap items-center border-b bg-card text-card-foreground lg:h-14 lg:flex-nowrap">
