@@ -1,7 +1,8 @@
 # Third-party notices
 
 DesignRift is MIT licensed. It includes source code from the projects below,
-each under the MIT License. At the end follows a figure in the public domain.
+each under the MIT License. At the end follow pictures and footage in the public
+domain.
 
 ## shadcn/ui
 
@@ -66,3 +67,13 @@ The girl in the film, `components/graphics/film/girl.json`, was traced from the
 3D figure "Vita", also called β Ver AvatarSample_3, by pixiv Inc. The colors and
 the movements are ours. pixiv has waived all rights to the figure under CC0 1.0.
 https://vroid.pixiv.help/hc/en-us/articles/360014900113
+
+## Paintings, prints, photographs and footage
+
+All of them are in the public domain. We took them apart into gray masks, or
+graded them, so the theme can color them. The museums and agencies below have
+nothing to do with DesignRift and don't endorse it.
+
+| Where                          | What                                                                                                                                                        |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `components/graphics/film/oil` | Vincent van Gogh, Wheat Field with Cypresses, 1889. The Metropolitan Museum of Art, 1993.132, [CC0](https://www.metmuseum.org/art/collection/search/436535) |

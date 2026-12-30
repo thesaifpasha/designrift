@@ -20,6 +20,12 @@ export const REELS: Entry[] = [
     name: "Animation",
     open: () => import("./scenes").then(({ animation }) => animation),
   },
+  {
+    slug: "oil",
+    name: "Oil paint",
+    credit: "Vincent van Gogh, 1889",
+    open: () => import("./oil/reel").then(({ open }) => open()),
+  },
 ]
 
 let last: Promise<unknown> = Promise.resolve()
