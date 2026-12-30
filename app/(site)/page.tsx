@@ -202,6 +202,33 @@ export default function HomePage() {
       </section>
 
       <section
+        id="story"
+        className="py-28 below-fold-[20rem] sm:py-40 lg:below-fold-[25.5rem]"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <h2 className="max-w-[12ch] headline text-poster">
+            It started with a JSON file
+          </h2>
+          <div className="mt-6 sm:mt-10 lg:ml-[50%]">
+            <p className="text-lg text-pretty text-muted-foreground sm:text-xl">
+              Saif Pasha, who makes designrift, once rebranded the design of an
+              app with two hundred screens in about two hours. Design tokens
+              made that possible, and designrift grew out of them.
+            </p>
+            <Button
+              variant="secondary"
+              size="lg"
+              className="mt-7"
+              render={<Link href="/story" />}
+            >
+              Read the story
+              <ArrowRightIcon data-icon="inline-end" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section
         id="questions"
         className="mx-auto max-w-7xl space-y-12 px-5 py-28 below-fold-[68rem] sm:space-y-16 sm:px-8 sm:py-40 lg:below-fold-[65rem]"
       >
