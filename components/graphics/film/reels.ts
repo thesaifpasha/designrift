@@ -42,6 +42,12 @@ export const REELS: Entry[] = [
     credit: "Katsushika Hokusai, 1831",
     open: () => import("./print/reel").then(({ open }) => open()),
   },
+  {
+    slug: "footage",
+    name: "Footage",
+    credit: "NOAA Ocean Exploration, 2016",
+    open: () => import("./footage/reel").then(({ open }) => open()),
+  },
 ]
 
 let last: Promise<unknown> = Promise.resolve()
