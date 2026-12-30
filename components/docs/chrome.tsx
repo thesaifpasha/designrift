@@ -4,7 +4,6 @@ import Link from "next/link"
 
 import { LogoWord } from "@/components/logo"
 import { LogoButton } from "@/components/site/logo-button"
-import { ModeToggle } from "@/components/site/mode-toggle"
 import { applyRandomPreset } from "@/lib/theme-store"
 import { cn } from "@/lib/utils"
 
@@ -20,14 +19,6 @@ export function DocsLogo({ className }: { className?: string }) {
       >
         <LogoWord className="h-7" />
       </Link>
-    </div>
-  )
-}
-
-export function DocsModeToggle({ className }: { className?: string }) {
-  return (
-    <div className={className}>
-      <ModeToggle />
     </div>
   )
 }

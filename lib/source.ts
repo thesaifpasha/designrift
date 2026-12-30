@@ -1,6 +1,20 @@
 import { loader, type InferPageType } from "fumadocs-core/source"
 import { pageSchema } from "fumadocs-core/source/schema"
 import { defineCollections, defineDocs } from "fumadocs-mdx/macro"
+import {
+  BotIcon,
+  BracesIcon,
+  ClapperboardIcon,
+  ContrastIcon,
+  LightbulbIcon,
+  PackageIcon,
+  PipetteIcon,
+  RepeatIcon,
+  RocketIcon,
+  SwatchBookIcon,
+  TagIcon,
+} from "lucide-react"
+import { createElement } from "react"
 
 const docs = defineDocs({
   dir: "content/docs",
@@ -15,8 +29,29 @@ const docs = defineDocs({
   },
 })
 
+/** What a page may name as its icon in the sidebar. */
+const ICONS = {
+  Bot: BotIcon,
+  Braces: BracesIcon,
+  Clapperboard: ClapperboardIcon,
+  Contrast: ContrastIcon,
+  Lightbulb: LightbulbIcon,
+  Package: PackageIcon,
+  Pipette: PipetteIcon,
+  Repeat: RepeatIcon,
+  Rocket: RocketIcon,
+  SwatchBook: SwatchBookIcon,
+  Tag: TagIcon,
+}
+
 /** The docs. Every file in content/docs is a page, in the order of meta.json. */
-export const source = loader(docs.toFumadocsSource(), { baseUrl: "/docs" })
+export const source = loader(docs.toFumadocsSource(), {
+  baseUrl: "/docs",
+  icon: (name) =>
+    name && name in ICONS
+      ? createElement(ICONS[name as keyof typeof ICONS])
+      : undefined,
+})
 
 const legalTexts = defineCollections({
   type: "doc",
