@@ -34,10 +34,10 @@ export const DEMOS = [
     ),
   },
   {
-    id: "calendar",
-    label: "Calendar",
+    id: "planner",
+    label: "Planner",
     Component: dynamic(() =>
-      import("./calendar").then((demo) => demo.CalendarDemo)
+      import("./planner").then((demo) => demo.PlannerDemo)
     ),
   },
   {

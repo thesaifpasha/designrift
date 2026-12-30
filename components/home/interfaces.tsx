@@ -8,7 +8,7 @@ import { WhenNear } from "./when-near"
 const TILES: { id: string; className: string; mode?: "light" | "dark" }[] = [
   { id: "agent", className: "h-[48rem] lg:col-span-12" },
   { id: "kanban", className: "h-[34rem] lg:col-span-12", mode: "dark" },
-  { id: "calendar", className: "h-[40rem] lg:col-span-12", mode: "dark" },
+  { id: "planner", className: "h-[44rem] lg:col-span-12", mode: "light" },
 ]
 
 /** Working app screens. Some keep one mode, so both show at the same time. */
