@@ -3,21 +3,21 @@ import Link from "next/link"
 
 import { KeyLink } from "@/components/key-button"
 import { JsonLd } from "@/components/site/json-ld"
-import { Rebrand } from "@/components/story/rebrand"
-import { SameColor } from "@/components/story/same-color"
+import { Rebrand } from "@/components/about/rebrand"
+import { SameColor } from "@/components/about/same-color"
 import type { ThemeSpec } from "@/lib/engine/spec"
 import { createTheme } from "@/lib/engine/theme"
 import type { TokenName } from "@/lib/engine/tokens"
 import { findScheme } from "@/lib/schemes"
 import { pageMetadata } from "@/lib/seo/metadata"
-import { CASE_STUDY, storySchema } from "@/lib/seo/schema"
+import { aboutSchema, CASE_STUDY } from "@/lib/seo/schema"
 import { OG_SIZE } from "@/lib/site"
 
 const page = {
-  title: "The Story Behind designrift: One File of Design Tokens",
+  title: "About: It Started with a File of Design Tokens",
   description:
     "designrift began as a small JSON file of design tokens for Figma. How tokens rebranded 200 screens in about two hours, why color matters, and why it is free.",
-  path: "/story",
+  path: "/about",
 }
 
 export const metadata = pageMetadata(page)
@@ -68,10 +68,10 @@ const FILE = JSON.stringify(
   2
 )
 
-export default function StoryPage() {
+export default function AboutPage() {
   return (
     <article className="mx-auto w-full max-w-7xl px-5 pt-12 pb-24 sm:px-8 lg:pt-20">
-      <JsonLd data={storySchema(page)} />
+      <JsonLd data={aboutSchema(page)} />
       <header>
         <h1 className="max-w-[12ch] headline text-shout">
           It started with a JSON file

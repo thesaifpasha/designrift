@@ -202,7 +202,7 @@ export default function HomePage() {
       </section>
 
       <section
-        id="story"
+        id="about"
         className="py-28 below-fold-[20rem] sm:py-40 lg:below-fold-[25.5rem]"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -219,7 +219,7 @@ export default function HomePage() {
               variant="secondary"
               size="lg"
               className="mt-7"
-              render={<Link href="/story" />}
+              render={<Link href="/about" />}
             >
               Read the story
               <ArrowRightIcon data-icon="inline-end" />
