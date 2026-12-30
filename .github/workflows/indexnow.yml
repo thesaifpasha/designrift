@@ -1,0 +1,53 @@
+# Once a production deploy is live, sends the pages that changed to Bing, Yandex and
+# the other engines of IndexNow. Google doesn't take part. Every run keeps the sitemap
+# it sent, and the next one compares. Run it by hand with "all" to send every page.
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Send every page of the sitemap
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  send:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Get the sitemap of the last run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=sitemap&per_page=20" -q '[.artifacts[] | select(.expired | not)][0].id // empty')
+          if [ -n "$id" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > last.zip
+            unzip -q -o last.zip -d last
+          fi
+      - name: Send the pages that changed
+        env:
+          INDEXNOW_ALL: ${{ inputs.all }}
+        run: node scripts/indexnow.mjs last/sitemap.xml sent/sitemap.xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sitemap
+          path: sent/sitemap.xml
+          retention-days: 90
