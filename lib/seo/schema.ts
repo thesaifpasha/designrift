@@ -180,12 +180,21 @@ export const CASE_STUDY = {
 }
 
 /** Where designrift comes from, told by the person who made it. */
-export const aboutSchema = (page: { description: string; path: string }) =>
+export const aboutSchema = ({
+  description,
+  path,
+  image,
+}: {
+  description: string
+  path: string
+  image: { url: string }
+}) =>
   pageSchema({
-    ...page,
+    description,
+    path,
+    image: image.url,
     type: ["AboutPage", "Article"],
     name: "About designrift",
-    image: "/opengraph-image.jpg",
     extra: {
       headline: "It started with a JSON file",
       author: PERSON,

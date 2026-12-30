@@ -25,7 +25,7 @@ Run lint, typecheck and tests before you finish. For one test file: `pnpm exec v
 | `lib/theme-store.ts` | Repaints the site when a visitor changes the theme |
 | `lib/mode.ts` | Light and dark mode of the site |
 | `app/api`, `app/r`, `app/init` | The public endpoints |
-| `app/og` | Share images. `hangar.ts` lights the moon hangar on the server, with the plates and lights of the game |
+| `app/og` | Share images. `hangar.ts` lights the moon hangar on the server, with the plates and lights of the game. The homepage and `/about` have a finished picture instead, `app/opengraph-image.jpg` and `public/og/about.jpg` |
 | `app/(site)` | The website |
 | `lib/seo` | What search engines read. `metadata.ts` titles and link previews, `schema.ts` the structured data, `dates.ts` the day the words of a page last changed, for the sitemap. Change that date together with the words: `updated` in the frontmatter, or `dates.ts` for the other pages |
 | `lib/schemes.ts` | The open color schemes that have a page of their own at `/themes`. Never add a company there: a page about a brand would look like it came from them |
