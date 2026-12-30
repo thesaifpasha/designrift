@@ -3,6 +3,7 @@
 import {
   AppWindowIcon,
   ClapperboardIcon,
+  Gamepad2Icon,
   MoonIcon,
   ShapesIcon,
   SunIcon,
@@ -10,16 +11,17 @@ import {
 
 import type { Mode } from "@/lib/mode"
 
-export type Subject = "video" | "graphics" | "interface"
+export type Subject = "game" | "video" | "graphics" | "interface"
 export type View = Mode | "compare"
 
 const SUBJECTS = [
+  { value: "game", label: "Game", Icon: Gamepad2Icon },
   { value: "video", label: "Video", Icon: ClapperboardIcon },
   { value: "graphics", label: "Graphics", Icon: ShapesIcon },
   { value: "interface", label: "Interface", Icon: AppWindowIcon },
 ] as const
 
-/** Three big buttons. The selected look is one painted copy, shown through a window that slides. */
+/** Four big buttons. The selected look is one painted copy, shown through a window that slides. */
 export function SubjectSwitch({
   subject,
   onChange,
@@ -36,13 +38,13 @@ export function SubjectSwitch({
     <fieldset
       onPointerEnter={onApproach}
       onFocus={onApproach}
-      className="relative grid min-w-0 grid-cols-3 rounded-[calc(var(--radius)*0.8+0.25rem)] bg-muted p-1 sm:w-[21rem] lg:w-[27rem]"
+      className="relative grid min-w-0 grid-cols-4 rounded-[calc(var(--radius)*0.8+0.25rem)] bg-muted p-1 sm:w-[27rem] lg:w-[33rem]"
     >
       <legend className="sr-only">What to show in this theme</legend>
       {SUBJECTS.map(({ value, label, Icon }) => (
         <label
           key={value}
-          className="flex h-10 press cursor-pointer items-center justify-center gap-2 rounded-md px-1 text-sm font-medium text-muted-foreground select-none hover:text-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring max-[22.5rem]:text-xs lg:h-12 lg:text-base"
+          className="flex h-10 press cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium text-muted-foreground select-none hover:text-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring max-sm:text-xs lg:h-12 lg:text-base"
         >
           <input
             type="radio"
@@ -59,14 +61,14 @@ export function SubjectSwitch({
       <div
         aria-hidden
         style={{
-          clipPath: `inset(0 ${(200 - index * 100) / 3}% 0 ${(index * 100) / 3}% round calc(var(--radius) * 0.8))`,
+          clipPath: `inset(0 ${75 - index * 25}% 0 ${index * 25}% round calc(var(--radius) * 0.8))`,
         }}
-        className="pointer-events-none absolute inset-1 grid grid-cols-3 bg-primary text-primary-foreground transition-[clip-path] duration-300 ease-in-out motion-reduce:transition-none"
+        className="pointer-events-none absolute inset-1 grid grid-cols-4 bg-primary text-primary-foreground transition-[clip-path] duration-300 ease-in-out motion-reduce:transition-none"
       >
         {SUBJECTS.map(({ value, label, Icon }) => (
           <span
             key={value}
-            className="flex items-center justify-center gap-2 px-1 text-sm font-medium max-[22.5rem]:text-xs lg:text-base"
+            className="flex items-center justify-center gap-2 text-sm font-medium max-sm:text-xs lg:text-base"
           >
             <Icon className="size-4.5 max-sm:hidden lg:size-5" />
             {label}

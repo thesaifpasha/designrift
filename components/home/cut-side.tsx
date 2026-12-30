@@ -13,11 +13,14 @@ export interface Side {
 
 export function CutSide({
   side: { id, mode, place, cut },
+  isAlive = false,
   hidden,
   ref,
   children,
 }: {
   side: Side
+  /** Both sides answer to the visitor, as they share everything they do. */
+  isAlive?: boolean
   hidden?: boolean
   ref?: React.Ref<HTMLDivElement>
   children?: React.ReactNode
@@ -26,7 +29,7 @@ export function CutSide({
     <div
       ref={ref}
       hidden={hidden}
-      inert={id === "other"}
+      inert={id === "other" && !isAlive}
       data-mode={mode}
       style={{ "--cut": cut } as React.CSSProperties}
       className={cn(
