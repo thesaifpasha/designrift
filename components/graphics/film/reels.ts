@@ -48,6 +48,11 @@ export const REELS: Entry[] = [
     credit: "NOAA Ocean Exploration, 2016",
     open: () => import("./footage/reel").then(({ open }) => open()),
   },
+  {
+    slug: "knit",
+    name: "Knitting",
+    open: () => import("./knit/reel").then(({ open }) => open()),
+  },
 ]
 
 let last: Promise<unknown> = Promise.resolve()
