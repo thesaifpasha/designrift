@@ -54,6 +54,9 @@ export function FilmWall({ themes }: { themes: Swatch[] }) {
           <Button variant="secondary" render={<Link href="/editor#video" />}>
             Open the films
           </Button>
+          <Button variant="secondary" render={<Link href="/editor#game" />}>
+            Play the games
+          </Button>
         </div>
       </div>
     </div>

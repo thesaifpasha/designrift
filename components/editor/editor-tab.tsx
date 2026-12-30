@@ -25,7 +25,7 @@ export function EditorTabs({
         <TabsTab
           key={tab.id}
           value={tab.id}
-          className="shrink-0 px-2.5 text-sm font-medium text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset active:text-foreground aria-selected:text-foreground"
+          className="shrink-0 px-2 text-sm font-medium text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset active:text-foreground aria-selected:text-foreground"
         >
           {tab.label}
         </TabsTab>

@@ -71,7 +71,7 @@ export function Editor(
             <EditorTabs
               label="Demo"
               tabs={DEMOS}
-              className="gap-1 px-2 lg:px-3"
+              className="gap-0.5 px-2 lg:px-3"
             />
           </div>
           <div className="ml-auto flex h-14 shrink-0 items-center gap-2 pr-3 lg:gap-3 lg:pr-4">
