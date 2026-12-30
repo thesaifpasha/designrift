@@ -17,7 +17,12 @@ export function FilmDemo() {
       <figcaption className="border-t p-4 text-sm leading-snug text-muted-foreground">
         Nine films, one after the other, all in the theme of this page. Pick
         another one and they play on in the new colors.{" "}
-        <Link href="/editor#video">See them all</Link>
+        <Link
+          href="/editor#video"
+          className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-current"
+        >
+          See them all
+        </Link>
       </figcaption>
     </figure>
   )
