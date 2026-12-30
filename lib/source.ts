@@ -16,9 +16,15 @@ import {
 } from "lucide-react"
 import { createElement } from "react"
 
+const text = pageSchema.shape.description.unwrap()
+/** `updated` is the day the words last changed, see lib/seo/dates.ts. */
+const datedSchema = pageSchema.extend({ description: text, updated: text })
+
 const docs = defineDocs({
   dir: "content/docs",
   docs: {
+    // `search` is the title in search results: what people type to find the page.
+    schema: datedSchema.extend({ search: text }),
     postprocess: {
       // The Markdown for agents, without the live demos.
       includeProcessedMarkdown: {
@@ -56,7 +62,7 @@ export const source = loader(docs.toFumadocsSource(), {
 const legalTexts = defineCollections({
   type: "doc",
   dir: "content/legal",
-  schema: pageSchema,
+  schema: datedSchema,
 })
 
 /** The terms and the privacy policy. */

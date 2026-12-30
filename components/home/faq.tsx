@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { isValidElement } from "react"
 
 import {
   Accordion,
@@ -147,9 +148,24 @@ const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
   },
 ]
 
+/** The words of an answer without links and formatting. */
+function textOf(node: React.ReactNode): string {
+  if (Array.isArray(node)) return node.map(textOf).join("")
+  if (isValidElement<React.PropsWithChildren>(node))
+    return textOf(node.props.children)
+  return typeof node === "string" || typeof node === "number" ? `${node}` : ""
+}
+
+/** The same questions and answers as plain text, for the structured data. */
+export const FAQ_FACTS = QUESTIONS.map(({ question, answer }) => ({
+  question,
+  answer: textOf(answer).replace(/\s+/g, " ").trim(),
+}))
+
 export function Faq() {
   return (
-    <Accordion defaultValue={[QUESTIONS[0].question]}>
+    // Closed answers stay in the page, so search engines and Ctrl+F find them.
+    <Accordion keepMounted defaultValue={[QUESTIONS[0].question]}>
       {QUESTIONS.map(({ question, answer }) => (
         <AccordionItem key={question} value={question}>
           <AccordionTrigger className="items-center py-5 text-lg">

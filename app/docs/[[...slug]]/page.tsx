@@ -9,7 +9,10 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { mdxComponents, withSwatches } from "@/components/docs/mdx"
-import { openGraph, REPO } from "@/lib/site"
+import { JsonLd } from "@/components/site/json-ld"
+import { pageMetadata } from "@/lib/seo/metadata"
+import { docsSchema } from "@/lib/seo/schema"
+import { REPO } from "@/lib/site"
 import { source } from "@/lib/source"
 
 // Every page is complete before anybody asks for it. Links load the next one ahead,
@@ -26,30 +29,38 @@ export async function generateMetadata({
 }: PageProps<"/docs/[[...slug]]">): Promise<Metadata> {
   const page = await findPage(params)
   if (!page) return {}
-  const [slug = "index"] = page.slugs
-  return {
-    title: page.url === "/docs" ? "Docs" : page.data.title,
-    description: page.data.description,
-    alternates: {
-      canonical: page.url,
-      types: { "text/markdown": `${page.url}.md` },
-    },
-    openGraph: openGraph(`/og/docs/${slug}`),
-  }
+  const { title, description, search } = page.data
+  return pageMetadata({
+    title: search ?? title,
+    description,
+    path: page.url,
+    image: { url: imageOf(page), alt: `${title}, a page of the docs` },
+    markdown: `${page.url}.md`,
+  })
 }
+
+const imageOf = ({ slugs: [slug = "index"] }: { slugs: string[] }) =>
+  `/og/docs/${slug}`
 
 export default async function Page({ params }: PageProps<"/docs/[[...slug]]">) {
   const page = await findPage(params)
   if (!page) notFound()
   const { body: Text, toc } = await page.data.load()
 
+  const { title, description } = page.data
   return (
     <DocsPage toc={toc} className="max-w-3xl">
-      <DocsTitle className="headline text-3xl sm:text-4xl">
-        {page.data.title}
-      </DocsTitle>
+      <JsonLd
+        data={docsSchema({
+          name: title,
+          description,
+          path: page.url,
+          image: imageOf(page),
+        })}
+      />
+      <DocsTitle className="headline text-3xl sm:text-4xl">{title}</DocsTitle>
       <DocsDescription className="mb-0 text-pretty">
-        {page.data.description}
+        {description}
       </DocsDescription>
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <MarkdownCopyButton markdownUrl={`${page.url}.md`} />

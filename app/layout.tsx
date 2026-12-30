@@ -4,7 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeRuntime } from "@/components/site/theme-runtime"
 import { ThemeMarkShapes } from "@/components/theme-mark"
-import { openGraph, SITE_DESCRIPTION, SITE_URL } from "@/lib/site"
+import { SITE_NAME, SITE_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const fontSans = Geist({ subsets: ["latin"], variable: "--font-sans" })
@@ -19,21 +19,28 @@ const fontMono = Geist_Mono({
   adjustFontFallback: false,
 })
 
+/** The same on every page. Each page adds its own words, see lib/seo/metadata.ts. */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: "designrift: a coloring engine for apps, graphics, film and games",
-    template: "%s | designrift",
-  },
-  description: SITE_DESCRIPTION,
-  applicationName: "designrift",
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+  applicationName: SITE_NAME,
+  authors: [{ name: "Saif Pasha", url: "https://www.saifpasha.com" }],
+  creator: "Saif Pasha",
   manifest: "/favicon/site.webmanifest",
   icons: {
     icon: "/favicon/icon-192.png",
     apple: "/favicon/apple-touch-icon.png",
   },
-  openGraph: { ...openGraph(), url: "/" },
-  twitter: { card: "summary_large_image" },
+  // Search engines may show as much as they like, large pictures included.
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 }
 
 export const viewport: Viewport = { colorScheme: "light dark" }

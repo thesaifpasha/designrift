@@ -3,32 +3,42 @@ import { Suspense } from "react"
 
 import { Editor } from "@/components/editor/editor"
 import { describeTheme } from "@/components/editor/theme-facts"
+import { JsonLd } from "@/components/site/json-ld"
 import { toRuntimeCss } from "@/lib/engine/format"
 import { parseSpec, specToParams } from "@/lib/engine/spec"
 import { PRIMARIES } from "@/lib/engine/suggestions"
 import { createTheme } from "@/lib/engine/theme"
-import { openGraph } from "@/lib/site"
+import { pageMetadata } from "@/lib/seo/metadata"
+import { editorSchema } from "@/lib/seo/schema"
 import { DEFAULT_THEME, THEME_STYLE_ID } from "@/lib/site-theme"
 
-const metadata: Metadata = {
-  title: "Editor",
-  description:
-    "Grow one color into design tokens, see them on working apps, films and games, and take them home as a shadcn/ui theme, a palette, a LUT or JSON.",
-}
+const TITLE = "shadcn Theme Generator: Light and Dark from One Color"
+const DESCRIPTION =
+  "Grow one color into a complete shadcn/ui theme, see it on working apps, films and games, and install it with one command. Or take the colors as a palette, a LUT or JSON."
 
-/** A link to a theme brings a picture of that theme. */
+/** A link to a theme brings a picture of that theme, but it is still this page. */
 export async function generateMetadata({
   searchParams,
 }: PageProps<"/editor">): Promise<Metadata> {
   const { spec } = parseSpec(toQuery(await searchParams))
-  if (!spec) return metadata
-  return { ...metadata, openGraph: openGraph(`/og?${specToParams(spec)}`) }
+  return pageMetadata({
+    title: TITLE,
+    description: DESCRIPTION,
+    path: "/editor",
+    ...(spec && {
+      image: {
+        url: `/og?${specToParams(spec)}`,
+        alt: `A moon hangar lit in a theme grown from ${spec.color}`,
+      },
+    }),
+  })
 }
 
 /** The same for everyone, so it is ready in advance. The theme comes on top. */
 export default function EditorPage({ searchParams }: PageProps<"/editor">) {
   return (
     <>
+      <JsonLd data={editorSchema(TITLE, DESCRIPTION)} />
       <Suspense>
         <LinkedColors searchParams={searchParams} />
       </Suspense>

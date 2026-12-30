@@ -61,7 +61,7 @@ export function Editor(
         className="relative flex h-dvh flex-col overflow-hidden"
       >
         <header className="flex shrink-0 flex-wrap items-center border-b bg-card text-card-foreground lg:h-14 lg:flex-nowrap">
-          <h1 className="sr-only">Theme editor</h1>
+          <h1 className="sr-only">shadcn theme generator</h1>
           <div className="flex h-14 items-center pl-4 lg:w-80 lg:shrink-0 lg:border-r lg:pr-3 lg:pl-5">
             <EditorLogo />
             <HistoryButtons />

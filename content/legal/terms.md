@@ -1,6 +1,7 @@
 ---
 title: Terms of use
 description: What you may do with designrift and what we don't promise.
+updated: "2026-12-28"
 ---
 
 Last updated: December 28, 2026

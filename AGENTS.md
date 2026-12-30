@@ -27,6 +27,8 @@ Run lint, typecheck and tests before you finish. For one test file: `pnpm exec v
 | `app/api`, `app/r`, `app/init` | The public endpoints |
 | `app/og` | Share images. `hangar.ts` lights the moon hangar on the server, with the plates and lights of the game |
 | `app/(site)` | The website |
+| `lib/seo` | What search engines read. `metadata.ts` titles and link previews, `schema.ts` the structured data, `dates.ts` the day the words of a page last changed, for the sitemap. Change that date together with the words: `updated` in the frontmatter, or `dates.ts` for the other pages |
+| `lib/schemes.ts` | The open color schemes that have a page of their own at `/themes`. Never add a company there: a page about a brand would look like it came from them |
 | `app/docs`, `components/docs` | The docs, built with [Fumadocs](https://www.fumadocs.dev). `lib/source.ts` loads the texts, `source.config.ts` sets up Markdown and code colors |
 | `components/demos` | The screens in the editor and on the homepage, listed in `index.ts`. They all show Fernhill, a made-up shop, and share `data.json` |
 | `components/demos/game*` | The two games of the editor. `game-engine.ts` keeps the clock and the state outside of React, so both halves of a comparison show the same moment. `game-stage.tsx` puts a scene behind the HUD. Each game has its own rules, its own shapes in `-parts.tsx` and one file for each piece of its interface |

@@ -1,6 +1,7 @@
 ---
 title: Privacy
 description: No accounts, no analytics, no cookies. What stays in your browser and what our server sees.
+updated: "2026-12-28"
 ---
 
 Last updated: December 28, 2026
