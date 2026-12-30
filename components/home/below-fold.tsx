@@ -23,6 +23,10 @@ export const Interfaces = later(() =>
   import("./interfaces").then((m) => m.Interfaces)
 )
 
+export const FilmWall = later(() =>
+  import("./film-wall").then((m) => m.FilmWall)
+)
+
 export const PromptWall = later(() =>
   import("./prompts").then((m) => m.PromptWall)
 )
