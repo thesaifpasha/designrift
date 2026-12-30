@@ -1,126 +1,168 @@
 "use client"
 
-import { useState } from "react"
+import { LocateFixedIcon } from "lucide-react"
+import { memo } from "react"
 
-import { Badge } from "@/components/ui/badge"
-import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
-import type { Run } from "./agent-runs"
-import { count, money } from "./format"
+import { SaleEmail } from "./agent-email"
+import { SaleChanges, SaleNumbers } from "./agent-numbers"
+import { OrderResult } from "./agent-order"
+import { SalePage } from "./agent-page"
+import { PurchaseResult, RefundResult } from "./agent-refund"
+import { ReportResult } from "./agent-report"
+import type {
+  Block,
+  Change,
+  Cue,
+  ResultTab,
+  RunState,
+  Work,
+  WorkOf,
+} from "./agent-runs"
 
-const FILLS = [
-  "bg-chart-1",
-  "bg-chart-2",
-  "bg-chart-3",
-  "bg-chart-4",
-  "bg-chart-5",
+const TABS: { value: ResultTab; label: string }[] = [
+  { value: "page", label: "Page" },
+  { value: "email", label: "Email" },
+  { value: "numbers", label: "Numbers" },
+  { value: "changes", label: "Changes" },
 ]
 
-/** What the run is building. It fills in while the agent works. */
-export function AgentResult({ run }: { run: Run }) {
-  const [active, setActive] = useState<string | null>(null)
-  const { result, blocks, at } = run
-  const over = (id: string) => {
-    const index = blocks.findIndex((block) => block.id === id)
-    return index !== -1 && index < at
+type ResultProps = {
+  work: Work
+  blocks: Block[]
+  at: number
+  /** How many cues of the current block have come. */
+  reached: number
+  state: RunState
+  /** The tab the visitor chose. Without one, it follows the agent. */
+  tab: ResultTab | null
+  onTabChange: (tab: ResultTab | null) => void
+  onEdit: (change: Change) => void
+}
+
+/** What is finished, and where everybody is right now. */
+function readCues(blocks: Block[], at: number, reached: number) {
+  const before = blocks.slice(0, at).flatMap(({ cues }) => cues ?? [])
+  const now = blocks[at]?.cues?.slice(0, reached) ?? []
+  const all = [...before, ...now]
+  const cursors = new Map<string, Cue>()
+  const agent = all.findLast(({ who }) => who === "Agent")
+  if (agent && now.length === 0) cursors.set("Agent", agent)
+  for (const cue of now) if (cue.who) cursors.set(cue.who, cue)
+  return {
+    seen: new Set(all.map(({ part }) => part)),
+    tab: all.findLast(({ tab }) => tab)?.tab ?? "page",
+    peek: now.at(-1)?.peek,
+    cursors: [...cursors.values()],
   }
-  const ready = over(result.readyAfter)
-  const settled = over(result.doneAfter)
-  const write = result.money ? money : count
-  const total = result.rows.reduce((sum, { value }) => sum + value, 0)
-  const shown = result.rows.find(({ label }) => label === active)
+}
 
+function SaleResult({
+  sale,
+  blocks,
+  at,
+  reached,
+  state,
+  tab,
+  onTabChange,
+  onEdit,
+}: Omit<ResultProps, "work"> & { sale: WorkOf<"sale"> }) {
+  const cues = readCues(blocks, at, reached)
+  const working = state === "working"
+  // Each cursor stays on the surface its part belongs to.
+  const cursors = working ? cues.cursors : []
   return (
-    <div className="grid grid-cols-1 gap-4 p-4">
-      <section className="rounded-xl bg-primary p-4 text-primary-foreground">
-        <h3 className="text-sm font-medium">
-          {shown ? shown.label : result.title}
-        </h3>
-        <p className="mt-1 headline text-5xl leading-none tabular-nums">
-          {ready ? write(shown ? shown.value : total) : write(0)}
-        </p>
-        <p className="mt-1 text-sm">
-          {!ready ? "Working it out" : shown ? shown.detail : result.detail}
-        </p>
-        <div
-          aria-hidden
-          onPointerLeave={() => setActive(null)}
-          className="mt-4 flex h-24 items-end gap-1.5"
-        >
-          {result.rows.map(({ label, value }) => (
-            <span
-              key={label}
-              onPointerEnter={() => setActive(label)}
-              className="flex h-full flex-1 items-end"
+    <Tabs
+      value={tab ?? cues.tab}
+      onValueChange={(value) => onTabChange(value as ResultTab)}
+      className="h-full gap-3"
+    >
+      <div className="flex shrink-0 items-center gap-2">
+        <TabsList className="h-10! min-w-0 flex-1 rounded-xl bg-primary-3 p-1">
+          {TABS.map(({ value, label }) => (
+            <TabsTrigger
+              key={value}
+              value={value}
+              className="press rounded-lg px-1 text-primary-12 shadow-none! hover:bg-primary-5 hover:text-primary-12 data-[selected]:bg-primary data-[selected]:text-primary-foreground data-[selected]:hover:bg-primary-hover dark:text-primary-12 dark:hover:text-primary-12 dark:data-[selected]:border-transparent dark:data-[selected]:bg-primary dark:data-[selected]:text-primary-foreground"
             >
-              <span
-                className={cn(
-                  "w-full origin-bottom rounded-[min(var(--radius-sm),0.375rem)] transition-[scale,background-color] duration-250 ease-out motion-reduce:transition-colors",
-                  ready ? "scale-y-100" : "scale-y-5",
-                  !shown || shown.label === label
-                    ? "bg-primary-foreground"
-                    : "bg-primary-foreground/35"
-                )}
-                style={{
-                  height: `${(value / result.rows[0].value) * 100}%`,
-                }}
-              />
-            </span>
+              {label}
+            </TabsTrigger>
           ))}
-        </div>
-      </section>
-
-      <section className="rounded-xl border bg-card p-4 text-card-foreground">
-        <div aria-hidden className="flex h-2 gap-0.5">
-          {result.rows.map(({ label, value }, index) => (
-            <span
-              key={label}
-              className={cn(
-                "transition-opacity first:rounded-l-sm last:rounded-r-sm",
-                ready ? FILLS[index % FILLS.length] : "bg-muted"
-              )}
-              style={{ flexGrow: value }}
-            />
-          ))}
-        </div>
-        <ul className="mt-3 -mb-1 grid">
-          {result.rows.map(({ label, detail, value }, index) => (
-            <li key={label} className="flex h-11 items-center gap-2.5 text-sm">
-              <span
-                aria-hidden
-                className={cn(
-                  "size-2 shrink-0 rounded-full transition-colors",
-                  ready ? FILLS[index % FILLS.length] : "bg-border"
-                )}
-              />
-              {ready ? (
-                <span className="flex min-w-0 flex-1 items-center gap-2.5 transition-opacity duration-250 starting:opacity-0">
-                  <span className="min-w-0 flex-1 leading-tight">
-                    <span className="block truncate font-medium">{label}</span>
-                    <span className="block truncate text-xs text-muted-foreground">
-                      {detail}
-                    </span>
-                  </span>
-                  <Badge
-                    className={
-                      settled
-                        ? "bg-success text-success-foreground"
-                        : "bg-secondary text-secondary-foreground"
-                    }
-                  >
-                    {settled ? result.settled : result.pending}
-                  </Badge>
-                  <span className="w-14 text-right font-medium tabular-nums">
-                    {write(value)}
-                  </span>
-                </span>
-              ) : (
-                <span className="h-3 flex-1 rounded-sm bg-muted" />
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+        </TabsList>
+        {tab && working && (
+          <Button
+            className="h-10 rounded-xl bg-invert px-3 text-invert-foreground hover:bg-invert/90 active:bg-invert/80"
+            onClick={() => onTabChange(null)}
+          >
+            <LocateFixedIcon />
+            <span className="@max-md/result:sr-only">Follow</span>
+          </Button>
+        )}
+      </div>
+      <TabsContent value="page" className="min-h-0">
+        <SalePage
+          sale={sale}
+          seen={cues.seen}
+          peek={working ? cues.peek : undefined}
+          cursors={cursors}
+        />
+      </TabsContent>
+      <TabsContent value="email" className="min-h-0">
+        <SaleEmail
+          sale={sale}
+          seen={cues.seen}
+          cursors={cursors}
+          onEdit={onEdit}
+        />
+      </TabsContent>
+      <TabsContent value="numbers" className="min-h-0">
+        <SaleNumbers sale={sale} cursors={cursors} onEdit={onEdit} />
+      </TabsContent>
+      <TabsContent value="changes" className="min-h-0">
+        <SaleChanges
+          sale={sale}
+          seen={cues.seen}
+          cursors={cursors}
+          onEdit={onEdit}
+        />
+      </TabsContent>
+    </Tabs>
   )
 }
+
+function OtherResult({
+  work,
+  blocks,
+  at,
+}: Pick<ResultProps, "work" | "blocks" | "at">) {
+  switch (work.kind) {
+    case "order":
+      return <OrderResult work={work} />
+    case "refund":
+      return <RefundResult work={work} />
+    case "purchase":
+      return <PurchaseResult work={work} />
+    case "report":
+      return (
+        <ReportResult
+          work={work}
+          ready={blocks.slice(0, at).some(({ id }) => id === "sales")}
+        />
+      )
+  }
+}
+
+/** What the run is building. It takes shape while the agent works. */
+export const AgentResult = memo(function AgentResult({
+  work,
+  ...rest
+}: ResultProps) {
+  if (work.kind === "sale") return <SaleResult sale={work} {...rest} />
+  return (
+    <div className="h-full overflow-y-auto overscroll-contain">
+      <OtherResult work={work} blocks={rest.blocks} at={rest.at} />
+    </div>
+  )
+})
