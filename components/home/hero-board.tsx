@@ -38,7 +38,7 @@ const CUT = {
 }
 
 /**
- * The board of the hero: games, films, graphics or an app, in light, dark, or both
+ * The board of the hero: films, games, graphics or an app, in light, dark, or both
  * at once. A slanted cut sweeps across to change the mode, and stops halfway to
  * compare.
  *
@@ -55,7 +55,7 @@ export function HeroBoard({
   end: React.ReactNode
 }) {
   const site = useMode()
-  const [subject, setSubject] = useState<Subject>("game")
+  const [subject, setSubject] = useState<Subject>("video")
   const [choice, setChoice] = useState<{ view: View; mode: Mode; site: Mode }>()
   const [split, setSplit] = useState(50)
   /** While the cut is on screen, there are two sides, and they have to match. */
@@ -169,7 +169,7 @@ export function HeroBoard({
             subject={subject}
             onChange={turnTo}
             onApproach={() => {
-              void loadFilm()
+              void loadGame()
               void loadGraphics()
               void loadShowcase()
             }}
@@ -192,8 +192,8 @@ export function HeroBoard({
           </CutSide>
           <CutSide side={other} ref={picture} hidden={away} />
           <Suspense>
-            {subject === "game" && awake && <HeroGame sides={sides} />}
             {subject === "video" && awake && <HeroFilm sides={sides} />}
+            {subject === "game" && awake && <HeroGame sides={sides} />}
             {subject === "graphics" && <HeroGraphics sides={sides} />}
           </Suspense>
           <div

@@ -11,12 +11,12 @@ import {
 
 import type { Mode } from "@/lib/mode"
 
-export type Subject = "game" | "video" | "graphics" | "interface"
+export type Subject = "video" | "game" | "graphics" | "interface"
 export type View = Mode | "compare"
 
 const SUBJECTS = [
-  { value: "game", label: "Game", Icon: Gamepad2Icon },
   { value: "video", label: "Video", Icon: ClapperboardIcon },
+  { value: "game", label: "Game", Icon: Gamepad2Icon },
   { value: "graphics", label: "Graphics", Icon: ShapesIcon },
   { value: "interface", label: "Interface", Icon: AppWindowIcon },
 ] as const
