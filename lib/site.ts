@@ -1,7 +1,7 @@
 /** The address our texts are written with. */
 export const PUBLIC_URL = "https://www.designrift.dev"
 
-/** Where generated links point. Set NEXT_PUBLIC_SITE_URL to host a copy elsewhere. */
+/** Base URL for generated links and install commands. */
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? PUBLIC_URL
 ).replace(/\/+$/, "")

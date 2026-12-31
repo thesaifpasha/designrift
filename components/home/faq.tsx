@@ -147,8 +147,7 @@ const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
         Only the CSS variables in your global stylesheet, plus a few rules that
         color selected text and give stock buttons their hover and pressed
         states. No component is touched. Run the command with another theme and
-        the new colors replace the old ones. There is no package and nothing
-        runs in your app, so your colors stay even if you stop using designrift.
+        the new colors replace the old ones. No runtime package is required.
       </>
     ),
   },

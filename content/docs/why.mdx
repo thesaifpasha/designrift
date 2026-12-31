@@ -3,7 +3,7 @@ title: Why designrift
 description: You already have shadcn/ui and Tailwind colors. This is what's missing between them.
 icon: Lightbulb
 search: Why shadcn/ui apps look alike, and what is missing
-updated: "2026-12-30"
+updated: "2026-12-31"
 ---
 
 Tailwind gives you colors. shadcn/ui gives you places to put them. Which color goes where is still up to you, and that's the hard part.
@@ -44,9 +44,9 @@ Every pair of text and background that belongs together is measured in both mode
 
 Ask a coding agent for a design, and it has to guess dozens of values without seeing the result. That's why so much of it looks the same. We give it a short list of choices with clear names, and code does the rest. The same address always gives the same theme, so nothing depends on luck.
 
-### Your code stays yours
+### A theme is CSS
 
-A theme is CSS variables in your own stylesheet. No package, no account, nothing that runs in your app. If designrift disappeared tomorrow, your colors would stay.
+designrift writes the colors directly into your stylesheet as CSS variables. Your components use the same token names in light and dark mode. No runtime package is required.
 
 ### Color is bigger than buttons
 
