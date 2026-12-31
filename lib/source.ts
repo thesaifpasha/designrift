@@ -63,6 +63,7 @@ const legalTexts = defineCollections({
   type: "doc",
   dir: "content/legal",
   schema: datedSchema,
+  postprocess: { includeProcessedMarkdown: true },
 })
 
 /** The terms and the privacy policy. */

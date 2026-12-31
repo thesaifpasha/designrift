@@ -29,13 +29,19 @@ The skill covers the whole job. The agent works out the feel, installs the theme
 
 ## llms.txt
 
-[/llms.txt](/llms.txt) holds the same knowledge in one file, with a list of all presets. Use it with any agent that can read a URL:
+[/llms.txt](/llms.txt) is a short index with links to the guides. For an agent that can only fetch one file, [/llms-full.txt](/llms-full.txt) combines the site’s Markdown, the skill and the preset list.
 
 ```text
 Read https://www.designrift.dev/llms.txt and give this app a theme that suits what it does.
 ```
 
 For a shorter guide, start with the [Markdown overview](/index.md). Every docs page also has a Markdown version. Append `.md` to its address, as in [the API reference](/docs/api.md) or [the token list](/docs/tokens.md).
+
+An agent can also request Markdown at the regular page URL. For example:
+
+```bash
+curl -H "Accept: text/markdown" https://www.designrift.dev/docs/api
+```
 
 ## The API
 

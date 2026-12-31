@@ -11,6 +11,8 @@ Start with the [homepage in Markdown](https://www.designrift.dev/index.md). For 
 
 Append `.md` to the editor, About, docs and theme page URLs. Read [editor exports](https://www.designrift.dev/editor.md), [the API reference](https://www.designrift.dev/docs/api.md) or [the theme directory](https://www.designrift.dev/themes.md). Individual schemes include token values and install commands, for example [Dracula](https://www.designrift.dev/themes/dracula.md).
 
+Use [the agent index](https://www.designrift.dev/llms.txt) to choose a guide or [the complete text](https://www.designrift.dev/llms-full.txt) for offline use. To fetch a page with a Markdown mirror directly, send `Accept: text/markdown` to its HTML URL.
+
 Your part is taste: work out the feel, choose the parameters, install the theme, then make sure the app uses it.
 
 designrift does color and corners. When someone says "it looks generic", that is only part of the answer. Also choose a heading font that fits (shadcn's `font-heading` class reads `--font-heading`) and give the app one distinctive element, such as an unusual hero, an illustration or a pattern, colored with the theme's tokens: see [Graphics](references/graphics.md).
