@@ -156,7 +156,7 @@ export function pageSchema({
 export const homeSchema = (questions: { question: string; answer: string }[]) =>
   pageSchema({
     type: ["WebPage", "FAQPage"],
-    name: "One color in. A whole world out.",
+    name: "The coloring engine for everything you make",
     description: SITE_DESCRIPTION,
     path: "/",
     image: "/opengraph-image.jpg",

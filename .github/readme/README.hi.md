@@ -7,9 +7,9 @@
   </picture>
 </a>
 
-# एक रंग अंदर। पूरी दुनिया बाहर।
+# आप जो भी बनाएँ, उसके लिए कलर इंजन
 
-designrift एक रंग से design tokens का पूरा सेट बनाता है: ऐसे रंग जिनका एक नाम और एक काम होता है। लाइट और डार्क की गणना अलग-अलग होती है, और टेक्स्ट का कंट्रास्ट तब तक मापा और सुधारा जाता है जब तक वह आसानी से पढ़ा न जा सके। यही सेट किसी ऐप, पोस्टर, फ़िल्म या गेम में इस्तेमाल करें।
+designrift एक ब्रांड रंग को 108 design tokens में बदलता है, 54 लाइट के लिए और 54 डार्क के लिए। यह deterministic है, और इसके टेक्स्ट पेयर WCAG AA के अनुसार जाँचे गए हैं। CSS, shadcn/ui, एजेंट, SVG, शेडर और गेम के लिए।
 
 **[वेबसाइट](https://designrift.vercel.app) · [एडिटर](https://designrift.vercel.app/editor) · [गेम खेलें](https://designrift.vercel.app/editor#game) · [डॉक्स](https://designrift.vercel.app/docs)**
 

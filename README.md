@@ -7,9 +7,9 @@
   </picture>
 </a>
 
-# One color in. A whole world out.
+# The coloring engine for everything you make
 
-designrift turns one color into a full set of design tokens: colors with a name and a job. Light and dark are worked out separately, and text is measured and adjusted until people can read it. Use the set in an app, a poster, a film or a game.
+designrift expands one brand color into 108 design tokens, 54 for light and 54 for dark. It is deterministic, and its text pairs are checked for WCAG AA. For CSS, shadcn/ui, agents, SVG, shaders and games.
 
 **[Website](https://designrift.vercel.app) · [Editor](https://designrift.vercel.app/editor) · [Play the games](https://designrift.vercel.app/editor#game) · [Docs](https://designrift.vercel.app/docs)**
 

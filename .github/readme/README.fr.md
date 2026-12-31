@@ -7,9 +7,9 @@
   </picture>
 </a>
 
-# Une couleur entre. Tout un monde sort.
+# Le moteur de couleurs pour tout ce que vous créez
 
-designrift transforme une couleur en un jeu complet de design tokens : des couleurs avec un nom et un rôle. Les modes clair et sombre sont calculés séparément, et le contraste du texte est mesuré et corrigé jusqu’à ce qu’il soit lisible. Utilisez ce jeu dans une app, une affiche, un film ou un jeu vidéo.
+designrift transforme une couleur de marque en 108 design tokens, 54 pour le mode clair et 54 pour le mode sombre. Il est déterministe, et ses paires de texte sont vérifiées selon WCAG AA. Pour CSS, shadcn/ui, les agents, le SVG, les shaders et les jeux vidéo.
 
 **[Site](https://designrift.vercel.app) · [Éditeur](https://designrift.vercel.app/editor) · [Jouer aux jeux](https://designrift.vercel.app/editor#game) · [Documentation](https://designrift.vercel.app/docs)**
 

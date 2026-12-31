@@ -7,9 +7,9 @@
   </picture>
 </a>
 
-# Entra un color. Sale un mundo entero.
+# El motor de color para todo lo que creas
 
-designrift convierte un color en un conjunto completo de design tokens: colores con un nombre y una función. El modo claro y el oscuro se calculan por separado, y el contraste del texto se mide y se corrige hasta que se lee bien. Usa el conjunto en una app, un cartel, una película o un videojuego.
+designrift convierte un color de marca en 108 design tokens, 54 para el modo claro y 54 para el oscuro. Es determinista, y sus pares de texto se comprueban según WCAG AA. Para CSS, shadcn/ui, agentes, SVG, shaders y videojuegos.
 
 **[Sitio web](https://designrift.vercel.app) · [Editor](https://designrift.vercel.app/editor) · [Prueba los juegos](https://designrift.vercel.app/editor#game) · [Documentación](https://designrift.vercel.app/docs)**
 

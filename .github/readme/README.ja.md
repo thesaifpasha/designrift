@@ -7,9 +7,9 @@
   </picture>
 </a>
 
-# 1色から、世界まるごと。
+# つくるものすべてのためのカラーエンジン
 
-designrift は、1 つの色からデザイントークン一式を作ります。デザイントークンとは、名前と役割を持つ色のことです。ライトとダークは別々に計算し、文字は読みやすくなるまでコントラストを測って調整します。アプリ、ポスター、映像、ゲームで同じ一式を使えます。
+designrift は、1つのブランドカラーを108個のデザイントークンに展開します。ライト用が54個、ダーク用が54個です。結果は決定的で、文字と背景の組み合わせは WCAG AA を満たすか確認しています。CSS、shadcn/ui、エージェント、SVG、シェーダー、ゲームに使えます。
 
 **[サイト](https://designrift.vercel.app) · [エディター](https://designrift.vercel.app/editor) · [ゲームで遊ぶ](https://designrift.vercel.app/editor#game) · [ドキュメント](https://designrift.vercel.app/docs)**
 
