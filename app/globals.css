@@ -146,7 +146,7 @@
   /* Plain color changes, such as hover. */
   --default-transition-timing-function: ease;
   /* Three sizes of loud, for use with `headline`. Tighter as they grow. */
-  --text-hero: clamp(2.75rem, 13.4vw, 4rem);
+  --text-hero: clamp(2.625rem, 12.7vw, 3.8rem);
   --text-hero--line-height: 0.88;
   --text-hero--letter-spacing: -0.035em;
   --text-poster: clamp(2.75rem, 12.4vw, 4.25rem);
@@ -160,7 +160,7 @@
 /* From small tablets on, one line of them fills the window. */
 @media (width >= 40rem) {
   :root {
-    --text-hero: min(8.3vw, 9.5rem);
+    --text-hero: min(7.9vw, 9rem);
     --text-poster: min(8.4vw, 9rem);
     --text-shout: min(11.8vw, 14rem);
   }
