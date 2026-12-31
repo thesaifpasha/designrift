@@ -54,8 +54,8 @@ export function SubjectSwitch({
             onChange={() => onChange(value)}
             className="sr-only"
           />
-          <Icon className="size-4.5 max-sm:hidden lg:size-5" />
-          {label}
+          <Icon className="size-4.5 min-[24.5rem]:max-sm:hidden lg:size-5" />
+          <span className="max-[24.5rem]:sr-only">{label}</span>
         </label>
       ))}
       <div
@@ -70,8 +70,8 @@ export function SubjectSwitch({
             key={value}
             className="flex items-center justify-center gap-2 text-sm font-medium max-sm:text-xs lg:text-base"
           >
-            <Icon className="size-4.5 max-sm:hidden lg:size-5" />
-            {label}
+            <Icon className="size-4.5 min-[24.5rem]:max-sm:hidden lg:size-5" />
+            <span className="max-[24.5rem]:hidden">{label}</span>
           </span>
         ))}
       </div>

@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { useSelectedLayoutSegment } from "next/navigation"
 
 import { LogoWord } from "@/components/logo"
 import { Button } from "@/components/ui/button"
@@ -14,8 +15,9 @@ import { Glass } from "./glass"
 import { LogoButton } from "./logo-button"
 import { ModeToggle } from "./mode-toggle"
 
-/** Lies flat on the page at the top and becomes a pane of glass above it. */
+/** The homepage starts over artwork. Other pages need glass only on scroll. */
 export function SiteHeader() {
+  const home = useSelectedLayoutSegment() === null
   const floating = useOnScroll(isAwayFromTop)
 
   return (
@@ -24,7 +26,7 @@ export function SiteHeader() {
         <Glass
           className={cn(
             "-z-10 transition-[opacity,scale] duration-300 ease-out",
-            !floating && "scale-[0.985] opacity-0"
+            !home && !floating && "scale-[0.985] opacity-0"
           )}
         />
         <LogoButton onPress={applyRandomPreset} className="size-7" />

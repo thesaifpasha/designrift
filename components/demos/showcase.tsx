@@ -38,7 +38,7 @@ export function ShowcaseDemo({
       data-still={still || undefined}
       className="@container h-full w-full overflow-hidden bg-background text-foreground"
     >
-      <div className="h-full overflow-y-auto">
+      <div className="h-full overflow-y-auto pt-[var(--hero-inset,0px)] pb-[var(--dock,0px)]">
         <h2 className="sr-only">Fernhill at a glance</h2>
         {/* While the page is still arriving, a phone would show the calendar, and
             then push it down for the agent. So everything but the first tile waits
