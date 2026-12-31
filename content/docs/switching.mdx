@@ -3,13 +3,13 @@ title: Switching themes
 description: "Put several themes into one shadcn/ui app and let people change them while it runs, with our picker or your own control."
 icon: Repeat
 search: Several color themes in one shadcn/ui app
-updated: "2026-12-30"
+updated: "2026-12-31"
 ---
 
 An app can ship several themes and let people choose. One command adds the themes and a small picker:
 
 ```bash
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/switcher.json?themes=stripe,claude,0e7490&radius=0.5"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/switcher.json?themes=stripe,claude,0e7490&radius=0.5"
 ```
 
 `themes` takes 2 to 8 [presets](/docs/agents#presets) or hex colors. Choose ones that differ in hue, not only in shade. `radius` gives all of them the same corners, so the layout stays calm when the color changes. Here is the idea, applied to this website:

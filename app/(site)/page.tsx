@@ -59,7 +59,8 @@ function deal<T>(items: T[], rows: number): T[][] {
 }
 
 export const metadata = pageMetadata({
-  title: "designrift: Turn One Color into a Full Set of Design Tokens",
+  title: "designrift: Design Token Generator for AI Agents",
+  markdown: "/index.md",
   description: SITE_DESCRIPTION,
   path: "/",
 })
@@ -91,13 +92,12 @@ export default function HomePage() {
         <div className="flex flex-col items-center px-5 text-center">
           <h1 className="headline text-hero">
             <span className="block">The coloring engine</span>{" "}
-            <span className="block">for everything you make.</span>
+            <span className="block">for AI agents.</span>
           </h1>
           <p className="mt-7 max-w-[58rem] text-lg text-balance text-muted-foreground sm:mt-8 sm:text-xl">
-            designrift expands one brand color into 108 design tokens, 54 for
-            light and 54 for dark. It is deterministic, and its text pairs are
-            checked for WCAG AA. For CSS, shadcn/ui, agents, SVG, shaders and
-            games.
+            Give your agent one brand color. One URL returns 54 semantic design
+            tokens in light and dark, with text contrast checked against WCAG
+            AA. Use JSON for graphics, film and games, or CSS for apps.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <KeyLink href="/editor">Open the editor</KeyLink>
@@ -173,8 +173,18 @@ export default function HomePage() {
         className="py-28 below-fold-[117rem] sm:py-40 lg:below-fold-[96rem]"
       >
         <Heading
-          title="Give your agent a vibe"
-          text="On its own, an agent guesses dozens of hex codes without seeing the result. With our guide it needs one sentence from you: it picks a few colors and installs a theme whose text is already measured."
+          title="Give your agent a mood"
+          text={
+            <>
+              Ask for a late-night jazz club or a sunny record shop. Your agent
+              picks a starting color. designrift calculates the rest, from the
+              play button to the album covers.{" "}
+              <Link href="/docs/agents" className="text-foreground underline">
+                Read the agent guide
+              </Link>
+              .
+            </>
+          }
         />
         <AgentStage />
         <div className="mx-auto mt-16 grid max-w-7xl gap-x-16 gap-y-6 px-5 sm:mt-20 sm:px-8 lg:grid-cols-[2fr_3fr]">

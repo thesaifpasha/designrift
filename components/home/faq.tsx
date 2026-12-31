@@ -11,6 +11,18 @@ import { REPO } from "@/lib/site"
 
 const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
   {
+    question: "How can my AI agent use designrift?",
+    answer: (
+      <>
+        Ask it to read <a href="/llms.txt">the agent guide</a> and give it a
+        brand color or a mood. One API request returns light and dark colors,
+        contrast results and a shadcn/ui install command. Your agent can also
+        fetch CSS for a website or JSON for graphics, film and games. No API key
+        or account is required. <Link href="/docs/agents">See examples</Link>.
+      </>
+    ),
+  },
+  {
     question: "What is a design token?",
     answer: (
       <>
@@ -38,13 +50,13 @@ const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
     question: "How does it work, technically?",
     answer: (
       <>
-        designrift is a deterministic token generator. It grows your color into
-        12 steps with the math of Radix Colors, once for light and once for
-        dark, and maps them to 108 semantic tokens: 54 for each mode, for
-        surfaces, borders, hover and pressed states, charts and status colors.
-        Every listed text pair is measured and adjusted until it reaches WCAG
-        AA. The result comes as OKLCH variables in CSS, a shadcn/ui registry
-        file or JSON, and the same address always gives the same tokens.{" "}
+        designrift is a deterministic coloring engine and token generator. The
+        same URL always returns the same values. It builds separate 12-step
+        Radix color scales for light and dark, then assigns each of 54 semantic
+        tokens a value in each mode. That gives you 108 values for surfaces,
+        text, borders, button states, charts and status colors. It checks each
+        listed text and background pair against the WCAG AA contrast threshold
+        of 4.5:1 and adjusts colors as needed.{" "}
         <Link prefetch href="/docs/colors">
           See how the colors are made
         </Link>

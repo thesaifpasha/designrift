@@ -3,7 +3,7 @@ title: Quick start
 description: "Give a new or existing shadcn/ui app its own colors in a minute: with a coding agent, with one command or as a CSS file."
 icon: Rocket
 search: Add a theme to shadcn/ui with one command
-updated: "2026-12-30"
+updated: "2026-12-31"
 ---
 
 designrift is a coloring engine. It turns one color into design tokens, which are colors with a name and a job. This page puts them into an app that uses shadcn/ui. For illustrations, film or a game, go to [Graphics, film and games](/docs/graphics). You get every surface, border, hover and pressed state, chart and status color, and text that passes WCAG AA. It is free, and there is no account and no key. Wondering what's wrong with the colors you have? Read [why it exists](/docs/why).
@@ -25,7 +25,7 @@ Give this app a warm, golden theme. It's a shop for honey.
 The agent picks the parameters, installs the theme and replaces colors that would ignore it. If you don't want to install a skill, paste this instead:
 
 ```text
-Read https://designrift.vercel.app/llms.txt and give this app a theme that suits what it does.
+Read https://www.designrift.dev/llms.txt and give this app a theme that suits what it does.
 ```
 
 ## By hand
@@ -33,13 +33,13 @@ Read https://designrift.vercel.app/llms.txt and give this app a theme that suits
 If your project already uses shadcn/ui, run one command. This one installs the preset named after Linear, a muted indigo on cool grays:
 
 ```bash
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/linear.json"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/linear.json"
 ```
 
 For your own color, use the longer form. The [editor](/editor) lets you choose by eye and gives you the finished command:
 
 ```bash
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/theme.json?color=d99a00&tint=full&radius=0.75"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/theme.json?color=d99a00&tint=full&radius=0.75"
 ```
 
 Both change the theme in your global stylesheet and leave your components alone.
@@ -49,7 +49,7 @@ Both change the theme in your global stylesheet and leave your components alone.
 If you don't want your stylesheet edited, keep the theme in a file of its own. Save it next to your global stylesheet, for example in `app`:
 
 ```bash
-curl "https://designrift.vercel.app/api/theme.css?preset=stripe" -o app/designrift.css
+curl "https://www.designrift.dev/api/theme.css?preset=stripe" -o app/designrift.css
 ```
 
 Then add this line to the global stylesheet, below the other imports:
@@ -67,7 +67,7 @@ The file wins over every other theme. Before you install one with the command, o
 This creates a project with the theme already in it:
 
 ```bash
-npx shadcn@latest init --name my-app --template next --preset "https://designrift.vercel.app/init?color=d99a00&tint=full&radius=0.75"
+npx shadcn@latest init --name my-app --template next --preset "https://www.designrift.dev/init?color=d99a00&tint=full&radius=0.75"
 ```
 
 ## The three settings that matter

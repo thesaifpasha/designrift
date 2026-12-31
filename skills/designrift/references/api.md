@@ -13,7 +13,7 @@ All endpoints answer `GET` requests, need no key and allow requests from any web
 | `/r/switcher.json` | A theme switcher with several themes                                           |
 | `/init`            | A project setup for `npx shadcn init`                                          |
 
-The base URL is `https://designrift.vercel.app`.
+The base URL is `https://www.designrift.dev`.
 
 ## Theme parameters
 
@@ -40,7 +40,7 @@ Write colors as hex without the `#`, such as `d4a017`. Any other CSS color works
 ## GET /api/theme
 
 ```bash
-curl "https://designrift.vercel.app/api/theme?color=3b82f6&format=hex"
+curl "https://www.designrift.dev/api/theme?color=3b82f6&format=hex"
 ```
 
 ```json
@@ -49,8 +49,8 @@ curl "https://designrift.vercel.app/api/theme?color=3b82f6&format=hex"
   "spec": { "color": "#3b82f6", "tint": "soft", "radius": 0.625 },
   "install": "npx shadcn@latest add ...",
   "create": "npx shadcn@latest init ...",
-  "css": "https://designrift.vercel.app/api/theme.css?color=3b82f6",
-  "editor": "https://designrift.vercel.app/editor?color=3b82f6",
+  "css": "https://www.designrift.dev/api/theme.css?color=3b82f6",
+  "editor": "https://www.designrift.dev/editor?color=3b82f6",
   "contrast": { "minimum": 4.52, "passesAA": true },
   "adjustments": [
     {
@@ -70,7 +70,7 @@ The example is shortened. `light` and `dark` hold every token. `adjustments` has
 ## GET /api/theme.css
 
 ```bash
-curl "https://designrift.vercel.app/api/theme.css?preset=stripe&radius=0"
+curl "https://www.designrift.dev/api/theme.css?preset=stripe&radius=0"
 ```
 
 Save it as `designrift.css` next to the global stylesheet and import it there. The file holds the light and dark colors, and for Tailwind v4 a class for every token and the rules for hovered and pressed buttons and selected text. With `format=hsl` it holds only the colors.
@@ -80,7 +80,7 @@ Its selectors are doubled, `:root:root` and `.dark.dark`, so it overrides the th
 ## GET /api/presets
 
 ```bash
-curl "https://designrift.vercel.app/api/presets?q=coffee"
+curl "https://www.designrift.dev/api/presets?q=coffee"
 ```
 
 | Parameter | Values    | What it does                                           |
@@ -94,14 +94,14 @@ A search returns `slug`, `name`, `description`, `tags`, `spec` and `install` for
 ## GET /r/theme.json
 
 ```bash
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/theme.json?color=d4a017&tint=full"
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/linear.json"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/theme.json?color=d4a017&tint=full"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/linear.json"
 ```
 
 ## GET /r/switcher.json
 
 ```bash
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/switcher.json?themes=stripe,claude,0e7490&radius=0.5"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/switcher.json?themes=stripe,claude,0e7490&radius=0.5"
 ```
 
 | Parameter | Values                                            | What it does                                                       |
@@ -112,7 +112,7 @@ npx shadcn@latest add --yes "https://designrift.vercel.app/r/switcher.json?theme
 ## GET /init
 
 ```bash
-npx shadcn@latest init --name my-app --template next --preset "https://designrift.vercel.app/init?color=d4a017"
+npx shadcn@latest init --name my-app --template next --preset "https://www.designrift.dev/init?color=d4a017"
 ```
 
 It also passes shadcn's own settings through: `base`, `style`, `template`, `baseColor`, `theme`, `iconLibrary`, `font`, `fontHeading`, `chartColor`, `menuColor`, `menuAccent`, `rtl` and `pointer`. The theme's colors win over `baseColor`, `theme` and `chartColor`.
@@ -129,7 +129,7 @@ It also passes shadcn's own settings through: `base`, `style`, `template`, `base
 ```json
 {
   "error": "\"tint\" must be one of none, soft, rich, full.",
-  "docs": "https://designrift.vercel.app/llms.txt"
+  "docs": "https://www.designrift.dev/llms.txt"
 }
 ```
 

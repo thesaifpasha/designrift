@@ -18,7 +18,7 @@ const DOCS = ["content/docs", "skills/designrift/references"].flatMap(
 )
 
 const THEME_URL =
-  /designrift\.vercel\.app\/(?:api\/theme(?:\.css)?|r\/theme\.json|init|editor)\?([^\s"`]+)/g
+  /https:\/\/[^/\s]+\/(?:api\/theme(?:\.css)?|r\/theme\.json|init|editor)\?([^\s"`]+)/g
 
 describe("translations of the README", () => {
   const folder = ".github/readme"

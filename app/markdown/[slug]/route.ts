@@ -22,6 +22,7 @@ export async function GET(
       ...cacheable(),
       "Content-Type": "text/markdown; charset=utf-8",
       // Search engines should list the page itself, not its Markdown.
+      "X-Robots-Tag": "noindex",
       Link: `<${SITE_URL}${page.url}>; rel="canonical"`,
     },
   })

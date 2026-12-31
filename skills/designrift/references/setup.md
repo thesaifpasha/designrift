@@ -5,7 +5,7 @@ The `add` command needs shadcn/ui on Tailwind v4 and edits the global stylesheet
 A theme can also stay in a file of its own. Your stylesheet gets one new line, and removing that line brings the old look back. Save the file next to the global stylesheet, for example in `app`:
 
 ```bash
-curl "https://designrift.vercel.app/api/theme.css?color=3b82f6&tint=soft&radius=0.5" -o app/designrift.css
+curl "https://www.designrift.dev/api/theme.css?color=3b82f6&tint=soft&radius=0.5" -o app/designrift.css
 ```
 
 Then import it in the global stylesheet, below the other imports:
@@ -35,7 +35,7 @@ body {
 Don't use the `add` command. Use the theme file with `format=hsl`, which is what v3 expects:
 
 ```bash
-curl "https://designrift.vercel.app/api/theme.css?color=3b82f6&tint=soft&radius=0.5&format=hsl" -o app/designrift.css
+curl "https://www.designrift.dev/api/theme.css?color=3b82f6&tint=soft&radius=0.5&format=hsl" -o app/designrift.css
 ```
 
 Import it at the very top of the global stylesheet. CSS ignores an import that comes after other rules, and here those start with `@tailwind base`:
@@ -89,5 +89,5 @@ Laravel creates the project itself, with shadcn/ui on Radix. Then install the th
 ```bash
 laravel new my-app --react
 cd my-app
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/theme.json?color=3b82f6&tint=soft&radius=0.5"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/theme.json?color=3b82f6&tint=soft&radius=0.5"
 ```

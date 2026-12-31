@@ -4,7 +4,7 @@ import { OG_SIZE, SITE_NAME } from "@/lib/site"
 
 const HOME_IMAGE = {
   url: "/opengraph-image.jpg",
-  alt: "The coloring engine for everything you make. A shooter on the moon, an anime girl, an oil painting and a shop dashboard, all in the same colors.",
+  alt: "The coloring engine for AI agents. A shooter on the moon, an anime girl, an oil painting and a shop dashboard, all in the same colors.",
 }
 
 /** What search engines, link previews and agents learn about a page. */

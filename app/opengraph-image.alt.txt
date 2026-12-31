@@ -1,1 +1,1 @@
-The coloring engine for everything you make. A shooter on the moon, an anime girl, an oil painting and a shop dashboard, all in the same colors.
+The coloring engine for AI agents. A shooter on the moon, an anime girl, an oil painting and a shop dashboard, all in the same colors.
