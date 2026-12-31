@@ -35,7 +35,7 @@ Run lint, typecheck and tests before you finish. For one test file: `pnpm exec v
 | `components/graphics` | Pictures in theme colors. `film/reels.ts` lists the films, one folder for each technique, and a film draws any moment of itself from a time and a palette. `plates.tsx` prints artworks through CSS masks. `scenes` holds the places of the games: Blender rendered each of them once for every group of lights, in gray, and a shader gives every light a color of the theme. `film/girl.json` was traced from a 3D figure, and nobody edits it by hand. `lib/artwork.ts` and `lib/recolor.ts` put files of visitors into a theme |
 | `.github/readme` | The translations of the README and its pictures. When the README changes, change them too. A test compares the commands |
 | `scripts/scenes` | How the places of the games were built in Blender. The site doesn't need it |
-| `skills/designrift` | The agent skill. `/llms.txt`, `/docs/setup`, `/docs/api`, `/docs/tokens` and `/docs/graphics` are built from the same files |
+| `skills/designrift` | The agent skill and the sources of `/docs/setup`, `/docs/api`, `/docs/tokens` and `/docs/graphics`. `/llms.txt` indexes the guides. `scripts/generate-llms.ts` assembles `/llms-full.txt` from the Markdown mirrors, legal pages, skill and presets |
 | `content` | Docs and legal pages as Markdown. Each file in `content/docs` is a page, and `meta.json` puts them in order |
 
 ## Rules for code

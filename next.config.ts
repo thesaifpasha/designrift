@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Read while building, and once a month after that.
   outputFileTracingIncludes: {
-    "/llms.txt": ["./skills/**/*.md"],
+    "/llms-full.txt": ["./skills/designrift/SKILL.md"],
     "/og": [
       "./components/graphics/scenes/hangar/*.avif",
       "./fonts/*.ttf",
@@ -54,6 +54,28 @@ const nextConfig: NextConfig = {
   // The headline font never changes under its name, so browsers can keep it.
   async headers() {
     return [
+      {
+        // Match the public request before Proxy rewrites. The HTML URL must
+        // never get noindex, even when an agent asks it for Markdown.
+        source: "/:path*.md",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      ...["/markdown/:slug", "/themes.md/:slug"].map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
+      ...[
+        "/",
+        "/about",
+        "/editor",
+        "/themes",
+        "/themes/:slug",
+        "/docs",
+        "/docs/:slug",
+      ].map((source) => ({
+        source,
+        headers: [{ key: "Vary", value: "Accept" }],
+      })),
       {
         source: "/fonts/:file",
         headers: [

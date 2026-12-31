@@ -137,7 +137,7 @@ The first start downloads Clash Grotesk, the font of the headlines, from [Fontsh
 | `app/docs`                               | The docs, built with [Fumadocs](https://www.fumadocs.dev)              |
 | `components/demos`                       | The demo screens of the editor and the homepage                        |
 | `components/graphics`                    | Drawings, artworks, film and the places of the games, in theme colors  |
-| `skills/designrift`                      | The agent skill, also the source of `/llms.txt`                        |
+| `skills/designrift`                      | The agent skill, included in `/llms-full.txt`                          |
 | `content`                                | Docs and legal pages                                                   |
 
 [AGENTS.md](AGENTS.md) has the rules for contributing, for people and agents alike.

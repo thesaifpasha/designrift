@@ -55,6 +55,7 @@ export default function RootLayout({
       className={cn(fontSans.variable, fontMono.variable, "antialiased")}
     >
       <head>
+        <link rel="describedby" href="/llms.txt" />
         <link
           rel="preload"
           href="/fonts/clash-grotesk.woff2"
