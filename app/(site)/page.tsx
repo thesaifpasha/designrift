@@ -88,16 +88,16 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={homeSchema(FAQ_FACTS)} />
-      <section className="pt-12 sm:pt-12">
+      <section className="pt-14 sm:pt-20">
         <div className="flex flex-col items-center px-5 text-center">
           <h1 className="headline text-hero">
             <span className="block">The coloring engine</span>{" "}
             <span className="block">for AI agents.</span>
           </h1>
-          <p className="mt-7 max-w-[58rem] text-xl text-balance text-muted-foreground sm:mt-8 sm:text-[1.375rem]">
+          <p className="mt-8 max-w-[58rem] text-xl text-balance text-muted-foreground sm:mt-9 sm:text-[1.375rem]">
             {SITE_DESCRIPTION}
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4 sm:mt-10">
             <KeyLink href="/editor">Open the editor</KeyLink>
             <CopyButton
               variant="outline"
@@ -108,7 +108,7 @@ export default function HomePage() {
             </CopyButton>
           </div>
         </div>
-        <div id="popular-presets" className="mt-12 sm:mt-14">
+        <div id="popular-presets" className="mt-14 sm:mt-16">
           <Activity>
             <PresetRows rows={deal(popular, 2)} />
           </Activity>
