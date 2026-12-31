@@ -1,4 +1,8 @@
-import { cacheable, publicGet } from "@/lib/api"
+import { FAQ_FACTS } from "@/components/home/faq"
+import { publicGet } from "@/lib/api"
+import { installCommand } from "@/lib/commands"
+import { markdown } from "@/lib/markdown"
+import { PROMPTS } from "@/lib/prompts"
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site"
 
 const overview = `# designrift: The coloring engine for AI agents
@@ -15,25 +19,48 @@ Replace 635bff with a six-digit hex color without the #. No account or API key i
 
 The JSON response also includes the shadcn/ui install command, adjustments and contrast results. WCAG AA checks cover the listed text and background pairs, not arbitrary combinations.
 
+## One color, many uses
+
+Each 12-step scale has jobs for surfaces, borders, solid fills and text. Use names like \`primary\` instead of hard-coded colors. The same tokens can color a dashboard, an illustration, a film or the lighting in a game.
+
+- [Video](${SITE_URL}/editor#video)
+- [Games](${SITE_URL}/editor#game)
+- [Graphics](${SITE_URL}/editor#graphics)
+- [Apps](${SITE_URL}/editor#dashboard)
+
+## Give your agent a mood
+
+${PROMPTS.slice(0, 4)
+  .map(
+    ([prompt, slug]) =>
+      `- ${prompt} [Preview ${slug}](${SITE_URL}/editor?preset=${slug})`
+  )
+  .join("\n")}
+
+To install the designrift preset in an existing shadcn/ui project:
+
+\`\`\`bash
+${installCommand("", "designrift")}
+\`\`\`
+
+## It started with a JSON file
+
+Saif Pasha used design tokens to rebrand 200 screens in about two hours. [Read how that led to designrift](${SITE_URL}/about.md).
+
 ## Guides
 
+- [Editor and exports](${SITE_URL}/editor.md)
+- [Color schemes and install commands](${SITE_URL}/themes.md)
 - [Choose colors from a brief](${SITE_URL}/docs/agents.md)
 - [API parameters and examples](${SITE_URL}/docs/api.md)
 - [Token names and roles](${SITE_URL}/docs/tokens.md)
 - [Graphics, film and games](${SITE_URL}/docs/graphics.md)
 - [Contrast checks](${SITE_URL}/docs/contrast.md)
 - [Complete agent guide and presets](${SITE_URL}/llms.txt)
+
+## Questions
+
+${FAQ_FACTS.map(({ question, answer }) => `### ${question}\n\n${answer}`).join("\n\n")}
 `
 
-export const GET = publicGet(
-  [],
-  async () =>
-    new Response(overview, {
-      headers: {
-        ...cacheable(),
-        "Content-Type": "text/markdown; charset=utf-8",
-        "X-Robots-Tag": "noindex",
-        Link: `<${SITE_URL}/>; rel="canonical"`,
-      },
-    })
-)
+export const GET = publicGet([], async () => markdown("/", overview))

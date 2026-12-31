@@ -7,7 +7,9 @@ description: Creates and installs a complete light and dark color theme for shad
 
 designrift is a deterministic coloring engine for AI agents. One brand color gives you 54 semantic design tokens in two modes, light and dark. Every listed text pair meets WCAG AA contrast. No account or key is required.
 
-For a quick start, read [the Markdown overview](https://www.designrift.dev/index.md). Each docs page also has a `.md` mirror, such as [the API reference](https://www.designrift.dev/docs/api.md). For a new project, choose the format it already uses: shadcn/ui, CSS variables or JSON for graphics, film and games.
+Start with the [homepage in Markdown](https://www.designrift.dev/index.md). For a new project, choose the format it already uses: shadcn/ui, CSS variables or JSON for graphics, film and games.
+
+Append `.md` to the editor, About, docs and theme page URLs. Read [editor exports](https://www.designrift.dev/editor.md), [the API reference](https://www.designrift.dev/docs/api.md) or [the theme directory](https://www.designrift.dev/themes.md). Individual schemes include token values and install commands, for example [Dracula](https://www.designrift.dev/themes/dracula.md).
 
 Your part is taste: work out the feel, choose the parameters, install the theme, then make sure the app uses it.
 

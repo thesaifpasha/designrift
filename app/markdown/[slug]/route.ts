@@ -1,5 +1,4 @@
-import { cacheable } from "@/lib/api"
-import { SITE_URL } from "@/lib/site"
+import { markdown } from "@/lib/markdown"
 import { readMarkdown, source } from "@/lib/source"
 
 export function generateStaticParams() {
@@ -17,13 +16,5 @@ export async function GET(
   const { slug } = await params
   const page = source.getPage(slug === "index" ? [] : [slug])
   if (!page) return new Response("Not found", { status: 404 })
-  return new Response(await readMarkdown(page), {
-    headers: {
-      ...cacheable(),
-      "Content-Type": "text/markdown; charset=utf-8",
-      // Search engines should list the page itself, not its Markdown.
-      "X-Robots-Tag": "noindex",
-      Link: `<${SITE_URL}${page.url}>; rel="canonical"`,
-    },
-  })
+  return markdown(page.url, await readMarkdown(page))
 }

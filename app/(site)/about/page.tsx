@@ -18,6 +18,7 @@ const page = {
   description:
     "designrift began as a small JSON file of design tokens for Figma. How tokens rebranded 200 screens in about two hours, why color matters, and why it is free.",
   path: "/about",
+  markdown: "/about.md",
   image: {
     url: "/og/about.jpg",
     alt: "It started with a JSON file. A wall of small app screens, one half in green and the other in yellow and blue.",
