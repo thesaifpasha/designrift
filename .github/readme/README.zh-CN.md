@@ -9,7 +9,7 @@
 
 # 一种颜色，一个世界。
 
-designrift 是一个色彩引擎。它从一种颜色出发，生成一整套设计令牌（design tokens）：每种颜色都有名字和用途，并分别为浅色和深色模式调校。令牌不在乎自己给什么上色。同一套令牌，可以用在应用、海报、影片，也可以用在游戏里。
+designrift 把一种颜色变成一整套设计令牌，也就是有名字、有用途的颜色。浅色和深色分别计算，文字的对比度会经过测量和调整，直到清晰易读。同一套令牌可以用在应用、海报、影片或游戏里。
 
 **[网站](https://designrift.vercel.app) · [编辑器](https://designrift.vercel.app/editor) · [试玩游戏](https://designrift.vercel.app/editor#game) · [文档](https://designrift.vercel.app/docs)**
 

@@ -94,11 +94,11 @@ export default function HomePage() {
             <span className="block">A whole world out.</span>
           </h1>
           <p className="mt-7 max-w-[58rem] text-lg text-balance text-muted-foreground sm:mt-8 sm:text-xl">
-            designrift is a coloring engine. It grows one color into a full set
-            of design tokens: colors with a name and a job, tuned for light and
-            dark. A token doesn&rsquo;t care what it paints. Give the same set
-            to an app, a poster, a film or the game below, then change your one
-            color and watch all of them follow.
+            designrift turns one color into a full set of design tokens: colors
+            with a name and a job. Light and dark are worked out separately, and
+            text is measured and adjusted until people can read it. Use the set
+            in an app, a poster, a film or a game. Change your one color, and
+            all of them follow.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <KeyLink href="/editor">Open the editor</KeyLink>
@@ -175,7 +175,7 @@ export default function HomePage() {
       >
         <Heading
           title="Give your agent a vibe"
-          text="Say how your app should feel. Your agent reads our guide, picks a few colors and installs the theme. Same app, same code, one sentence later."
+          text="On its own, an agent guesses dozens of hex codes without seeing the result. With our guide it needs one sentence from you: it picks a few colors and installs a theme whose text is already measured."
         />
         <AgentStage />
         <div className="mx-auto mt-16 grid max-w-7xl gap-x-16 gap-y-6 px-5 sm:mt-20 sm:px-8 lg:grid-cols-[2fr_3fr]">

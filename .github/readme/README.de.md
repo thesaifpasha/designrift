@@ -9,7 +9,7 @@
 
 # Eine Farbe rein. Eine ganze Welt raus.
 
-designrift ist eine Farb-Engine. Aus einer einzigen Farbe macht sie einen kompletten Satz Design-Tokens: Farben mit einem Namen und einer Aufgabe, abgestimmt für hell und dunkel. Einem Token ist egal, was er färbt. Gib denselben Satz einer App, einem Plakat, einem Film oder einem Spiel.
+designrift macht aus einer Farbe einen kompletten Satz Design-Tokens: Farben mit einem Namen und einer Aufgabe. Hell und dunkel werden getrennt berechnet, und der Kontrast von Text wird gemessen und angepasst, bis man ihn gut lesen kann. Nutze den Satz in einer App, einem Plakat, einem Film oder einem Spiel.
 
 **[Website](https://designrift.vercel.app) · [Editor](https://designrift.vercel.app/editor) · [Spiele ausprobieren](https://designrift.vercel.app/editor#game) · [Dokumentation](https://designrift.vercel.app/docs)**
 

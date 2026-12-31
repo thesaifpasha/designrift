@@ -8,7 +8,7 @@ import { SCHEMES } from "@/lib/schemes"
  * Docs and legal texts carry theirs as `updated` in the frontmatter.
  */
 const PAGES: Record<string, string> = {
-  "/": "2026-12-30",
+  "/": "2026-12-31",
   "/editor": "2026-12-30",
   "/themes": "2026-12-30",
   "/about": "2026-12-30",

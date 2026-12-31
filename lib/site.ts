@@ -14,4 +14,4 @@ export const REPO = "thesaifpasha/designrift"
 export const OG_SIZE = { width: 1200, height: 630 }
 
 export const SITE_DESCRIPTION =
-  "One color in, a whole world out. designrift grows one color into design tokens for apps, graphics, film and games, in light and dark. Free, open source and made for coding agents."
+  "designrift turns one color into a full set of design tokens for apps, graphics, film and games. Light and dark, with readable text. Free and open source."

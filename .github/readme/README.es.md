@@ -9,7 +9,7 @@
 
 # Entra un color. Sale un mundo entero.
 
-designrift es un motor de color. Convierte un solo color en un juego completo de design tokens: colores con nombre y función, afinados para el modo claro y el oscuro. A un token le da igual lo que pinta. Usa el mismo juego en una app, un cartel, una película o un videojuego.
+designrift convierte un color en un conjunto completo de design tokens: colores con un nombre y una función. El modo claro y el oscuro se calculan por separado, y el contraste del texto se mide y se corrige hasta que se lee bien. Usa el conjunto en una app, un cartel, una película o un videojuego.
 
 **[Sitio web](https://designrift.vercel.app) · [Editor](https://designrift.vercel.app/editor) · [Prueba los juegos](https://designrift.vercel.app/editor#game) · [Documentación](https://designrift.vercel.app/docs)**
 

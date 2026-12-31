@@ -9,7 +9,7 @@
 
 # Une couleur entre. Tout un monde sort.
 
-designrift est un moteur de couleurs. À partir d’une seule couleur, il crée un jeu complet de design tokens : des couleurs avec un nom et un rôle, réglées pour le mode clair et le mode sombre. Peu importe à un token ce qu’il peint. Donnez le même jeu à une app, une affiche, un film ou un jeu vidéo.
+designrift transforme une couleur en un jeu complet de design tokens : des couleurs avec un nom et un rôle. Les modes clair et sombre sont calculés séparément, et le contraste du texte est mesuré et corrigé jusqu’à ce qu’il soit lisible. Utilisez ce jeu dans une app, une affiche, un film ou un jeu vidéo.
 
 **[Site](https://designrift.vercel.app) · [Éditeur](https://designrift.vercel.app/editor) · [Jouer aux jeux](https://designrift.vercel.app/editor#game) · [Documentation](https://designrift.vercel.app/docs)**
 
