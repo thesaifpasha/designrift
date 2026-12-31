@@ -25,6 +25,7 @@ export async function generateMetadata({
     title: TITLE,
     description: DESCRIPTION,
     path: "/editor",
+    markdown: "/editor.md",
     ...(spec && {
       image: {
         url: `/og?${specToParams(spec)}`,

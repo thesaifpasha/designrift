@@ -13,6 +13,7 @@ const page = {
   title: "Dracula, Nord, Gruvbox and More for shadcn/ui",
   description: `${SCHEMES.length} color schemes from code editors as complete shadcn/ui themes in light and dark. Each one installs with a single command.`,
   path: "/themes",
+  markdown: "/themes.md",
 }
 
 export const metadata = pageMetadata(page)

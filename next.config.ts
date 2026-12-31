@@ -70,6 +70,7 @@ const nextConfig: NextConfig = {
       // Every docs page is also plain Markdown, for agents: /docs/tokens.md
       { source: "/docs.md", destination: "/markdown/index" },
       { source: "/docs/:slug([\\w-]+).md", destination: "/markdown/:slug" },
+      { source: "/themes/:slug([\\w-]+).md", destination: "/themes.md/:slug" },
       ...(process.env.NODE_ENV === "production" ? MISSING_PAGES : []),
     ]
   },

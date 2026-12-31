@@ -39,6 +39,7 @@ const factsOf = ({ slug, name, description }: SchemePreset) => ({
   title: `${name} Theme for shadcn/ui, Light and Dark`,
   description: `${description} The ${name} color scheme as a complete shadcn/ui theme in light and dark. One command installs it.`,
   path: `/themes/${slug}`,
+  markdown: `/themes/${slug}.md`,
   image: {
     url: `/og?preset=${slug}`,
     alt: `A moon hangar lit in the colors of ${name}, by day and at night`,
