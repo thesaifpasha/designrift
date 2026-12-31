@@ -352,7 +352,7 @@ function FileContents() {
       <pre
         tabIndex={0}
         aria-label="Theme file"
-        className="h-48 scrollbar-thin overflow-auto rounded-lg border bg-card p-4 font-mono text-xs leading-relaxed text-card-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring"
+        className="h-48 overflow-auto rounded-lg border bg-card p-4 font-mono text-xs leading-relaxed text-card-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring"
       >
         {css}
       </pre>

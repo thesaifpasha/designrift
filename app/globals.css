@@ -201,6 +201,38 @@
       color: var(--primary);
     }
   }
+  @media (forced-colors: none) {
+    /* Non-auto standard properties override the thumb's pressed state in Chromium. */
+    @supports selector(::-webkit-scrollbar) {
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track,
+      ::-webkit-scrollbar-corner {
+        background: var(--muted);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--primary-text);
+        border-radius: var(--radius);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-12);
+      }
+      ::-webkit-scrollbar-thumb:active {
+        background: var(--primary-active);
+      }
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+      }
+      html,
+      [data-mode] {
+        scrollbar-color: var(--primary-text) var(--muted);
+      }
+    }
+  }
   html {
     @apply font-sans;
     /* Links to a section stop below the floating header. */

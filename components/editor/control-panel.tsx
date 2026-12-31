@@ -95,10 +95,7 @@ function ScrollArea({
       onScroll={({ currentTarget }) => {
         if (shown) place.current = currentTarget.scrollTop
       }}
-      className={cn(
-        "relative min-h-0 flex-1 scrollbar-thin overflow-y-auto",
-        className
-      )}
+      className={cn("relative min-h-0 flex-1 overflow-y-auto", className)}
     >
       {children}
     </div>

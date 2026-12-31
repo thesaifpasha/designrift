@@ -2,59 +2,39 @@
 
 import { ArrowRightIcon } from "lucide-react"
 import Link from "next/link"
-import { useEffect, useRef } from "react"
 
-import { GraphicsDemo } from "@/components/demos/graphics"
+import { Hills } from "@/components/graphics/hills"
+import { Earthrise, Zodiac } from "@/components/graphics/plates"
+import { Poster } from "@/components/graphics/prints"
 import { Button } from "@/components/ui/button"
 
 import { CutSide, type Side } from "./cut-side"
 
-/** The wall of graphics, once for each side of the cut. */
+/** The homepage shows one composition. The full gallery lives in the editor. */
 export default function HeroGraphics({ sides }: { sides: Side[] }) {
-  const first = useRef<HTMLDivElement>(null)
-
-  // What moves by itself has to be at the same place on both sides.
-  useEffect(() => {
-    const animations = first.current!.parentElement!.getAnimations({
-      subtree: true,
-    })
-    for (const animation of animations) {
-      if (animation instanceof CSSAnimation) animation.startTime = 0
-    }
-  }, [sides.length])
-
   return sides.map((side) => (
-    <CutSide
-      key={side.id}
-      side={side}
-      ref={side.id === "chosen" ? first : undefined}
-    >
-      <GraphicsDemo yours={<YoursNext />} />
+    <CutSide key={side.id} side={side}>
+      <div className="grid size-full grid-cols-2 grid-rows-[3fr_2fr] gap-2 bg-background px-2 pt-[calc(var(--hero-inset)+0.5rem)] pb-[calc(var(--dock)+0.5rem)] text-foreground *:overflow-clip *:rounded-xl *:border sm:grid-cols-4 sm:grid-rows-2 sm:gap-3 sm:px-4">
+        <div className="col-span-2 sm:row-span-2">
+          <Zodiac />
+        </div>
+        <div className="relative col-span-2">
+          <Hills />
+          <Button
+            className="absolute right-2 bottom-2"
+            render={<Link href="/editor#graphics" />}
+          >
+            Try your file
+            <ArrowRightIcon data-icon="inline-end" />
+          </Button>
+        </div>
+        <div className="max-sm:hidden">
+          <Earthrise className="mask-[center_36%]" />
+        </div>
+        <div className="max-sm:hidden">
+          <Poster />
+        </div>
+      </div>
     </CutSide>
   ))
-}
-
-function YoursNext() {
-  return (
-    <div className="flex size-full flex-col justify-between gap-4 bg-primary p-5 text-primary-foreground">
-      <p className="headline text-5xl leading-[0.95]">
-        Yours
-        <br />
-        next
-      </p>
-      <div className="grid gap-3 text-sm">
-        <p>
-          Drop a photo, an SVG or a Lottie file in the editor. It gets the
-          colors of your theme.
-        </p>
-        <Button
-          className="w-fit bg-primary-foreground text-(--primary) hover:bg-primary-foreground/90 active:bg-primary-foreground/80"
-          render={<Link href="/editor#graphics" />}
-        >
-          Try your file
-          <ArrowRightIcon data-icon="inline-end" />
-        </Button>
-      </div>
-    </div>
-  )
 }
