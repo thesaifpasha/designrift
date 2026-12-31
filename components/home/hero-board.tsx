@@ -11,6 +11,7 @@ import {
 import { flushSync } from "react-dom"
 
 import { CutHandle } from "@/components/cut-handle"
+import { Glass } from "@/components/site/glass"
 import { useMode, type Mode } from "@/lib/mode"
 import { whenIdle } from "@/lib/when-idle"
 
@@ -67,6 +68,7 @@ export function HeroBoard({
   }
   const view = choice?.view ?? site
 
+  const [controls, setControls] = useState<HTMLDivElement | null>(null)
   const frame = useRef<HTMLDivElement>(null)
   const board = useRef<HTMLDivElement>(null)
   const picture = useRef<HTMLDivElement>(null)
@@ -158,10 +160,12 @@ export function HeroBoard({
   return (
     <section
       aria-label="What a theme can color"
-      className="mx-auto max-w-[104rem] sm:px-5"
+      className="relative grid min-h-80 min-w-0 [--dock:4.5rem] sm:[--dock:5rem] lg:[--dock:5.5rem]"
     >
-      <div className="overflow-hidden border-y bg-card text-card-foreground sm:rounded-2xl sm:border">
-        <div className="grid grid-cols-[1fr_auto] items-center gap-2 border-b p-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-4">
+      <div className="absolute inset-x-2 bottom-3 z-20 mx-auto max-w-[77.5rem] rounded-2xl p-1.5 text-popover-foreground sm:inset-x-5 sm:bottom-4 sm:p-2">
+        <Glass className="-z-10" />
+        <div ref={setControls} />
+        <div className="grid grid-cols-[1fr_auto] items-center gap-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-4">
           <div className="flex min-w-0 items-center gap-2.5 px-3 max-sm:hidden">
             {start}
           </div>
@@ -179,42 +183,46 @@ export function HeroBoard({
             <div className="max-xl:hidden">{end}</div>
           </div>
         </div>
-        <div
-          ref={frame}
-          onTransitionEnd={arrive}
-          onTransitionCancel={arrive}
-          className="cut-frame h-[40rem] bg-muted lg:h-[54rem]"
-        >
-          {/* Not in an Activity of its own: React would have to wake all of it
+      </div>
+      <div
+        ref={frame}
+        onTransitionEnd={arrive}
+        onTransitionCancel={arrive}
+        className="cut-frame bg-muted"
+      >
+        {/* Not in an Activity of its own: React would have to wake all of it
               in one go as soon as the mode is known. */}
-          <CutSide side={one} ref={board} hidden={away}>
-            {Showcase && <Showcase still={cutting || away} />}
-          </CutSide>
-          <CutSide side={other} ref={picture} hidden={away} />
-          <Suspense>
-            {subject === "video" && awake && <HeroFilm sides={sides} />}
-            {subject === "game" && awake && <HeroGame sides={sides} />}
-            {subject === "graphics" && <HeroGraphics sides={sides} />}
-          </Suspense>
-          <div
-            style={{ "--cut": cut } as React.CSSProperties}
-            className="cut-track pointer-events-none absolute inset-0 z-10"
-          >
-            <CutHandle
-              shown={view === "compare"}
-              split={split}
-              onMove={(percent) => {
-                // Follows the pointer without waiting for React.
-                const at = Math.min(97, Math.max(3, percent))
-                for (const part of frame.current!
-                  .children as Iterable<HTMLElement>) {
-                  part.style.setProperty("--cut", `${at}%`)
-                }
-                return at
-              }}
-              onSettle={setSplit}
-            />
-          </div>
+        <CutSide side={one} ref={board} hidden={away}>
+          {Showcase && <Showcase still={cutting || away} />}
+        </CutSide>
+        <CutSide side={other} ref={picture} hidden={away} />
+        <Suspense>
+          {subject === "video" && awake && controls && (
+            <HeroFilm sides={sides} controls={controls} />
+          )}
+          {subject === "game" && awake && controls && (
+            <HeroGame sides={sides} controls={controls} />
+          )}
+          {subject === "graphics" && <HeroGraphics sides={sides} />}
+        </Suspense>
+        <div
+          style={{ "--cut": cut } as React.CSSProperties}
+          className="cut-track pointer-events-none absolute inset-0 z-10"
+        >
+          <CutHandle
+            shown={view === "compare"}
+            split={split}
+            onMove={(percent) => {
+              // Follows the pointer without waiting for React.
+              const at = Math.min(97, Math.max(3, percent))
+              for (const part of frame.current!
+                .children as Iterable<HTMLElement>) {
+                part.style.setProperty("--cut", `${at}%`)
+              }
+              return at
+            }}
+            onSettle={setSplit}
+          />
         </div>
       </div>
     </section>

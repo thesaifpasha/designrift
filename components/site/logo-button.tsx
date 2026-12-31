@@ -1,6 +1,7 @@
 "use client"
 
-import { useId, useRef } from "react"
+import { ShuffleIcon } from "lucide-react"
+import { useId, useRef, useState } from "react"
 
 import { LOGO_SHAPES, LogoGradient } from "@/components/logo"
 import { originOf, type Origin } from "@/lib/theme-store"
@@ -29,6 +30,7 @@ export function LogoButton({
   const halfCircle = useRef<SVGPathElement>(null)
   const halfDot = useRef<SVGPathElement>(null)
   const gradient = useId()
+  const [discovered, setDiscovered] = useState(false)
 
   const whirl = () => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -78,11 +80,13 @@ export function LogoButton({
       type="button"
       aria-label="Try a random theme"
       onClick={({ currentTarget }) => {
+        setDiscovered(true)
         onPress(originOf(currentTarget))
         whirl()
       }}
       className={cn(
         "group/logo relative shrink-0 rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring",
+        !discovered && "hint-shuffle",
         className
       )}
     >
@@ -135,9 +139,10 @@ export function LogoButton({
       {/* Plain CSS. The real tooltips would add 45 KB to every page. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute top-full left-0 z-50 mt-2 w-max origin-top-left scale-97 rounded-sm bg-invert px-2 py-1 text-xs font-medium text-invert-foreground opacity-0 transition-[scale,opacity] duration-100 ease-out group-hover/logo:scale-100 group-hover/logo:opacity-100 group-hover/logo:delay-500 group-hover/logo:duration-150 group-focus-visible/logo:scale-100 group-focus-visible/logo:opacity-100 group-active/logo:opacity-0 motion-reduce:scale-100 pointer-coarse:hidden"
+        className="pointer-events-none absolute top-full -left-1 z-50 mt-5 flex w-max origin-top-left items-center gap-1.5 rounded-md bg-invert px-2.5 py-1.5 text-xs font-medium text-invert-foreground opacity-0 transition-opacity duration-150 ease-out group-hover/logo:opacity-100 group-focus-visible/logo:opacity-100 group-active/logo:opacity-0 before:absolute before:-top-1 before:left-3.5 before:size-2 before:rotate-45 before:bg-invert motion-reduce:transition-none"
       >
-        Try a random theme
+        <ShuffleIcon className="size-3.5" />
+        Shuffle colors
       </span>
     </button>
   )

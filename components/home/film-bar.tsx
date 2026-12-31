@@ -27,7 +27,7 @@ export function FilmBar({ films }: { films: AllFilms }) {
   )
 
   return (
-    <div className="absolute inset-x-2 bottom-2 z-20 mx-auto flex max-w-4xl items-center gap-x-2 rounded-xl border bg-popover p-1.5 text-popover-foreground max-md:flex-wrap sm:inset-x-4 sm:bottom-4">
+    <div className="mx-auto mb-1 flex max-w-5xl items-center gap-x-2">
       <div role="group" aria-label="Playback" className="flex shrink-0">
         <Control
           label="Previous film"
@@ -45,11 +45,11 @@ export function FilmBar({ films }: { films: AllFilms }) {
           onPress={() => turnTo(index + 1)}
         />
       </div>
-      <p className="min-w-0 flex-1 truncate text-sm font-medium md:hidden">
+      <p className="max-w-[28%] truncate text-xs font-medium md:hidden">
         {name}
         <span className="ml-2 font-normal text-muted-foreground">{credit}</span>
       </p>
-      <fieldset className="flex min-w-0 max-md:w-full md:flex-1">
+      <fieldset className="flex min-w-0 flex-1">
         <legend className="sr-only">Film</legend>
         {REELS.map(({ slug, name }, place) => (
           <label
@@ -70,7 +70,7 @@ export function FilmBar({ films }: { films: AllFilms }) {
             </span>
             <span
               aria-hidden
-              className="absolute inset-x-1 bottom-1 h-1 overflow-hidden rounded-full bg-border"
+              className="absolute inset-x-0.5 bottom-2.5 h-1 overflow-hidden rounded-full bg-border md:inset-x-1 md:bottom-1"
             >
               {place === index && (
                 <span

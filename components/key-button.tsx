@@ -23,15 +23,17 @@ const key =
 export function KeyLink({
   href,
   children,
+  className,
 }: {
   href: string
   children: React.ReactNode
+  className?: string
 }) {
   return (
     <Link
       href={href}
       onPointerMove={catchLight}
-      className={cn(key, "h-13 gap-2.5 px-7 text-base")}
+      className={cn(key, "h-13 gap-2.5 px-7 text-base", className)}
     >
       {children}
       <ArrowRightIcon aria-hidden className="size-5" strokeWidth={2.25} />

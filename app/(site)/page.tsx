@@ -36,6 +36,9 @@ import { SITE_DESCRIPTION } from "@/lib/site"
 import { createSwatch } from "@/lib/swatch"
 import { cn } from "@/lib/utils"
 
+const sectionTitle =
+  "headline text-poster [--text-poster:calc(var(--text-hero)*0.9)]"
+
 /** As different from each other as themes get, to put on below the films. */
 const LOOKS = [
   "designrift",
@@ -88,32 +91,8 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={homeSchema(FAQ_FACTS)} />
-      <section className="pt-14 sm:pt-20">
-        <div className="flex flex-col items-center px-5 text-center">
-          <h1 className="headline text-hero">
-            <span className="block">The coloring engine</span>{" "}
-            <span className="block">for AI agents.</span>
-          </h1>
-          <p className="mt-8 max-w-[58rem] text-xl text-balance text-muted-foreground sm:mt-9 sm:text-[1.375rem]">
-            {SITE_DESCRIPTION}
-          </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4 sm:mt-10">
-            <KeyLink href="/editor">Open the editor</KeyLink>
-            <CopyButton
-              variant="outline"
-              className="h-13 px-6 text-base has-data-[icon=inline-start]:pl-5"
-              value={agentPrompt()}
-            >
-              Copy prompt for your agent
-            </CopyButton>
-          </div>
-        </div>
-        <div id="popular-presets" className="mt-14 sm:mt-16">
-          <Activity>
-            <PresetRows rows={deal(popular, 2)} />
-          </Activity>
-        </div>
-        <div className="mt-7 sm:mt-8">
+      <section>
+        <div className="-mt-16 grid min-h-svh grid-rows-[1fr_auto] [--hero-inset:4rem]">
           <Activity>
             <HeroBoard
               start={
@@ -134,6 +113,35 @@ export default function HomePage() {
               }
             />
           </Activity>
+          <div id="popular-presets" className="min-w-0 pt-3 pb-2 sm:pt-5">
+            <Activity>
+              <PresetRows rows={deal(popular, 2)} />
+            </Activity>
+          </div>
+        </div>
+        <div className="mt-12 flex flex-col items-center px-5 text-center sm:mt-16">
+          <h1 className="headline text-hero">
+            <span className="block">The coloring engine</span>{" "}
+            <span className="block">for AI agents.</span>
+          </h1>
+          <p className="mt-8 max-w-[62rem] text-[1.375rem] leading-snug text-balance text-muted-foreground sm:mt-9 sm:text-2xl lg:text-[1.75rem]">
+            {SITE_DESCRIPTION}
+          </p>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4 sm:mt-10">
+            <KeyLink
+              href="/editor"
+              className="h-14 text-lg sm:h-16 sm:px-9 sm:text-xl"
+            >
+              Open the editor
+            </KeyLink>
+            <CopyButton
+              variant="outline"
+              className="h-14 px-5 text-lg has-data-[icon=inline-start]:pl-4 max-[23rem]:text-base sm:h-16 sm:px-8 sm:text-xl sm:has-data-[icon=inline-start]:pl-7"
+              value={agentPrompt()}
+            >
+              Copy prompt for your agent
+            </CopyButton>
+          </div>
         </div>
       </section>
 
@@ -213,7 +221,7 @@ export default function HomePage() {
         className="py-28 below-fold-[20rem] sm:py-40 lg:below-fold-[25.5rem]"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <h2 className="max-w-[12ch] headline text-poster">
+          <h2 className={cn(sectionTitle, "max-w-[12ch]")}>
             It started with a JSON file
           </h2>
           <div className="mt-6 sm:mt-10 lg:ml-[50%]">
@@ -239,7 +247,7 @@ export default function HomePage() {
         id="questions"
         className="mx-auto max-w-7xl space-y-12 px-5 py-28 below-fold-[68rem] sm:space-y-16 sm:px-8 sm:py-40 lg:below-fold-[65rem]"
       >
-        <h2 className="headline text-poster">Questions</h2>
+        <h2 className={sectionTitle}>Questions</h2>
         <div className="lg:ml-[25%]">
           <WakeWhenNear>
             <Faq />
@@ -277,7 +285,7 @@ function Section({
 function Heading({ title, text }: { title: string; text: React.ReactNode }) {
   return (
     <div className="mx-auto mb-14 max-w-7xl px-5 sm:mb-20 sm:px-8">
-      <h2 className="headline text-poster">{title}</h2>
+      <h2 className={sectionTitle}>{title}</h2>
       <p className="mt-6 text-lg text-pretty text-muted-foreground sm:mt-10 sm:text-xl lg:ml-[50%]">
         {text}
       </p>

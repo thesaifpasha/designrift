@@ -73,37 +73,39 @@ export function Hud({ state }: { state: State }) {
       <Visor />
       <Marks state={state} />
       <Sights state={state} />
-      <Top state={state} />
-      <div className="absolute top-3 left-3 origin-top-left [transform:perspective(50rem)_rotateY(10deg)] @max-2xl/stage:top-14 @max-2xl/stage:left-2 @7xl/stage:scale-115">
-        <Squad state={state} />
-      </div>
-      <div className="absolute top-3 right-3 flex origin-right [transform:perspective(50rem)_rotateY(-10deg)] flex-col items-end gap-1.5 @max-2xl/stage:top-14 @max-2xl/stage:right-2">
-        <div className="@max-2xl/stage:hidden">
-          <Radar state={state} />
+      <div className="absolute inset-x-0 top-[var(--hero-inset,0px)] bottom-[var(--hud-bottom,0px)]">
+        <Top state={state} />
+        <div className="absolute top-3 left-3 origin-top-left [transform:perspective(50rem)_rotateY(10deg)] @max-2xl/stage:top-14 @max-2xl/stage:left-2 @7xl/stage:scale-115">
+          <Squad state={state} />
         </div>
-        <Feed lines={state.feed} />
+        <div className="absolute top-3 right-3 flex origin-right [transform:perspective(50rem)_rotateY(-10deg)] flex-col items-end gap-1.5 @max-2xl/stage:top-14 @max-2xl/stage:right-2">
+          <div className="@max-2xl/stage:hidden">
+            <Radar state={state} />
+          </div>
+          <Feed lines={state.feed} />
+        </div>
+        <div className="absolute bottom-3 left-3 flex origin-left [transform:perspective(50rem)_rotateY(8deg)] items-end gap-2 @max-2xl/stage:bottom-2 @max-2xl/stage:left-2 @max-2xl/stage:flex-col-reverse @max-2xl/stage:items-start">
+          <Vitals state={state} />
+          <Abilities state={state} />
+        </div>
+        <div className="absolute right-3 bottom-3 origin-bottom-right [transform:perspective(50rem)_rotateY(-8deg)] @max-2xl/stage:right-2 @max-2xl/stage:bottom-2 @7xl/stage:scale-120">
+          <Weapon state={state} />
+        </div>
+        {state.isAuto && (
+          <Plate
+            glass
+            cut="both"
+            size={8}
+            className="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-1 whitespace-nowrap @max-2xl/stage:bottom-40"
+          >
+            <Caption className="text-foreground">
+              <span className="motion-reduce:hidden">Plays itself. </span>
+              <span className="pointer-coarse:hidden">Click</span>
+              <span className="not-pointer-coarse:hidden">Tap</span> to play
+            </Caption>
+          </Plate>
+        )}
       </div>
-      <div className="absolute bottom-3 left-3 flex origin-left [transform:perspective(50rem)_rotateY(8deg)] items-end gap-2 @max-2xl/stage:bottom-2 @max-2xl/stage:left-2 @max-2xl/stage:flex-col-reverse @max-2xl/stage:items-start">
-        <Vitals state={state} />
-        <Abilities state={state} />
-      </div>
-      <div className="absolute right-3 bottom-3 origin-bottom-right [transform:perspective(50rem)_rotateY(-8deg)] @max-2xl/stage:right-2 @max-2xl/stage:bottom-2 @7xl/stage:scale-120">
-        <Weapon state={state} />
-      </div>
-      {state.isAuto && (
-        <Plate
-          glass
-          cut="both"
-          size={8}
-          className="absolute bottom-3 left-1/2 -translate-x-1/2 px-4 py-1 whitespace-nowrap @max-2xl/stage:bottom-40"
-        >
-          <Caption className="text-foreground">
-            <span className="motion-reduce:hidden">Plays itself. </span>
-            <span className="pointer-coarse:hidden">Click</span>
-            <span className="not-pointer-coarse:hidden">Tap</span> to play
-          </Caption>
-        </Plate>
-      )}
     </div>
   )
 }

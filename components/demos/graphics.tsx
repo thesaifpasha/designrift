@@ -109,7 +109,7 @@ export function GraphicsDemo({
 }) {
   return (
     <div className="@container h-full w-full overflow-hidden bg-background text-foreground">
-      <div className="h-full overflow-y-auto">
+      <div className="h-full overflow-y-auto pt-[var(--hero-inset,0px)] pb-[var(--dock,0px)]">
         <h2 className="sr-only">Graphics in the colors of the theme</h2>
         <div className="grid min-h-full grid-flow-dense auto-rows-[minmax(5.5rem,1fr)] gap-3 p-3 @md:grid-cols-2 @2xl:grid-cols-3 @5xl:grid-cols-4 @min-[85rem]:grid-cols-6">
           {PIECES.map(({ name, Piece, size }) => (

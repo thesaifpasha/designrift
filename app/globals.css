@@ -535,6 +535,48 @@
   }
 }
 
+/* Reuse the logo's pressed and hover poses for a quick spring before the hint. */
+@media (prefers-reduced-motion: no-preference) {
+  .hint-shuffle:not(:hover, :focus-visible, :active) {
+    & > svg path {
+      animation: shuffle-spring 12s ease-out infinite;
+    }
+
+    & > span {
+      animation: shuffle-hint 12s ease-out infinite;
+    }
+  }
+}
+
+@keyframes shuffle-spring {
+  81%,
+  87.5% {
+    translate: none;
+  }
+  82%,
+  86% {
+    translate: var(--tight);
+  }
+  84% {
+    translate: var(--apart);
+  }
+}
+
+@keyframes shuffle-hint {
+  0%,
+  83%,
+  98%,
+  100% {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.9);
+  }
+  84.5%,
+  96.5% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Points down, then rests for a moment. */
 @keyframes nudge {
   0%,

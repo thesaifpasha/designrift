@@ -1,12 +1,20 @@
 "use client"
 
+import { createPortal } from "react-dom"
+
 import { FilmScreen, useAllFilms } from "@/components/graphics/film/screen"
 
 import { CutSide, type Side } from "./cut-side"
 import { FilmBar } from "./film-bar"
 
 /** The films on both sides of the cut, always at the same moment. */
-export default function HeroFilm({ sides }: { sides: Side[] }) {
+export default function HeroFilm({
+  sides,
+  controls,
+}: {
+  sides: Side[]
+  controls: HTMLDivElement
+}) {
   const films = useAllFilms()
 
   return (
@@ -16,7 +24,7 @@ export default function HeroFilm({ sides }: { sides: Side[] }) {
           <FilmScreen projector={films.projector} className="size-full" />
         </CutSide>
       ))}
-      <FilmBar films={films} />
+      {createPortal(<FilmBar films={films} />, controls)}
     </>
   )
 }

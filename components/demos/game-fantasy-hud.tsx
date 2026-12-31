@@ -48,7 +48,9 @@ function Pool({ of }: { of: "health" | "mana" }) {
  */
 export function Hud() {
   return (
-    <div className={`${SKIN} absolute inset-0 text-foreground`}>
+    <div
+      className={`${SKIN} absolute inset-x-0 top-[var(--hero-inset,0px)] bottom-[var(--hud-bottom,0px)] text-foreground`}
+    >
       <Floats />
       <Moment />
       <BossPlate className="absolute top-2 left-1/2 w-[calc(100cqw-1rem)] -translate-x-1/2 @4xl/stage:top-3 @4xl/stage:w-[min(32rem,calc(100cqw-29rem))]" />
