@@ -94,10 +94,8 @@ export default function HomePage() {
             <span className="block">The coloring engine</span>{" "}
             <span className="block">for AI agents.</span>
           </h1>
-          <p className="mt-7 max-w-[58rem] text-lg text-balance text-muted-foreground sm:mt-8 sm:text-xl">
-            Give your agent one brand color. One URL returns 54 semantic design
-            tokens in light and dark, with text contrast checked against WCAG
-            AA. Use JSON for graphics, film and games, or CSS for apps.
+          <p className="mt-7 max-w-[58rem] text-xl text-balance text-muted-foreground sm:mt-8 sm:text-[1.375rem]">
+            {SITE_DESCRIPTION}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <KeyLink href="/editor">Open the editor</KeyLink>
