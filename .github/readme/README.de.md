@@ -105,12 +105,12 @@ Von Stripe, Linear und Spotify bis Dracula, Nord und Game Boy. Die Namen sagen, 
 - **Hell und dunkel sind zwei Sätze.** Jeder ist für sich abgestimmt und nicht einfach umgedreht.
 - **Man kann es lesen.** Jedes Paar aus Text und Hintergrund erfüllt WCAG AA. Die Tests prüfen das über den ganzen Farbraum.
 - **Mathematik statt Zufall.** Dieselbe Adresse liefert immer dieselben Farben, ohne KI dazwischen.
-- **Du hängst von nichts ab.** Du bekommst einfache Werte. Lösch uns, und deine Farben bleiben.
+- **Kein zusätzliches Paket zur Laufzeit.** Nutze die Farben direkt als CSS-Variablen oder JSON-Werte.
 
-Die [Dokumentation](https://www.designrift.dev/docs) ist auf Englisch. Wie du designrift startest, selbst hostest oder verbesserst, steht im [englischen README](../../README.md#run-it-yourself).
+Die [Dokumentation](https://www.designrift.dev/docs) ist auf Englisch.
 
 ## Lizenz
 
-Nutz es, ändere es, verkauf es. Einzige Bedingung: Kopien des Codes behalten den Hinweis mit dem Namen Saif Pasha. Das ist die [MIT-Lizenz](../../LICENSE). Themes, die du damit machst, gehören dir.
+Der Code steht unter der [MIT-Lizenz](../../LICENSE). Kopien des Codes oder wesentlicher Teile davon müssen den Urheberrechtshinweis von Saif Pasha und den Lizenztext enthalten. Die Themes, die du erstellst, gehören dir.
 
 Gemacht von [Saif Pasha](https://saifpasha.com).

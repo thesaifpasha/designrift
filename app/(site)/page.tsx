@@ -218,9 +218,9 @@ export default function HomePage() {
           </h2>
           <div className="mt-6 sm:mt-10 lg:ml-[50%]">
             <p className="text-lg text-pretty text-muted-foreground sm:text-xl">
-              Saif Pasha, who makes designrift, once rebranded the design of an
-              app with two hundred screens in about two hours. Design tokens
-              made that possible, and designrift grew out of them.
+              Saif Pasha once rebranded a 200-screen app in about two hours. The
+              design tokens that made it possible became the starting point for
+              designrift.
             </p>
             <Button
               variant="secondary"

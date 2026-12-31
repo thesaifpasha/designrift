@@ -79,12 +79,12 @@ const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
     ),
   },
   {
-    question: "Who makes designrift?",
+    question: "Who created designrift?",
     answer: (
       <>
-        Saif Pasha, a product designer. It began as a small file of design
-        tokens for his own work in Figma. The same way of working once let him
-        rebrand two hundred screens in about two hours.{" "}
+        Product designer Saif Pasha created designrift. It started as a small
+        JSON file of design tokens he used in Figma. Those tokens helped him
+        rebrand 200 screens in about two hours.{" "}
         <Link href="/about">Read the story</Link>.
       </>
     ),
@@ -94,9 +94,8 @@ const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
     answer: (
       <>
         Yes. No account, no key, no paid plan. The code is{" "}
-        <a href={`https://github.com/${REPO}`}>open source under MIT</a>, so you
-        can also host it yourself. The public address allows 60 requests a
-        minute per visitor, which keeps it free for everyone.
+        <a href={`https://github.com/${REPO}`}>open source under MIT</a>. The
+        API allows 60 requests per minute per IP address.
       </>
     ),
   },

@@ -105,12 +105,12 @@ curl "https://www.designrift.dev/api/theme?color=d99a00&format=hex&scales=1"
 - **浅色和深色是两套。** 各自单独调校，而不是简单反转。
 - **看得清。** 每一组文字和背景都符合 WCAG AA，测试覆盖整个色彩范围。
 - **靠计算，不靠运气。** 同一个地址永远返回同样的颜色，中间没有 AI。
-- **没有依赖。** 你拿到的只是普通的数值。删掉 designrift，颜色依然在。
+- **无需额外的运行时依赖。** 直接将颜色用作 CSS 变量或 JSON 值。
 
-[文档](https://www.designrift.dev/docs)为英文。本地运行、自行托管和参与开发的方法，请看[英文版 README](../../README.md#run-it-yourself)。
+[文档](https://www.designrift.dev/docs)为英文。
 
 ## 许可证
 
-可以使用、修改，也可以出售。唯一的条件是：代码副本要保留带有 Saif Pasha 名字的声明，详见 [MIT 许可证](../../LICENSE)。你做出的主题归你所有。
+代码采用 [MIT 许可证](../../LICENSE)。代码或其重要部分的副本须保留 Saif Pasha 的版权声明和许可证全文。你创建的主题归你所有。
 
 作者：[Saif Pasha](https://saifpasha.com)
