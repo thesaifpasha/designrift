@@ -105,12 +105,12 @@ De Stripe, Linear e Spotify a Dracula, Nord e Game Boy. Os nomes dizem qual esti
 - **Claro e escuro são dois conjuntos.** Cada um é ajustado por conta própria, em vez de invertido.
 - **Dá para ler.** Cada par de texto e fundo atende à WCAG AA. Os testes verificam isso em toda a gama de cores.
 - **É matemática, não sorte.** O mesmo endereço sempre dá as mesmas cores, sem IA no meio.
-- **Você não depende de nada.** Você recebe valores simples. Apague a gente e suas cores ficam.
+- **Sem pacotes em tempo de execução.** Use as cores diretamente como variáveis CSS ou valores JSON.
 
-A [documentação](https://www.designrift.dev/docs) está em inglês. Como rodar, hospedar ou melhorar o designrift está no [README em inglês](../../README.md#run-it-yourself).
+A [documentação](https://www.designrift.dev/docs) está em inglês.
 
 ## Licença
 
-Use, mude, venda. A única condição é que cópias do código mantenham o aviso com o nome de Saif Pasha: é a [licença MIT](../../LICENSE). Os temas que você criar são seus.
+O código está sob a [licença MIT](../../LICENSE). Mantenha o aviso de direitos autorais de Saif Pasha e o texto da licença nas cópias do código ou de partes substanciais dele. Os temas que você criar são seus.
 
 Feito por [Saif Pasha](https://saifpasha.com).

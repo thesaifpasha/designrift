@@ -25,11 +25,8 @@ describe("translations of the README", () => {
   const translations = readdirSync(folder).filter((file) =>
     file.endsWith(".md")
   )
-  /** Up to where contributors read on, which stays in English. */
   const codeOf = (text: string) =>
-    [
-      ...text.split("## Run it yourself")[0].matchAll(/```bash\n([^`]*)```/g),
-    ].map(([, code]) => code)
+    [...text.matchAll(/```bash\n([^`]*)```/g)].map(([, code]) => code)
 
   it.each(translations)("%s shows the same commands", async (file) => {
     const [original, translation] = await Promise.all(
