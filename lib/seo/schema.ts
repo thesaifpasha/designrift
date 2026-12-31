@@ -53,7 +53,7 @@ const SITE_NODES: Node[] = [
       "shadcn/ui themes with one install command",
       "Palette files for Aseprite, Krita, GIMP and Inkscape",
       "LUTs for DaVinci Resolve, Premiere Pro and OBS",
-      "Every pair of text and background meets WCAG AA",
+      "WCAG AA contrast checks for the listed text and background pairs",
       "A skill and an API for coding agents",
     ],
     screenshot: `${SITE_URL}/opengraph-image.jpg`,
@@ -156,7 +156,7 @@ export function pageSchema({
 export const homeSchema = (questions: { question: string; answer: string }[]) =>
   pageSchema({
     type: ["WebPage", "FAQPage"],
-    name: "The coloring engine for everything you make",
+    name: "The coloring engine for AI agents.",
     description: SITE_DESCRIPTION,
     path: "/",
     image: "/opengraph-image.jpg",

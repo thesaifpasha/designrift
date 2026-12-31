@@ -1,14 +1,14 @@
-Anything that draws can wear the theme, because a theme is a set of design tokens: colors with a name and a job. Illustrations, maps, charts, photos, 3D scenes and film then change with it, and switch between light and dark on their own. The technique doesn't matter: the [Video tab](https://designrift.vercel.app/editor#video) of the editor shows one theme as oil paint, pixel art, wool and real footage, and the [Game tab](https://designrift.vercel.app/editor#game) turns it into two games.
+Anything that draws can wear the theme, because a theme is a set of design tokens: colors with a name and a job. Illustrations, maps, charts, photos, 3D scenes and film then change with it, and switch between light and dark on their own. The technique doesn't matter: the [Video tab](https://www.designrift.dev/editor#video) of the editor shows one theme as oil paint, pixel art, wool and real footage, and the [Game tab](https://www.designrift.dev/editor#game) turns it into two games.
 
 ## Where the colors come from
 
 On a web page, the tokens are CSS variables. Everything else reads them as JSON. `light` and `dark` hold every token as hex, and `scales` the numbered steps:
 
 ```bash
-curl "https://designrift.vercel.app/api/theme?color=db0761&format=hex&scales=1"
+curl "https://www.designrift.dev/api/theme?color=db0761&format=hex&scales=1"
 ```
 
-The [editor](https://designrift.vercel.app/editor) also saves them as a palette file for Aseprite, Krita, GIMP and Inkscape, and as a LUT that grades footage in DaVinci Resolve, Premiere Pro or OBS. Both are behind **Use these colors**.
+The [editor](https://www.designrift.dev/editor) also saves them as a palette file for Aseprite, Krita, GIMP and Inkscape, and as a LUT that grades footage in DaVinci Resolve, Premiere Pro or OBS. Both are behind **Use these colors**.
 
 ## Which color for what
 
@@ -42,7 +42,7 @@ Put the SVG into the page itself, because an `<img>` can't see the variables of 
 3. White becomes `var(--background)` and black becomes `var(--foreground)`. Grays are mixes of the two.
 4. Look at it in both modes.
 
-The [Graphics tab](https://designrift.vercel.app/editor#graphics) of the editor does all of this in the browser: drop a photo, an SVG or a Lottie file, copy the result. Leave flags and other brands' logos alone, and photos that have to show the real colors, such as product photos.
+The [Graphics tab](https://www.designrift.dev/editor#graphics) of the editor does all of this in the browser: drop a photo, an SVG or a Lottie file, copy the result. Leave flags and other brands' logos alone, and photos that have to show the real colors, such as product photos.
 
 ### Day and night
 
@@ -121,7 +121,7 @@ new MutationObserver(() => {
 })
 ```
 
-`class` changes with the mode and `data-theme` with the [theme switcher](https://designrift.vercel.app/docs/switching). A library that only takes hex colors needs a theme with `format=hex`.
+`class` changes with the mode and `data-theme` with the [theme switcher](https://www.designrift.dev/docs/switching). A library that only takes hex colors needs a theme with `format=hex`.
 
 ### Film and 3D
 

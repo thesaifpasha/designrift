@@ -1,5 +1,5 @@
 /** The address our texts are written with. */
-export const PUBLIC_URL = "https://designrift.vercel.app"
+export const PUBLIC_URL = "https://www.designrift.dev"
 
 /** Where generated links point. Set NEXT_PUBLIC_SITE_URL to host a copy elsewhere. */
 export const SITE_URL = (
@@ -14,4 +14,4 @@ export const REPO = "thesaifpasha/designrift"
 export const OG_SIZE = { width: 1200, height: 630 }
 
 export const SITE_DESCRIPTION =
-  "designrift turns one color into 108 design tokens for apps, graphics, film and games. Light and dark, checked for WCAG AA. Free and open source."
+  "designrift turns one brand color into 54 design tokens in light and dark. AI agents can fetch JSON for graphics, film and games or CSS for apps."

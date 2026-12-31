@@ -1,12 +1,12 @@
 ---
 title: Terms of use
 description: What you may do with designrift and what we don't promise.
-updated: "2026-12-28"
+updated: "2026-12-31"
 ---
 
-Last updated: December 28, 2026
+Last updated: December 31, 2026
 
-designrift is a free, open source website that makes color themes. These terms cover the website and its API at designrift.vercel.app. By using them you agree to these terms.
+designrift is a free, open source website that makes color themes. These terms cover the website and its API at www.designrift.dev. By using them you agree to these terms.
 
 ## What you may do
 

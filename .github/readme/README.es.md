@@ -1,21 +1,21 @@
 <div align="center">
 
-<a href="https://designrift.vercel.app">
+<a href="https://www.designrift.dev">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../logo-dark.svg">
     <img src="../logo-light.svg" alt="designrift" height="52">
   </picture>
 </a>
 
-# El motor de color para todo lo que creas
+# El motor de color para agentes de IA
 
-designrift convierte un color de marca en 108 design tokens, 54 para el modo claro y 54 para el oscuro. Es determinista, y sus pares de texto se comprueban según WCAG AA. Para CSS, shadcn/ui, agentes, SVG, shaders y videojuegos.
+Dale a tu agente un color de marca. Una URL devuelve 54 tokens semánticos para los modos claro y oscuro, con el contraste del texto verificado según WCAG AA. Usa JSON para gráficos, cine y videojuegos, o CSS para aplicaciones. [Guía rápida para agentes](https://www.designrift.dev/index.md).
 
-**[Sitio web](https://designrift.vercel.app) · [Editor](https://designrift.vercel.app/editor) · [Prueba los juegos](https://designrift.vercel.app/editor#game) · [Documentación](https://designrift.vercel.app/docs)**
+**[Sitio web](https://www.designrift.dev) · [Editor](https://www.designrift.dev/editor) · [Prueba los juegos](https://www.designrift.dev/editor#game) · [Documentación](https://www.designrift.dev/docs)**
 
 [English](../../README.md) · Español · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [हिन्दी](README.hi.md)
 
-<a href="https://designrift.vercel.app/editor#game">
+<a href="https://www.designrift.dev/editor#game">
   <img src="games.webp" alt="Un juego de disparos en un hangar lunar y un combate en un paso helado cambian de color; debajo, un color con sus pasos">
 </a>
 
@@ -27,15 +27,15 @@ designrift convierte un color de marca en 108 design tokens, 54 para el modo cla
 
 `#db0761` dice cómo se ve algo. `primary` dice para qué sirve. Una app pide `primary`, y también pueden hacerlo un pincel, un hilo de lana o una lámpara en la Luna. Por eso el mismo juego de tokens funciona en todas partes.
 
-<a href="https://designrift.vercel.app/#graphics">
+<a href="https://www.designrift.dev/#graphics">
   <img src="films.webp" alt="Óleo, pixel art, cerámica, una xilografía, una medusa, punto, un caballo al galope, papel marmolado y una chica anime, todo en los mismos colores">
 </a>
 
-Nueve técnicas, un solo juego de tokens, y todas cambian de color mientras se mueven. [La guía](https://designrift.vercel.app/docs/graphics) explica cómo hacerlo con tu propio trabajo.
+Nueve técnicas, un solo juego de tokens, y todas cambian de color mientras se mueven. [La guía](https://www.designrift.dev/docs/graphics) explica cómo hacerlo con tu propio trabajo.
 
 ## Llévate los colores
 
-Elige un color en el [editor](https://designrift.vercel.app/editor), pulsa **Use these colors** y di qué vas a colorear:
+Elige un color en el [editor](https://www.designrift.dev/editor), pulsa **Use these colors** y di qué vas a colorear:
 
 | Haces             | Recibes                                                                                   |
 | ----------------- | ----------------------------------------------------------------------------------------- |
@@ -63,7 +63,7 @@ Haz que esta app se sienta como un club de jazz a medianoche.
 Tu agente elige los colores, los instala y sustituye lo que los ignoraría. Si prefieres no instalar una skill, pega esto:
 
 ```text
-Lee https://designrift.vercel.app/llms.txt y haz que esta app se sienta como un club de jazz a medianoche.
+Lee https://www.designrift.dev/llms.txt y haz que esta app se sienta como un club de jazz a medianoche.
 ```
 
 ## O hazlo tú
@@ -71,26 +71,26 @@ Lee https://designrift.vercel.app/llms.txt y haz que esta app se sienta como un 
 En un proyecto con shadcn/ui, instala un preset por su nombre:
 
 ```bash
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/dracula.json"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/dracula.json"
 ```
 
 O parte de tu propio color:
 
 ```bash
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/theme.json?color=d99a00&tint=full"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/theme.json?color=d99a00&tint=full"
 ```
 
 Para todo lo demás, descarga los tokens:
 
 ```bash
-curl "https://designrift.vercel.app/api/theme?color=d99a00&format=hex&scales=1"
+curl "https://www.designrift.dev/api/theme?color=d99a00&format=hex&scales=1"
 ```
 
-Solo cambian los colores de tu hoja de estilos global. Si prefieres no tocarla, el tema también viene [como archivo](https://designrift.vercel.app/docs#as-a-file) que importas con una línea.
+Solo cambian los colores de tu hoja de estilos global. Si prefieres no tocarla, el tema también viene [como archivo](https://www.designrift.dev/docs#as-a-file) que importas con una línea.
 
 ## Más de 150 presets
 
-<a href="https://designrift.vercel.app/editor#presets">
+<a href="https://www.designrift.dev/editor#presets">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../presets-dark.svg">
     <img src="../presets-light.svg" alt="El símbolo de designrift pintado con los colores de cada preset">
@@ -107,7 +107,7 @@ De Stripe, Linear y Spotify a Dracula, Nord y Game Boy. Los nombres indican qué
 - **Son matemáticas, no azar.** La misma dirección da siempre los mismos colores, sin IA de por medio.
 - **No dependes de nada.** Recibes valores normales. Bórranos y tus colores se quedan.
 
-La [documentación](https://designrift.vercel.app/docs) está en inglés. Cómo ejecutar, alojar o mejorar designrift está en el [README en inglés](../../README.md#run-it-yourself).
+La [documentación](https://www.designrift.dev/docs) está en inglés. Cómo ejecutar, alojar o mejorar designrift está en el [README en inglés](../../README.md#run-it-yourself).
 
 ## Licencia
 

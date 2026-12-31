@@ -5,7 +5,9 @@ description: Creates and installs a complete light and dark color theme for shad
 
 # designrift
 
-designrift is a coloring engine. It turns one color into design tokens, which are colors with a name and a job: every surface, border, hover and pressed state, chart and status color, in light and dark. An app gets them as a shadcn/ui theme with one command. Illustrations, film and games read them as JSON. There is no account and no key. Every listed text pair passes WCAG AA.
+designrift is a deterministic coloring engine for AI agents. One brand color gives you 54 semantic design tokens in two modes, light and dark. Every listed text pair meets WCAG AA contrast. No account or key is required.
+
+For a quick start, read [the Markdown overview](https://www.designrift.dev/index.md). Each docs page also has a `.md` mirror, such as [the API reference](https://www.designrift.dev/docs/api.md). For a new project, choose the format it already uses: shadcn/ui, CSS variables or JSON for graphics, film and games.
 
 Your part is taste: work out the feel, choose the parameters, install the theme, then make sure the app uses it.
 
@@ -43,8 +45,8 @@ Add these when one color isn't enough:
 There are also over 150 presets: ready-made themes named after looks people know, such as `stripe`, `nike` and `dracula`. `preset=<name>` works on every theme URL, and any other parameter overrides that part of the preset.
 
 ```bash
-curl "https://designrift.vercel.app/api/presets?q=coffee"
-curl "https://designrift.vercel.app/api/presets?near=5b5bd6&limit=3"
+curl "https://www.designrift.dev/api/presets?q=coffee"
+curl "https://www.designrift.dev/api/presets?near=5b5bd6&limit=3"
 ```
 
 `q` matches words, not meaning. If it finds nothing, search by color with `near`, list them all with `/api/presets`, or choose your own color.
@@ -54,7 +56,7 @@ Ask at most one question, and only about a brand color that exists and that you 
 ## 2. Fetch it
 
 ```bash
-curl "https://designrift.vercel.app/api/theme?color=3b82f6&tint=soft&radius=0.5"
+curl "https://www.designrift.dev/api/theme?color=3b82f6&tint=soft&radius=0.5"
 ```
 
 Always quote the URL, because it contains `&`. In the response:
@@ -76,13 +78,13 @@ What to expect from your color:
 In a project with `components.json`, which means shadcn/ui is set up:
 
 ```bash
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/theme.json?color=3b82f6&tint=soft&radius=0.5"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/theme.json?color=3b82f6&tint=soft&radius=0.5"
 ```
 
 For a preset as it is, there is a short form:
 
 ```bash
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/linear.json"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/linear.json"
 ```
 
 Either command edits one file, the global stylesheet named in `components.json`. It replaces the color variables and `--radius` and adds the new ones. `--yes` skips a question that would wait for a person. Commit first if the user may want the old colors back. If they don't want their stylesheet edited, import the theme as a file instead: see [Setup](references/setup.md).
@@ -90,7 +92,7 @@ Either command edits one file, the global stylesheet named in `components.json`.
 For a new project, in the folder that should contain it:
 
 ```bash
-npx shadcn@latest init --name my-app --template next --preset "https://designrift.vercel.app/init?color=3b82f6&tint=soft&radius=0.5"
+npx shadcn@latest init --name my-app --template next --preset "https://www.designrift.dev/init?color=3b82f6&tint=soft&radius=0.5"
 ```
 
 Templates: `next`, `vite`, `start`, `react-router`, `astro`. Bases: `--base ui-sdk`, `radix`, `aria` or `base`. Without `--base` you get Base UI. Here `--preset` is shadcn's own word for a project setup. One of our presets goes inside the URL: `/init?preset=stripe`.
@@ -100,7 +102,7 @@ Tailwind v3, Tailwind without shadcn/ui, no Tailwind, or Laravel: see [Setup](re
 For graphics, film or a game there is nothing to install. Fetch the tokens as JSON instead, with `format=hex` and `scales=1`, and give each part of the picture the token with the same job: see [Graphics](references/graphics.md).
 
 ```bash
-curl "https://designrift.vercel.app/api/theme?color=3b82f6&format=hex&scales=1"
+curl "https://www.designrift.dev/api/theme?color=3b82f6&format=hex&scales=1"
 ```
 
 ## 4. Finish the job
@@ -123,7 +125,7 @@ A theme only shows where the app uses it.
 `themes` takes 2 to 8 presets and hex colors. Pick themes that differ in hue, not only in shade, and pass `radius` so the corners don't change with the color:
 
 ```bash
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/switcher.json?themes=stripe,claude,0e7490&radius=0.5"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/switcher.json?themes=stripe,claude,0e7490&radius=0.5"
 ```
 
 `themes` and `radius` are the only parameters here. You don't need to install a theme first. The command adds the colors of every theme, makes the first one the project's default, creates `components/theme-switcher.tsx` and prints an editor link per theme. Then:

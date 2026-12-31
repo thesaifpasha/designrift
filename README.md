@@ -1,21 +1,21 @@
 <div align="center">
 
-<a href="https://designrift.vercel.app">
+<a href="https://www.designrift.dev">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.svg">
     <img src=".github/logo-light.svg" alt="designrift" height="52">
   </picture>
 </a>
 
-# The coloring engine for everything you make
+# The coloring engine for AI agents
 
-designrift expands one brand color into 108 design tokens, 54 for light and 54 for dark. It is deterministic, and its text pairs are checked for WCAG AA. For CSS, shadcn/ui, agents, SVG, shaders and games.
+Give your agent one brand color. One URL returns 54 semantic design tokens in light and dark, with text contrast checked against WCAG AA. Use JSON for graphics, film and games, or CSS for apps. [Quick start for agents](https://www.designrift.dev/index.md).
 
-**[Website](https://designrift.vercel.app) · [Editor](https://designrift.vercel.app/editor) · [Play the games](https://designrift.vercel.app/editor#game) · [Docs](https://designrift.vercel.app/docs)**
+**[Website](https://www.designrift.dev) · [Editor](https://www.designrift.dev/editor) · [Play the games](https://www.designrift.dev/editor#game) · [Docs](https://www.designrift.dev/docs)**
 
 English · [Español](.github/readme/README.es.md) · [Português](.github/readme/README.pt-BR.md) · [Français](.github/readme/README.fr.md) · [Deutsch](.github/readme/README.de.md) · [日本語](.github/readme/README.ja.md) · [简体中文](.github/readme/README.zh-CN.md) · [हिन्दी](.github/readme/README.hi.md)
 
-<a href="https://designrift.vercel.app/editor#game">
+<a href="https://www.designrift.dev/editor#game">
   <img src=".github/readme/games.webp" alt="A shooter in a moon hangar and a boss fight on a frozen pass change their colors, and below them one color with its steps">
 </a>
 
@@ -27,15 +27,15 @@ English · [Español](.github/readme/README.es.md) · [Português](.github/readm
 
 `#db0761` says how something looks. `primary` says what it does. An app asks for `primary`, and so can a brush, a thread of wool or a lamp on the moon. That is why one set of tokens works everywhere.
 
-<a href="https://designrift.vercel.app/#graphics">
+<a href="https://www.designrift.dev/#graphics">
   <img src=".github/readme/films.webp" alt="Oil paint, pixel art, pottery, a woodblock print, a jellyfish, knitting, a galloping horse, marbled paper and an anime girl, all in the same colors">
 </a>
 
-Nine techniques, one set of tokens, and all of them change color while they play. [The guide](https://designrift.vercel.app/docs/graphics) shows how to do it with your own work.
+Nine techniques, one set of tokens, and all of them change color while they play. [The guide](https://www.designrift.dev/docs/graphics) shows how to do it with your own work.
 
 ## Take the colors home
 
-Pick a color in the [editor](https://designrift.vercel.app/editor), press **Use these colors** and say what you are coloring:
+Pick a color in the [editor](https://www.designrift.dev/editor), press **Use these colors** and say what you are coloring:
 
 | You make          | You get                                                                               |
 | ----------------- | ------------------------------------------------------------------------------------- |
@@ -63,7 +63,7 @@ Make this app feel like a late-night jazz club.
 Your agent picks the colors, installs them and replaces what would ignore them. If you'd rather not install a skill, paste this instead:
 
 ```text
-Read https://designrift.vercel.app/llms.txt and make this app feel like a late-night jazz club.
+Read https://www.designrift.dev/llms.txt and make this app feel like a late-night jazz club.
 ```
 
 ## Or do it yourself
@@ -71,26 +71,26 @@ Read https://designrift.vercel.app/llms.txt and make this app feel like a late-n
 In a project that uses shadcn/ui, install a preset by its name:
 
 ```bash
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/dracula.json"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/dracula.json"
 ```
 
 Or start from your own color:
 
 ```bash
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/theme.json?color=d99a00&tint=full"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/theme.json?color=d99a00&tint=full"
 ```
 
 For everything else, fetch the tokens:
 
 ```bash
-curl "https://designrift.vercel.app/api/theme?color=d99a00&format=hex&scales=1"
+curl "https://www.designrift.dev/api/theme?color=d99a00&format=hex&scales=1"
 ```
 
-Only the colors in your global stylesheet change. If you would rather not have it edited, the theme also comes [as a file](https://designrift.vercel.app/docs#as-a-file) you import with one line.
+Only the colors in your global stylesheet change. If you would rather not have it edited, the theme also comes [as a file](https://www.designrift.dev/docs#as-a-file) you import with one line.
 
 ## Over 150 presets
 
-<a href="https://designrift.vercel.app/editor#presets">
+<a href="https://www.designrift.dev/editor#presets">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/presets-dark.svg">
     <img src=".github/presets-light.svg" alt="The designrift symbol painted in the colors of every preset">
@@ -107,7 +107,7 @@ From Stripe, Linear and Spotify to Dracula, Nord and Game Boy. The names say who
 - **It is math, not chance.** The same address always gives the same colors, with no AI in between.
 - **Nothing to depend on.** You get plain values. Delete us and your colors stay.
 
-The [docs](https://designrift.vercel.app/docs) cover every parameter and token, contrast, and switching themes while an app runs.
+The [docs](https://www.designrift.dev/docs) cover every parameter and token, contrast, and switching themes while an app runs.
 
 ## Run it yourself
 
@@ -144,7 +144,7 @@ The first start downloads Clash Grotesk, the font of the headlines, from [Fontsh
 
 ## Host it yourself
 
-It runs anywhere Next.js runs. If your address isn't designrift.vercel.app, set `NEXT_PUBLIC_SITE_URL` to it before building, because the generated commands and links contain it.
+It runs anywhere Next.js runs. If your address isn't www.designrift.dev, set `NEXT_PUBLIC_SITE_URL` to it before building, because the generated commands and links contain it.
 
 <details>
 <summary>Add one rate limit for all server instances on Vercel</summary>

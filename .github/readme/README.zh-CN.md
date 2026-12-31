@@ -1,21 +1,21 @@
 <div align="center">
 
-<a href="https://designrift.vercel.app">
+<a href="https://www.designrift.dev">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../logo-dark.svg">
     <img src="../logo-light.svg" alt="designrift" height="52">
   </picture>
 </a>
 
-# 为你创作的一切而生的色彩引擎
+# 为 AI 智能体打造的色彩引擎
 
-designrift 把一种品牌色扩展成 108 个设计令牌（design tokens），浅色 54 个，深色 54 个。结果是确定性的，文字配色都按 WCAG AA 检查过。适用于 CSS、shadcn/ui、智能体、SVG、着色器和游戏。
+给智能体一个品牌色，通过一个 URL 就能获取 54 个语义化设计令牌的浅色和深色值。文字对比度按 WCAG AA 标准检查。图形、影片和游戏可以用 JSON，应用可以用 CSS。[智能体快速入门](https://www.designrift.dev/index.md)
 
-**[网站](https://designrift.vercel.app) · [编辑器](https://designrift.vercel.app/editor) · [试玩游戏](https://designrift.vercel.app/editor#game) · [文档](https://designrift.vercel.app/docs)**
+**[网站](https://www.designrift.dev) · [编辑器](https://www.designrift.dev/editor) · [试玩游戏](https://www.designrift.dev/editor#game) · [文档](https://www.designrift.dev/docs)**
 
 [English](../../README.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · 简体中文 · [हिन्दी](README.hi.md)
 
-<a href="https://designrift.vercel.app/editor#game">
+<a href="https://www.designrift.dev/editor#game">
   <img src="games.webp" alt="月球机库里的射击游戏和冰封山口的首领战不断变换颜色，下方是一种颜色和它的色阶">
 </a>
 
@@ -27,15 +27,15 @@ designrift 把一种品牌色扩展成 108 个设计令牌（design tokens），
 
 `#db0761` 说的是它看起来怎样，`primary` 说的是它用来做什么。应用会用到 `primary`，画笔、毛线、月球上的灯也一样可以。所以一套令牌到处都能用。
 
-<a href="https://designrift.vercel.app/#graphics">
+<a href="https://www.designrift.dev/#graphics">
   <img src="films.webp" alt="油画、像素画、陶器、木版画、水母、针织、奔马、大理石纹纸和一位动漫女孩，全部使用同一组颜色">
 </a>
 
-九种技法，一套令牌，全都能一边播放一边换色。想用在自己的作品上，请看[指南](https://designrift.vercel.app/docs/graphics)。
+九种技法，一套令牌，全都能一边播放一边换色。想用在自己的作品上，请看[指南](https://www.designrift.dev/docs/graphics)。
 
 ## 把颜色带走
 
-在[编辑器](https://designrift.vercel.app/editor)里选一种颜色，点击 **Use these colors**，再选择你要给什么上色：
+在[编辑器](https://www.designrift.dev/editor)里选一种颜色，点击 **Use these colors**，再选择你要给什么上色：
 
 | 你在做     | 你会得到                                                                      |
 | ---------- | ----------------------------------------------------------------------------- |
@@ -63,7 +63,7 @@ npx skills add thesaifpasha/designrift
 智能体会选好颜色并安装，再替换掉不受主题控制的颜色。如果不想安装 skill，粘贴下面这句就行：
 
 ```text
-阅读 https://designrift.vercel.app/llms.txt，让这个应用有深夜爵士俱乐部的感觉。
+阅读 https://www.designrift.dev/llms.txt，让这个应用有深夜爵士俱乐部的感觉。
 ```
 
 ## 或者自己动手
@@ -71,26 +71,26 @@ npx skills add thesaifpasha/designrift
 在使用 shadcn/ui 的项目里，按名字安装预设：
 
 ```bash
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/dracula.json"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/dracula.json"
 ```
 
 也可以从自己的颜色开始：
 
 ```bash
-npx shadcn@latest add --yes "https://designrift.vercel.app/r/theme.json?color=d99a00&tint=full"
+npx shadcn@latest add --yes "https://www.designrift.dev/r/theme.json?color=d99a00&tint=full"
 ```
 
 其他用途，直接获取令牌：
 
 ```bash
-curl "https://designrift.vercel.app/api/theme?color=d99a00&format=hex&scales=1"
+curl "https://www.designrift.dev/api/theme?color=d99a00&format=hex&scales=1"
 ```
 
-只有全局样式表里的颜色会改变。如果不想改动它，主题也可以[作为文件](https://designrift.vercel.app/docs#as-a-file)使用，一行代码即可导入。
+只有全局样式表里的颜色会改变。如果不想改动它，主题也可以[作为文件](https://www.designrift.dev/docs#as-a-file)使用，一行代码即可导入。
 
 ## 150 多种预设
 
-<a href="https://designrift.vercel.app/editor#presets">
+<a href="https://www.designrift.dev/editor#presets">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../presets-dark.svg">
     <img src="../presets-light.svg" alt="用每个预设的颜色绘制的 designrift 标志">
@@ -107,7 +107,7 @@ curl "https://designrift.vercel.app/api/theme?color=d99a00&format=hex&scales=1"
 - **靠计算，不靠运气。** 同一个地址永远返回同样的颜色，中间没有 AI。
 - **没有依赖。** 你拿到的只是普通的数值。删掉 designrift，颜色依然在。
 
-[文档](https://designrift.vercel.app/docs)为英文。本地运行、自行托管和参与开发的方法，请看[英文版 README](../../README.md#run-it-yourself)。
+[文档](https://www.designrift.dev/docs)为英文。本地运行、自行托管和参与开发的方法，请看[英文版 README](../../README.md#run-it-yourself)。
 
 ## 许可证
 
