@@ -101,13 +101,25 @@ const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
     ),
   },
   {
+    question: "Does it work with game engines and video editors?",
+    answer: (
+      <>
+        Yes, through files. There is no plugin. For a game you get every token
+        as JSON with hex values, which your engine or your shaders can read.
+        Drawing programs get a palette file, and video editors get a LUT that
+        grades footage. Press “Use these colors” in the editor to take them.
+      </>
+    ),
+  },
+  {
     question: "What does it change in my code?",
     answer: (
       <>
         Only the CSS variables in your global stylesheet, plus a few rules that
         color selected text and give stock buttons their hover and pressed
         states. No component is touched. Run the command with another theme and
-        the new colors replace the old ones.
+        the new colors replace the old ones. There is no package and nothing
+        runs in your app, so your colors stay even if you stop using designrift.
       </>
     ),
   },

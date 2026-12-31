@@ -9,7 +9,7 @@
 
 # One color in. A whole world out.
 
-designrift is a coloring engine. It grows one color into a full set of design tokens: colors with a name and a job, tuned for light and dark. A token doesn't care what it paints. Give the same set to an app, a poster, a film or a game.
+designrift turns one color into a full set of design tokens: colors with a name and a job. Light and dark are worked out separately, and text is measured and adjusted until people can read it. Use the set in an app, a poster, a film or a game.
 
 **[Website](https://designrift.vercel.app) · [Editor](https://designrift.vercel.app/editor) · [Play the games](https://designrift.vercel.app/editor#game) · [Docs](https://designrift.vercel.app/docs)**
 
