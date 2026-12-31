@@ -12,7 +12,7 @@ designrift is a free, open source website that makes color themes. These terms c
 
 Use the website and the API for anything lawful, including commercial work. You don't need an account.
 
-The themes you make are yours. Use, change, sell or share them without asking us and without giving credit.
+The themes you create belong to you. No permission or attribution is required for those themes.
 
 ## The code
 
@@ -20,11 +20,11 @@ The source code is available under the [MIT license](https://github.com/thesaifp
 
 ## Fair use of the API
 
-The API answers up to 60 requests a minute from one IP address. Please don't try to get around that limit, overload the service or use it to harm others. We may block traffic that does. If you need more, run your own copy of the code.
+The API answers up to 60 requests a minute from one IP address. Please don't try to get around that limit, overload the service or use it to harm others. We may block traffic that does.
 
 ## No guarantees
 
-designrift is provided as it is. We don't promise that it is always available, free of mistakes or right for your purpose. It can change or stop at any time. Themes you have installed keep working, because they are part of your own project.
+designrift is provided as it is. We don't promise that it is always available, free of mistakes or right for your purpose. It can change or stop at any time.
 
 We calculate text contrast to help you meet WCAG AA. That is not a legal assurance that your website or app is accessible.
 
