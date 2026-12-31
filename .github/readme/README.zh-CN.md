@@ -7,9 +7,9 @@
   </picture>
 </a>
 
-# 一种颜色，一个世界。
+# 为你创作的一切而生的色彩引擎
 
-designrift 把一种颜色变成一整套设计令牌，也就是有名字、有用途的颜色。浅色和深色分别计算，文字的对比度会经过测量和调整，直到清晰易读。同一套令牌可以用在应用、海报、影片或游戏里。
+designrift 把一种品牌色扩展成 108 个设计令牌（design tokens），浅色 54 个，深色 54 个。结果是确定性的，文字配色都按 WCAG AA 检查过。适用于 CSS、shadcn/ui、智能体、SVG、着色器和游戏。
 
 **[网站](https://designrift.vercel.app) · [编辑器](https://designrift.vercel.app/editor) · [试玩游戏](https://designrift.vercel.app/editor#game) · [文档](https://designrift.vercel.app/docs)**
 

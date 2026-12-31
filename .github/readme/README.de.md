@@ -7,9 +7,9 @@
   </picture>
 </a>
 
-# Eine Farbe rein. Eine ganze Welt raus.
+# Die Farb-Engine für alles, was du machst
 
-designrift macht aus einer Farbe einen kompletten Satz Design-Tokens: Farben mit einem Namen und einer Aufgabe. Hell und dunkel werden getrennt berechnet, und der Kontrast von Text wird gemessen und angepasst, bis man ihn gut lesen kann. Nutze den Satz in einer App, einem Plakat, einem Film oder einem Spiel.
+designrift macht aus einer Markenfarbe 108 Design-Tokens, 54 für hell und 54 für dunkel. Es ist deterministisch, und seine Textpaare sind nach WCAG AA geprüft. Für CSS, shadcn/ui, Agenten, SVG, Shader und Spiele.
 
 **[Website](https://designrift.vercel.app) · [Editor](https://designrift.vercel.app/editor) · [Spiele ausprobieren](https://designrift.vercel.app/editor#game) · [Dokumentation](https://designrift.vercel.app/docs)**
 

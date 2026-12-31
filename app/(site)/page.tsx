@@ -90,15 +90,14 @@ export default function HomePage() {
       <section className="pt-12 sm:pt-12">
         <div className="flex flex-col items-center px-5 text-center">
           <h1 className="headline text-hero">
-            <span className="block">One color in.</span>{" "}
-            <span className="block">A whole world out.</span>
+            <span className="block">The coloring engine</span>{" "}
+            <span className="block">for everything you make.</span>
           </h1>
           <p className="mt-7 max-w-[58rem] text-lg text-balance text-muted-foreground sm:mt-8 sm:text-xl">
-            designrift turns one color into a full set of design tokens: colors
-            with a name and a job. Light and dark are worked out separately, and
-            text is measured and adjusted until people can read it. Use the set
-            in an app, a poster, a film or a game. Change your one color, and
-            all of them follow.
+            designrift expands one brand color into 108 design tokens, 54 for
+            light and 54 for dark. It is deterministic, and its text pairs are
+            checked for WCAG AA. For CSS, shadcn/ui, agents, SVG, shaders and
+            games.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <KeyLink href="/editor">Open the editor</KeyLink>

@@ -35,12 +35,30 @@ const QUESTIONS: { question: string; answer: React.ReactNode }[] = [
     ),
   },
   {
+    question: "How does it work, technically?",
+    answer: (
+      <>
+        designrift is a deterministic token generator. It grows your color into
+        12 steps with the math of Radix Colors, once for light and once for
+        dark, and maps them to 108 semantic tokens: 54 for each mode, for
+        surfaces, borders, hover and pressed states, charts and status colors.
+        Every listed text pair is measured and adjusted until it reaches WCAG
+        AA. The result comes as OKLCH variables in CSS, a shadcn/ui registry
+        file or JSON, and the same address always gives the same tokens.{" "}
+        <Link prefetch href="/docs/colors">
+          See how the colors are made
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
     question: "Why not just use shadcn/ui and Tailwind colors?",
     answer: (
       <>
         Keep using them. Tailwind gives you colors and shadcn/ui gives you
-        places to put them. designrift works out which color goes where, 62
-        times for light and dark, and checks that people can read the result.{" "}
+        places to put them. designrift works out which color goes where, in
+        light and in dark, and checks that people can read the result.{" "}
         <Link prefetch href="/docs/why">
           See what happens without it
         </Link>
