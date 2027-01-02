@@ -4,6 +4,7 @@ import { createMDX } from "fumadocs-mdx/next"
 import type { NextConfig } from "next"
 
 import { SCHEMES } from "./lib/schemes"
+import { PUBLIC_URL } from "./lib/site"
 
 const DOCS = readdirSync("content/docs")
   .filter((file) => file.endsWith(".mdx") && file !== "index.mdx")
@@ -26,6 +27,12 @@ const MISSING_PAGES = [
   ),
 ]
 
+/**
+ * The address before the site had its own domain. Only this exact host moves:
+ * previews have longer names and stay where they are.
+ */
+const OLD_HOST = [{ type: "host" as const, value: "designrift\\.vercel\\.app" }]
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -43,17 +50,36 @@ const nextConfig: NextConfig = {
       "./node_modules/.pnpm/@img+sharp-*/**/*",
     ],
   },
-  // Version 1 had a blog. Its links still exist elsewhere.
   async redirects() {
-    return ["/blog", "/blog/:path*", "/rss"].map((source) => ({
-      source,
-      destination: "/",
-      permanent: true,
-    }))
+    // Version 1 had a blog. Its links still exist elsewhere.
+    const blog = ["/blog", "/blog/:path*", "/rss"]
+    return [
+      // The blog comes first, so its old links arrive in one step.
+      ...blog.map((source) => ({
+        source,
+        has: OLD_HOST,
+        destination: `${PUBLIC_URL}/`,
+        permanent: true,
+      })),
+      {
+        source: "/:path*",
+        has: OLD_HOST,
+        destination: `${PUBLIC_URL}/:path*`,
+        permanent: true,
+      },
+      ...blog.map((source) => ({ source, destination: "/", permanent: true })),
+    ]
   },
   // The headline font never changes under its name, so browsers can keep it.
   async headers() {
     return [
+      {
+        // Browsers follow a redirect to another site only if it allows them to,
+        // and apps may still call the API at the old address.
+        source: "/:path*",
+        has: OLD_HOST,
+        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+      },
       {
         // Match the public request before Proxy rewrites. The HTML URL must
         // never get noindex, even when an agent asks it for Markdown.
